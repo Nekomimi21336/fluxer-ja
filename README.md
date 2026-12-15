@@ -1,3 +1,10 @@
+> [!WARNING]
+> このリポジトリは Fluxer の非公式な日本語化フォークです（管理画面 `/admin` の日本語化を含みます）。
+> ご利用は自己責任でお願いします。オリジナルの Fluxer プロジェクトとは関係ありません。
+> 本家: https://github.com/fluxerapp/fluxer
+>
+> This is an unofficial Japanese localization fork of Fluxer. Use at your own risk. Not affiliated with the original Fluxer project.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./fluxer_static/marketing/branding/logo-white.svg">
