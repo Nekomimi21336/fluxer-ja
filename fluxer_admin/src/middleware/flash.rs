@@ -29,10 +29,15 @@ pub struct FieldError {
     pub message: String,
 }
 
+fn translate_message(message: impl Into<String>) -> String {
+    let message = message.into();
+    crate::i18n::t(&message).to_owned()
+}
+
 impl FlashData {
     pub fn success(message: impl Into<String>) -> Self {
         Self {
-            message: message.into(),
+            message: translate_message(message),
             flash_type: "success".to_owned(),
             detail: None,
             field_error: None,
@@ -41,7 +46,7 @@ impl FlashData {
 
     pub fn error(message: impl Into<String>) -> Self {
         Self {
-            message: message.into(),
+            message: translate_message(message),
             flash_type: "error".to_owned(),
             detail: None,
             field_error: None,
@@ -50,7 +55,7 @@ impl FlashData {
 
     pub fn info(message: impl Into<String>) -> Self {
         Self {
-            message: message.into(),
+            message: translate_message(message),
             flash_type: "info".to_owned(),
             detail: None,
             field_error: None,
@@ -60,7 +65,7 @@ impl FlashData {
     pub fn with_field_error(mut self, field: &str, message: impl Into<String>) -> Self {
         self.field_error = Some(FieldError {
             field: field.to_owned(),
-            message: message.into(),
+            message: translate_message(message),
         });
         self
     }

@@ -73,7 +73,7 @@ pub fn features_tab(
         div class="space-y-6" {
             (card_with_header("Guild Features", html! {
                 p class="mb-4 text-sm text-neutral-500" {
-                    "Select which features are enabled for this guild."
+                    (crate::i18n::t("Select which features are enabled for this guild."))
                 }
                 form method="post" id="features-form"
                     action={(base) "/guilds/" (guild.id) "?action=update_features&tab=features"} {
@@ -110,13 +110,13 @@ pub fn features_tab(
                     }
                     div class="mt-6 border-t border-neutral-200 pt-6 space-y-2" {
                         label class="block text-sm font-medium text-neutral-700" {
-                            "Custom Features"
+                            (crate::i18n::t("Custom Features"))
                         }
                         p class="text-xs text-neutral-500 mb-2" {
-                            "Enter custom feature strings separated by commas"
+                            (crate::i18n::t("Enter custom feature strings separated by commas"))
                         }
                         input type="text" name="custom_features"
-                            placeholder="CUSTOM_FEATURE_1, CUSTOM_FEATURE_2"
+                            placeholder=(crate::i18n::t("CUSTOM_FEATURE_1, CUSTOM_FEATURE_2"))
                             value=(custom.join(", "))
                             class="block w-full rounded-md border border-neutral-300 \
                                    px-3 py-2 text-sm shadow-sm \
@@ -150,7 +150,7 @@ fn features_tab_readonly(guild: &GuildDetailInfo, features_list: &[&str]) -> Mar
         div class="space-y-6" {
             (card_with_header("Guild Features", html! {
                 p class="mb-4 text-sm text-neutral-500" {
-                    "You do not have permission to edit guild features."
+                    (crate::i18n::t("You do not have permission to edit guild features."))
                 }
                 div class="flex flex-wrap gap-2" {
                     @for feature in &enabled {
@@ -167,7 +167,7 @@ fn features_tab_readonly(guild: &GuildDetailInfo, features_list: &[&str]) -> Mar
                     }
                     @if enabled.is_empty() && custom.is_empty() {
                         p class="text-sm text-neutral-500" {
-                            "No features enabled."
+                            (crate::i18n::t("No features enabled."))
                         }
                     }
                 }

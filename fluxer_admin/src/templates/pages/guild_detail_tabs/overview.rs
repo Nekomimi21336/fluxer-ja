@@ -136,7 +136,7 @@ pub fn overview_tab(
                     @if guild.content_warning_level == Some(1) {
                         div class="flex flex-col gap-1" {
                             p class="text-sm font-semibold text-neutral-500" {
-                                "Custom warning text"
+                                (crate::i18n::t("Custom warning text"))
                             }
                             @if let Some(text) = guild.content_warning_text.as_deref().filter(|text| !text.trim().is_empty()) {
                                 blockquote class="border-amber-300 border-l-2 bg-amber-50 \
@@ -145,7 +145,7 @@ pub fn overview_tab(
                                 }
                             } @else {
                                 p class="text-sm text-neutral-500" {
-                                    "\u{2014} (default fallback shown to users)"
+                                    (crate::i18n::t("\u{2014} (default fallback shown to users)"))
                                 }
                             }
                         }
@@ -173,12 +173,12 @@ pub fn overview_tab(
                         @if let Some(ref code) = guild.vanity_url_code {
                             (code)
                         } @else {
-                            span class="text-neutral-400" { "None" }
+                            span class="text-neutral-400" { (crate::i18n::t("None")) }
                         }
                     }))
                     div class="flex flex-col gap-1 py-3 sm:flex-row sm:gap-4" {
                         dt class="w-48 flex-shrink-0 text-sm font-medium text-neutral-500" {
-                            "Owner"
+                            (crate::i18n::t("Owner"))
                         }
                         dd class="text-sm text-neutral-900" {
                             div class="flex flex-col gap-0.5" {
@@ -198,7 +198,7 @@ pub fn overview_tab(
 
             (card_with_header("Features", html! {
                 @if guild.features.is_empty() {
-                    p class="text-sm text-neutral-500" { "No features enabled" }
+                    p class="text-sm text-neutral-500" { (crate::i18n::t("No features enabled")) }
                 } @else {
                     div class="flex flex-wrap gap-2" {
                         @for feature in &guild.features {
@@ -229,7 +229,7 @@ pub fn overview_tab(
 
             (card_with_header(&format!("Channels ({})", guild.channels.len()), html! {
                 @if guild.channels.is_empty() {
-                    p class="text-sm text-neutral-500" { "No channels" }
+                    p class="text-sm text-neutral-500" { (crate::i18n::t("No channels")) }
                 } @else {
                     div class="flex flex-col gap-2" {
                         @for channel in &sorted_channels {
@@ -313,7 +313,7 @@ pub fn overview_tab(
 
             (card_with_header(&format!("Roles ({})", guild.roles.len()), html! {
                 @if guild.roles.is_empty() {
-                    p class="text-sm text-neutral-500" { "No roles" }
+                    p class="text-sm text-neutral-500" { (crate::i18n::t("No roles")) }
                 } @else {
                     div class="flex flex-col gap-2" {
                         @for role in &sorted_roles {
@@ -356,7 +356,7 @@ pub fn overview_tab(
             (card_with_header("Search Index Management", html! {
                 div class="flex flex-col gap-4" {
                     p class="text-sm text-neutral-500" {
-                        "Refresh search indexes for this guild."
+                        (crate::i18n::t("Refresh search indexes for this guild."))
                     }
                     form method="post"
                         action={(base) "/guilds/" (guild.id) "?action=refresh_search_index"}
@@ -404,10 +404,10 @@ fn asset_preview(label: &str, url: Option<&str>, hash: Option<&str>, variant: &s
                     img src=(url) alt={(label) " preview"} class=(image_class) loading="lazy";
                 }
             } @else {
-                div class=(placeholder_class) { "Not set" }
+                div class=(placeholder_class) { (crate::i18n::t("Not set")) }
             }
             span class="break-all text-xs text-neutral-500" {
-                "Hash: " (hash_display)
+                (crate::i18n::t("Hash: ")) (hash_display)
             }
         }
     }

@@ -145,7 +145,7 @@ pub fn users_list_page(config: &AdminConfig, auth: &AuthContext, view: UserListV
             (page_header("Users", None))
             div class="rounded-lg bg-white transition-all border border-neutral-200 p-3" {
                 p class="mb-1 text-xs text-neutral-500" {
-                    "Every account is listed, oldest first. Type to narrow the list."
+                    (crate::i18n::t("Every account is listed, oldest first. Type to narrow the list."))
                 }
                 (search_form(base, params, email))
             }
@@ -252,24 +252,24 @@ fn render_results(
                 div id="users-results" class="flex flex-col gap-4 items-stretch" {
                     @if params.has_id_lookup() && users.len() < params.requested_ids.len() {
                         p class="text-sm text-neutral-500" {
-                            (users.len()) " of " (params.requested_ids.len()) " requested users found (" (params.requested_ids.len() - users.len()) " missing)."
+                            (crate::trf!("{} of {} requested users found ({} missing).", users.len(), params.requested_ids.len(), params.requested_ids.len() - users.len()))
                         }
                     }
                     div class="flex items-center justify-between gap-2" {
                         p class="text-sm text-neutral-500" {
                             @if let Some(total) = result.total {
                                 @let filtered = params.has_search();
-                                @let noun = if total == 1 { "user" } else { "users" };
+                                @let noun = if total == 1 { crate::i18n::t("user") } else { crate::i18n::t("users") };
                                 @if filtered {
-                                    (format!("{total} matching {noun}"))
+                                    (crate::trf!("{total} matching {noun}", total = total, noun = noun))
                                 } @else {
-                                    (format!("{total} {noun} on this instance"))
+                                    (crate::trf!("{total} {noun} on this instance", total = total, noun = noun))
                                 }
                             }
                         }
                         button type="button" id="copy-ids-btn" onclick="copyAllIds()"
                             class="rounded border border-neutral-300 px-3 py-1.5 font-medium text-neutral-700 text-xs hover:bg-neutral-50" {
-                            "Copy IDs"
+                            (crate::i18n::t("Copy IDs"))
                         }
                     }
                     (render_users_table(config, users, email))
@@ -293,18 +293,18 @@ fn render_results(
 
 fn empty_state_title(params: &UserListParams) -> String {
     if !params.has_search() {
-        "No users yet".to_owned()
+        crate::i18n::t("No users yet").to_owned()
     } else if params.has_id_lookup() {
-        format!(
+        crate::trf!(
             "No users found for the {} requested IDs",
             params.requested_ids.len()
         )
     } else if !params.email.is_empty() {
-        format!("No users found with email \"{}\"", params.email)
+        crate::trf!("No users found with email \"{}\"", params.email)
     } else if !params.ip.is_empty() {
-        format!("No users found with last active IP \"{}\"", params.ip)
+        crate::trf!("No users found with last active IP \"{}\"", params.ip)
     } else {
-        format!("No users found matching \"{}\"", params.q)
+        crate::trf!("No users found matching \"{}\"", params.q)
     }
 }
 
@@ -321,7 +321,7 @@ function copyAllIds() {
 		var btn = document.getElementById('copy-ids-btn');
 		if (!btn) return;
 		var original = btn.textContent;
-		btn.textContent = 'Copied!';
+		btn.textContent = window.__fluxerAdminT('Copied!');
 		setTimeout(function () { btn.textContent = original; }, 1500);
 	});
 }
@@ -420,7 +420,7 @@ fn render_users_table(config: &AdminConfig, users: &[AdminUser], email: UserEmai
                                        focus:outline-none focus-visible:ring-2 \
                                        focus-visible:ring-brand-primary \
                                        focus-visible:ring-offset-2" {
-                                "Peek"
+                                (crate::i18n::t("Peek"))
                             }
                         }))
                     }))

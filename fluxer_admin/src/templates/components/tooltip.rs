@@ -34,8 +34,8 @@ pub struct Hint<'a> {
 
 pub fn info(base: &str, hint: &Hint<'_>) -> Markup {
     let aria_label = match hint.name {
-        Some(name) => format!("About {name}"),
-        None => "More information".to_owned(),
+        Some(name) => crate::trf!("About {}", crate::i18n::t(name)),
+        None => crate::i18n::t("More information").to_owned(),
     };
     let toggle_id = format!(
         "hint-toggle-{}",
@@ -60,13 +60,13 @@ pub fn info(base: &str, hint: &Hint<'_>) -> Markup {
                 div class="rounded-lg border border-neutral-200 bg-white p-3 text-neutral-600 \
                           text-xs shadow-lg" {
                     @if let Some(name) = hint.name {
-                        p class="font-semibold text-neutral-900" { (name) }
+                        p class="font-semibold text-neutral-900" { (crate::i18n::t(name)) }
                     }
-                    p class=[hint.name.is_some().then_some("mt-1")] { (hint.body) }
+                    p class=[hint.name.is_some().then_some("mt-1")] { (crate::i18n::t(hint.body)) }
                     @if let Some(link) = &hint.link {
                         a href={(base) (link.href)} hx-boost="false"
                             class="mt-2 inline-flex items-center gap-1 text-blue-600 hover:underline" {
-                            (paperclip_icon(""))(link.label)
+                            (paperclip_icon(""))(crate::i18n::t(link.label))
                         }
                     }
                 }

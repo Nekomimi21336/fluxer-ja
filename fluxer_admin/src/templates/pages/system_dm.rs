@@ -34,17 +34,17 @@ pub fn system_dm_page(
         (card(html! {
             div class="flex flex-col gap-4" {
                 h2 class="text-base font-semibold text-neutral-900" {
-                    "Send a system DM"
+                    (crate::i18n::t("Send a system DM"))
                 }
                 p class="text-sm text-neutral-500" {
-                    "Sent from the official " (product_name(auth.branding.as_ref()))
-                    " system account. Each recipient will receive the same content \
-                     as a DM. Progress is observable on the "
+                    (crate::i18n::t("Sent from the official ")) (product_name(auth.branding.as_ref()))
+                    (crate::i18n::t(" system account. Each recipient will receive the same content \
+                     as a DM. Progress is observable on the "))
                     a href=(jobs_url) class="font-medium text-neutral-900 hover:underline" {
-                        "Jobs page"
+                        (crate::i18n::t("Jobs page"))
                     }
-                    " (filtered to "
-                    code { "sendSystemDm" }
+                    (crate::i18n::t(" (filtered to "))
+                    code { (crate::i18n::t("sendSystemDm")) }
                     ")."
                 }
 

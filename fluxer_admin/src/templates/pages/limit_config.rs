@@ -46,7 +46,7 @@ pub fn limit_config_page(
         } @else {
             (page_header("Limit Configuration", Some("Manage rate limits and resource limits")))
             div class="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm" {
-                p class="text-sm text-red-600" { "Failed to load limit configuration." }
+                p class="text-sm text-red-600" { (crate::i18n::t("Failed to load limit configuration.")) }
             }
         }
     };
@@ -94,7 +94,7 @@ fn render_limit_page(
                 (rule_editor(config, csrf_token, response, rule, can_update))
             } @else {
                 div class="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm" {
-                    p class="text-sm text-neutral-500" { "Rule not found." }
+                    p class="text-sm text-neutral-500" { (crate::i18n::t("Rule not found.")) }
                 }
             }
             @if can_update {
@@ -141,7 +141,7 @@ fn rule_tabs(
                             "rounded-full px-1.5 py-0.5 text-xs "
                             (if active { "bg-white/20 text-white" } else { "bg-neutral-100 text-neutral-700" })
                         } {
-                            (count) " modified"
+                            (count) (crate::i18n::t(" modified"))
                         }
                     }
                 }
@@ -152,7 +152,7 @@ fn rule_tabs(
                            border-neutral-300 bg-neutral-50 px-3 py-1.5 text-sm font-medium \
                            text-neutral-700 transition-all hover:border-neutral-400 \
                            hover:text-neutral-900" {
-                    "+ Create New Rule"
+                    (crate::i18n::t("+ Create New Rule"))
                 }
             }
         }
@@ -180,30 +180,30 @@ fn rule_header(
                 div class="space-y-2" {
                     div class="flex flex-wrap items-center gap-2" {
                         h2 class="text-lg font-semibold text-neutral-900" { (format_rule_name(rule)) }
-                        span class="text-sm text-neutral-500" { "ID: " (rule.id) }
+                        span class="text-sm text-neutral-500" { (crate::i18n::t("ID: ")) (rule.id) }
                     }
                     @if let Some(filters) = &rule.filters {
                         div class="space-y-1 text-sm text-neutral-500" {
                             @if !filters.traits.is_empty() {
-                                p { "Traits: " (filters.traits.join(", ")) }
+                                p { (crate::i18n::t("Traits: ")) (filters.traits.join(", ")) }
                             }
                             @if !filters.guild_features.is_empty() {
-                                p { "Community features: " (filters.guild_features.join(", ")) }
+                                p { (crate::i18n::t("Community features: ")) (filters.guild_features.join(", ")) }
                             }
                         }
                     }
                     @if has_filters(rule) {
                         p class="max-w-2xl text-sm text-neutral-600" {
-                            "Rules with filters can only raise limits. A value here is used only when it's higher than the default rule's value. "
-                            "To lower a limit, change it in the default rule."
+                            (crate::i18n::t("Rules with filters can only raise limits. A value here is used only when it's higher than the default rule's value. "))
+                            (crate::i18n::t("To lower a limit, change it in the default rule."))
                         }
                     }
                     @if unused_count > 0 {
                         p class="max-w-2xl rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800" {
                             @if unused_count == 1 {
-                                "1 value in this rule never applies. It's marked below."
+                                (crate::i18n::t("1 value in this rule never applies. It's marked below."))
                             } @else {
-                                (unused_count) " values in this rule never apply. They're marked below."
+                                (unused_count) (crate::i18n::t(" values in this rule never apply. They're marked below."))
                             }
                         }
                     }
@@ -281,38 +281,38 @@ fn filter_inputs(base: &str, rule: &LimitRule) -> Markup {
         "Filters",
         html! {
             p class="mb-4 text-sm text-neutral-500" {
-                "Add traits or features to apply this rule only to some users or communities. Give a trait to a "
-                a href={(base) "/users"} hx-boost="false" class=(DATA_FIELD_LINK_CLASS) { "user" }
-                " or a feature to a "
-                a href={(base) "/guilds"} hx-boost="false" class=(DATA_FIELD_LINK_CLASS) { "community" }
-                " on their admin page."
+                (crate::i18n::t("Add traits or features to apply this rule only to some users or communities. Give a trait to a "))
+                a href={(base) "/users"} hx-boost="false" class=(DATA_FIELD_LINK_CLASS) { (crate::i18n::t("user")) }
+                (crate::i18n::t(" or a feature to a "))
+                a href={(base) "/guilds"} hx-boost="false" class=(DATA_FIELD_LINK_CLASS) { (crate::i18n::t("community")) }
+                (crate::i18n::t(" on their admin page."))
             }
             div class="grid grid-cols-1 gap-4 sm:grid-cols-2" {
                 div class="space-y-2" {
                     label for="traits" class="font-semibold text-neutral-500 text-xs uppercase tracking-wide" {
-                        "User traits (optional)"
+                        (crate::i18n::t("User traits (optional)"))
                     }
                     input type="text" id="traits" name="traits" value=(traits)
-                        placeholder="e.g., premium, supporter" class=(FORM_INPUT_CLASS);
-                    p class="text-xs text-neutral-500" { "Separate values with commas. Leave this blank to turn the filter off." }
+                        placeholder=(crate::i18n::t("e.g., premium, supporter")) class=(FORM_INPUT_CLASS);
+                    p class="text-xs text-neutral-500" { (crate::i18n::t("Separate values with commas. Leave this blank to turn the filter off.")) }
                 }
                 div class="space-y-2" {
                     label for="guild_features" class="font-semibold text-neutral-500 text-xs uppercase tracking-wide" {
-                        "Community features (optional)"
+                        (crate::i18n::t("Community features (optional)"))
                     }
                     input type="text" id="guild_features" name="guild_features" value=(guild_features)
-                        placeholder="e.g., VIP_COMMUNITY, BOOSTER_LEVEL_2" class=(FORM_INPUT_CLASS);
-                    p class="text-xs text-neutral-500" { "Separate values with commas. Leave this blank to turn the filter off. Feature names must match the community feature exactly, including case." }
+                        placeholder=(crate::i18n::t("e.g., VIP_COMMUNITY, BOOSTER_LEVEL_2")) class=(FORM_INPUT_CLASS);
+                    p class="text-xs text-neutral-500" { (crate::i18n::t("Separate values with commas. Leave this blank to turn the filter off. Feature names must match the community feature exactly, including case.")) }
                 }
             }
             div class="mt-4 space-y-2 rounded-lg border border-neutral-200 bg-neutral-50 p-3 text-xs text-neutral-600" {
                 @if rule.id == "premium" {
                     p class="text-blue-800" {
-                        "The premium trait is given to users automatically when they get premium. Don't rename it."
+                        (crate::i18n::t("The premium trait is given to users automatically when they get premium. Don't rename it."))
                     }
                 }
                 p {
-                    "A rule with filters applies only when every listed trait and every listed feature matches. A rule with only traits changes user limits and message limits for those users. A rule with only features changes community limits and message limits inside those communities. A rule with both only changes message limits, such as message length and attachments, for those users inside those communities."
+                    (crate::i18n::t("A rule with filters applies only when every listed trait and every listed feature matches. A rule with only traits changes user limits and message limits for those users. A rule with only features changes community limits and message limits inside those communities. A rule with both only changes message limits, such as message length and attachments, for those users inside those communities."))
                 }
             }
         },
@@ -554,7 +554,7 @@ fn numeric_field(
             p class="text-xs text-neutral-500" {
                 (metadata.description)
                 @if let (Some(min), Some(max)) = (metadata.min, metadata.max) {
-                    " (Allowed: " (min) "-" (max) ")"
+                    (crate::i18n::t(" (Allowed: ")) (min) "-" (max) ")"
                 }
             }
             div class="flex flex-wrap items-center gap-3" {
@@ -573,7 +573,7 @@ fn numeric_field(
                 }
                 @if let Some(default_value) = default_value {
                     span class="text-xs text-neutral-500" {
-                        "Default: " (format_value_with_unit(default_value, metadata.unit.as_deref()))
+                        (crate::i18n::t("Default: ")) (format_value_with_unit(default_value, metadata.unit.as_deref()))
                     }
                 }
             }
@@ -590,7 +590,7 @@ fn field_label_row(base: &str, key: &str, metadata: &LimitKeyMetadata, modified:
             }
             span class=(scope_class(&metadata.scope)) { (scope_label(&metadata.scope)) }
             @if modified {
-                span class="rounded bg-neutral-100 px-1.5 py-0.5 text-neutral-700 text-xs" { "Modified" }
+                span class="rounded bg-neutral-100 px-1.5 py-0.5 text-neutral-700 text-xs" { (crate::i18n::t("Modified")) }
             }
         }
     }
@@ -646,30 +646,30 @@ fn create_rule_section(
                 div class="space-y-4" {
                     div class="space-y-2" {
                         label for="new-rule-id" class="font-semibold text-neutral-500 text-xs uppercase tracking-wide" {
-                            "Rule ID"
+                            (crate::i18n::t("Rule ID"))
                         }
                         input type="text" id="new-rule-id" name="rule_id" required
-                            placeholder="e.g., supporter, vip, custom" class=(FORM_INPUT_CLASS);
-                        p class="text-xs text-neutral-500" { "Unique identifier for this rule." }
+                            placeholder=(crate::i18n::t("e.g., supporter, vip, custom")) class=(FORM_INPUT_CLASS);
+                        p class="text-xs text-neutral-500" { (crate::i18n::t("Unique identifier for this rule.")) }
                     }
                     div class="grid grid-cols-1 gap-4 sm:grid-cols-2" {
                         div class="space-y-2" {
                             label for="new-rule-traits" class="font-semibold text-neutral-500 text-xs uppercase tracking-wide" {
-                                "User traits (optional)"
+                                (crate::i18n::t("User traits (optional)"))
                             }
                             input type="text" id="new-rule-traits" name="traits"
-                                placeholder="e.g., premium, supporter" class=(FORM_INPUT_CLASS);
+                                placeholder=(crate::i18n::t("e.g., premium, supporter")) class=(FORM_INPUT_CLASS);
                         }
                         div class="space-y-2" {
                             label for="new-rule-features" class="font-semibold text-neutral-500 text-xs uppercase tracking-wide" {
-                                "Community features (optional)"
+                                (crate::i18n::t("Community features (optional)"))
                             }
                             input type="text" id="new-rule-features" name="guild_features"
-                                placeholder="e.g., VIP_COMMUNITY, BOOSTER_LEVEL_2" class=(FORM_INPUT_CLASS);
+                                placeholder=(crate::i18n::t("e.g., VIP_COMMUNITY, BOOSTER_LEVEL_2")) class=(FORM_INPUT_CLASS);
                         }
                     }
                     div class="rounded bg-neutral-50 p-3" {
-                        p class="text-xs text-neutral-500" { "Existing rule IDs: " (existing_ids) }
+                        p class="text-xs text-neutral-500" { (crate::i18n::t("Existing rule IDs: ")) (existing_ids) }
                     }
                     (form_actions(html! {
                         (submit_button("Create Rule"))

@@ -30,7 +30,7 @@ fn data_field_link_value(href: &str, display: &str, break_class: &str) -> Markup
 pub fn data_field(label: &str, value: Markup) -> Markup {
     html! {
         div class="flex min-w-0 flex-col gap-1" {
-            p class="text-xs text-gray-500" { (label) }
+            p class="text-xs text-gray-500" { (crate::i18n::t(label)) }
             (value)
         }
     }

@@ -22,7 +22,7 @@ pub fn format_user_display(
 
 pub fn user_name(users: &[AdminUser], id: &str) -> String {
     if id == SYSTEM_USER_ID {
-        return "System".to_owned();
+        return crate::i18n::t("System").to_owned();
     }
     users.iter().find(|user| user.id == id).map_or_else(
         || id.to_owned(),
@@ -39,7 +39,7 @@ pub fn user_name(users: &[AdminUser], id: &str) -> String {
 
 pub fn user_link(base: &str, users: &[AdminUser], id: &str) -> Markup {
     if id == SYSTEM_USER_ID {
-        return html! { "System" };
+        return html! { (crate::i18n::t("System")) };
     }
     html! {
         a href={(base) "/users/" (id)} class="text-blue-600 hover:underline" { (user_name(users, id)) }

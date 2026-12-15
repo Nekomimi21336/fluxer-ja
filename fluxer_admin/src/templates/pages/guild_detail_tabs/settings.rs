@@ -99,7 +99,7 @@ pub fn settings_tab(
                         div class="space-y-2" {
                             label for="guild-max-stage-video-channel-users"
                                 class="block text-sm font-medium text-neutral-700" {
-                                "Stage Video Limit"
+                                (crate::i18n::t("Stage Video Limit"))
                             }
                             input type="number"
                                 id="guild-max-stage-video-channel-users"
@@ -110,16 +110,16 @@ pub fn settings_tab(
                                 value=(guild.max_stage_video_channel_users.unwrap_or(STAGE_VIDEO_LIMIT_DEFAULT))
                                 class=(INPUT_CLS);
                             p class="text-xs text-neutral-500" {
-                                "Speakers in a stage can use video while the stage has at most this many people. The default is " (STAGE_VIDEO_LIMIT_DEFAULT) "."
+                                (crate::i18n::t("Speakers in a stage can use video while the stage has at most this many people. The default is ")) (STAGE_VIDEO_LIMIT_DEFAULT) "."
                             }
                         }
                     }
                     div class="mt-6 space-y-4 border-t border-neutral-200 pt-6" {
                         h3 class="text-sm font-semibold text-neutral-900" {
-                            "Content Rating"
+                            (crate::i18n::t("Content Rating"))
                         }
                         p class="text-sm text-neutral-500" {
-                            "Adult content is hidden from accounts that cannot see mature content. Content warnings are an advisory shown before entering, with optional custom copy."
+                            (crate::i18n::t("Adult content is hidden from accounts that cannot see mature content. Content warnings are an advisory shown before entering, with optional custom copy."))
                         }
                         input type="hidden" name="nsfw_submitted" value="1";
                         input type="hidden" name="content_warning_submitted" value="1";
@@ -142,18 +142,18 @@ pub fn settings_tab(
                         div class="space-y-2" {
                             label for="guild-content-warning-text"
                                 class="block text-sm font-medium text-neutral-700" {
-                                "Custom warning text"
+                                (crate::i18n::t("Custom warning text"))
                             }
                             textarea id="guild-content-warning-text"
                                 name="content_warning_text"
                                 maxlength=(CONTENT_WARNING_TEXT_MAX_LENGTH)
                                 rows="3"
-                                placeholder="This contains sensitive content."
+                                placeholder=(crate::i18n::t("This contains sensitive content."))
                                 class=(INPUT_CLS) {
                                 (guild.content_warning_text.as_deref().unwrap_or(""))
                             }
                             p class="text-xs text-neutral-500" {
-                                "Up to " (CONTENT_WARNING_TEXT_MAX_LENGTH) " characters. Shown verbatim in the consent dialog when the warning is enabled. Leave empty to use the localized default."
+                                (crate::i18n::t("Up to ")) (CONTENT_WARNING_TEXT_MAX_LENGTH) (crate::i18n::t(" characters. Shown verbatim in the consent dialog when the warning is enabled. Leave empty to use the localized default."))
                             }
                         }
                     }
@@ -242,7 +242,7 @@ pub fn settings_tab(
                                 class="inline-flex items-center rounded-md bg-brand-primary px-4 \
                                        py-2 text-sm font-medium text-white shadow-sm \
                                        hover:bg-brand-primary-dark" {
-                                "Update Name"
+                                (crate::i18n::t("Update Name"))
                             }
                         }))
                     }
@@ -318,7 +318,7 @@ fn settings_tab_readonly(guild: &GuildDetailInfo, username_sign_in: bool) -> Mar
         div class="space-y-6" {
             (card_with_header("Guild Settings", html! {
                 p class="mb-4 text-sm text-neutral-500" {
-                    "You do not have permission to edit guild settings."
+                    (crate::i18n::t("You do not have permission to edit guild settings."))
                 }
                 div class="grid gap-4 md:grid-cols-2" {
                     (readonly_field("Verification Level", verification_label))

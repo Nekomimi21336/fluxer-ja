@@ -11,11 +11,11 @@ pub fn empty_state_full(icon: Option<Markup>, title: &str, description: Option<&
                 }
             }
             p class="text-sm font-medium text-neutral-900" {
-                (title)
+                (crate::i18n::t(title))
             }
             @if let Some(desc) = description {
                 p class="mt-1 text-sm text-neutral-500" {
-                    (desc)
+                    (crate::i18n::t(desc))
                 }
             }
         }
@@ -31,14 +31,14 @@ pub fn not_found_state(
     html! {
         div class="flex flex-col items-center justify-center py-16 text-center" {
             h2 class="text-xl font-semibold text-neutral-900 mb-2" {
-                (entity_type) " Not Found"
+                (crate::trf!("{} Not Found", crate::i18n::t(entity_type)))
             }
             p class="text-neutral-500 text-sm mb-4" {
-                "No " (entity_type.to_lowercase()) " found with ID " (entity_id)
+                (crate::trf!("No {} found with ID {}", crate::i18n::t(entity_type).to_lowercase(), entity_id))
             }
             a href=(back_url.unwrap_or("javascript:history.back()"))
                 class="text-sm text-blue-600 hover:text-blue-800 hover:underline" {
-                (back_label.unwrap_or("Go back"))
+                (crate::i18n::t(back_label.unwrap_or("Go back")))
             }
         }
     }

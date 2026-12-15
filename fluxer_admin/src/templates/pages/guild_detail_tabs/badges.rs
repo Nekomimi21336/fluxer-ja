@@ -28,7 +28,7 @@ pub fn badges_tab(
         div class="space-y-6" {
             (card_with_header("Badges", html! {
                 p class="mb-4 text-sm text-neutral-500" {
-                    "Badges show next to the guild name, after its verified, partnered or discoverable badge."
+                    (crate::i18n::t("Badges show next to the guild name, after its verified, partnered or discoverable badge."))
                 }
                 (custom_badge_assignment(config, assignment, &BadgeAssignmentTargets {
                     badge_type: CustomBadgeType::Guild,

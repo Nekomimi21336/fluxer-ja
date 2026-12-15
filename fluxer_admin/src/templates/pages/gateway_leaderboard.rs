@@ -30,10 +30,10 @@ pub(crate) fn guild_leaderboard(
                        lg:flex-row lg:items-end lg:justify-between" {
                 div class="flex flex-col gap-2" {
                     h2 class="text-gray-900 tracking-tight text-base" {
-                        "Guild Memory Leaderboard (Top " (limit) ")"
+                        (crate::i18n::t("Guild Memory Leaderboard (Top ")) (limit) ")"
                     }
                     p class="text-sm text-neutral-500" {
-                        "Guilds ranked by memory usage"
+                        (crate::i18n::t("Guilds ranked by memory usage"))
                     }
                 }
                 form method="get" action={(base) "/gateway"}
@@ -46,37 +46,37 @@ pub(crate) fn guild_leaderboard(
                         class="inline-flex items-center justify-center gap-2 font-medium \
                                rounded-lg bg-neutral-50 text-neutral-700 border \
                                border-neutral-300 px-3 py-1.5 text-sm" {
-                        "Apply"
+                        (crate::i18n::t("Apply"))
                     }
                 }
             }
             @if guilds.is_empty() {
-                div class="p-6 text-center text-neutral-600" { "No guilds in memory" }
+                div class="p-6 text-center text-neutral-600" { (crate::i18n::t("No guilds in memory")) }
             } @else {
                 div class="table-scroll overflow-x-auto" {
                     table class="w-full" {
                         thead class="border-neutral-200 border-b bg-neutral-50" {
                             tr {
                                 th class="px-6 py-3 text-left text-neutral-600 text-xs uppercase" {
-                                    "Rank"
+                                    (crate::i18n::t("Rank"))
                                 }
                                 th class="px-6 py-3 text-left text-neutral-600 text-xs uppercase" {
-                                    "Guild"
+                                    (crate::i18n::t("Guild"))
                                 }
                                 th class="px-6 py-3 text-left text-neutral-600 text-xs uppercase" {
-                                    "Node"
+                                    (crate::i18n::t("Node"))
                                 }
                                 th class="px-6 py-3 text-right text-neutral-600 text-xs uppercase" {
-                                    "RAM Usage"
+                                    (crate::i18n::t("RAM Usage"))
                                 }
                                 th class="px-6 py-3 text-right text-neutral-600 text-xs uppercase" {
-                                    "Members"
+                                    (crate::i18n::t("Members"))
                                 }
                                 th class="px-6 py-3 text-right text-neutral-600 text-xs uppercase" {
-                                    "Sessions"
+                                    (crate::i18n::t("Sessions"))
                                 }
                                 th class="px-6 py-3 text-right text-neutral-600 text-xs uppercase" {
-                                    "Presences"
+                                    (crate::i18n::t("Presences"))
                                 }
                             }
                         }

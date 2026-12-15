@@ -46,12 +46,12 @@ pub fn custom_status_body(
 ) -> Markup {
     let Some(live) = live else {
         return html! {
-            p class="text-sm text-neutral-600" { "The current custom status could not be loaded." }
+            p class="text-sm text-neutral-600" { (crate::i18n::t("The current custom status could not be loaded.")) }
         };
     };
     let Some(status) = live.custom_status.as_ref() else {
         return html! {
-            p class="text-sm text-neutral-600" { "No custom status is set right now." }
+            p class="text-sm text-neutral-600" { (crate::i18n::t("No custom status is set right now.")) }
         };
     };
     let expires_at = status
@@ -67,7 +67,7 @@ pub fn custom_status_body(
             }
             @if live.expired {
                 p class="text-sm text-neutral-600" {
-                    "This status has expired and other users no longer see it, so there is nothing to clear."
+                    (crate::i18n::t("This status has expired and other users no longer see it, so there is nothing to clear."))
                 }
             } @else if form.can_clear {
                 form method="post"
@@ -96,7 +96,7 @@ pub fn custom_status_body(
                             plain_note_help: "Staff only. Saved in the audit log.",
                             enforcement_extra: html! {
                                 p class=(FIELD_HELP_CLASS) {
-                                    "The current status is saved as evidence before it is cleared. The cleared status is the fact, so evidence and a note to the user are optional."
+                                    (crate::i18n::t("The current status is saved as evidence before it is cleared. The cleared status is the fact, so evidence and a note to the user are optional."))
                                 }
                             },
                         }))

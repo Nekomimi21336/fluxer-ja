@@ -147,7 +147,7 @@ pub fn bans_page(
         (page_header(ban_cfg.title, None))
         @if username_sign_in && ban_cfg.active_page == "email-bans" {
             div class="mb-6" {
-                (alert_info(html! { "People sign in with a username on this instance. Accounts have no email address, so email bans have no effect." }))
+                (alert_info(html! { (crate::i18n::t("People sign in with a username on this instance. Accounts have no email address, so email bans have no effect.")) }))
             }
         }
         div class="grid gap-6 lg:grid-cols-2" {
@@ -180,7 +180,7 @@ fn ban_card(base: &str, cfg: &BanConfig, csrf_token: &str) -> Markup {
                 @if let Some(title) = cfg.add_title {
                     (title)
                 } @else {
-                    "Ban " (cfg.input_label)
+                    (crate::i18n::t("Ban ")) (cfg.input_label)
                 }
             }
             @if let Some(help) = cfg.add_help {
@@ -207,7 +207,7 @@ fn check_ban_card(base: &str, cfg: &BanConfig, csrf_token: &str) -> Markup {
     html! {
         div class="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm sm:p-6" {
             h3 class="text-base font-medium text-neutral-900 mb-4" {
-                "Check " (cfg.input_label) " Ban Status"
+                (crate::i18n::t("Check ")) (cfg.input_label) (crate::i18n::t(" Ban Status"))
             }
             form method="post" action={(base) (cfg.route) "?action=check&_csrf=" (csrf_token)}
                 hx-post={(base) (cfg.route) "?action=check&_csrf=" (csrf_token)}
@@ -226,7 +226,7 @@ fn unban_card(base: &str, cfg: &BanConfig, csrf_token: &str) -> Markup {
     html! {
         div class="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm sm:p-6" {
             h3 class="text-base font-medium text-neutral-900 mb-4" {
-                "Remove " (cfg.input_label) " Ban"
+                (crate::i18n::t("Remove ")) (cfg.input_label) (crate::i18n::t(" Ban"))
             }
             form method="post" action={(base) (cfg.route) "?action=unban&_csrf=" (csrf_token)}
                 hx-post={(base) (cfg.route) "?action=unban&_csrf=" (csrf_token)}
@@ -246,10 +246,10 @@ fn bulk_ban_card(base: &str, cfg: &BanConfig, csrf_token: &str) -> Markup {
     html! {
         div class="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm sm:p-6" {
             h3 class="text-base font-medium text-neutral-900 mb-4" {
-                "Bulk Ban " (cfg.entity_name)
+                (crate::i18n::t("Bulk Ban ")) (cfg.entity_name)
             }
             p class="text-sm text-neutral-500 mb-4" {
-                "Paste one " (cfg.entity_name) " per line. Invalid entries will be skipped."
+                (crate::i18n::t("Paste one ")) (cfg.entity_name) (crate::i18n::t(" per line. Invalid entries will be skipped."))
             }
             form method="post" action={(base) (cfg.route) "?action=bulk-ban&_csrf=" (csrf_token)}
                 hx-post={(base) (cfg.route) "?action=bulk-ban&_csrf=" (csrf_token)}
@@ -270,22 +270,22 @@ fn file_upload_ban_card(base: &str, cfg: &BanConfig, csrf_token: &str) -> Markup
     html! {
         div class="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm sm:p-6" {
             h3 class="text-base font-medium text-neutral-900 mb-4" {
-                "Upload files to hash and ban"
+                (crate::i18n::t("Upload files to hash and ban"))
             }
             p class="text-sm text-neutral-500 mb-4" {
-                "Upload image or video files. The browser computes SHA-256 for each file and submits the hashes."
+                (crate::i18n::t("Upload image or video files. The browser computes SHA-256 for each file and submits the hashes."))
             }
             div id="file-upload-zone"
                 class="rounded-lg border-2 border-neutral-300 border-dashed p-6 text-center transition-colors hover:border-neutral-400" {
                 input type="file" id="file-upload-input" multiple accept="image/*,video/*" class="hidden";
                 div class="space-y-2" {
                     p class="text-neutral-600 text-sm" {
-                        "Drag and drop files here, or "
+                        (crate::i18n::t("Drag and drop files here, or "))
                         button type="button" id="file-upload-browse"
-                            class="font-medium text-blue-600 hover:text-blue-700" { "browse" }
+                            class="font-medium text-blue-600 hover:text-blue-700" { (crate::i18n::t("browse")) }
                     }
                     p class="text-neutral-400 text-xs" {
-                        "Supports images (PNG, JPEG, WebP, GIF) and videos (MP4, WebM)"
+                        (crate::i18n::t("Supports images (PNG, JPEG, WebP, GIF) and videos (MP4, WebM)"))
                     }
                 }
             }
@@ -293,9 +293,9 @@ fn file_upload_ban_card(base: &str, cfg: &BanConfig, csrf_token: &str) -> Markup
                 div class="mb-2 flex items-center justify-between" {
                     p class="text-sm text-neutral-700" {
                         span id="file-upload-progress" { "0/0" }
-                        " files processed"
+                        (crate::i18n::t(" files processed"))
                     }
-                    span id="file-upload-spinner" class="hidden text-neutral-400 text-xs" { "Processing..." }
+                    span id="file-upload-spinner" class="hidden text-neutral-400 text-xs" { (crate::i18n::t("Processing...")) }
                 }
                 div id="file-upload-list" class="max-h-60 space-y-1 overflow-y-auto" {}
             }
@@ -367,7 +367,7 @@ fn file_upload_ban_card(base: &str, cfg: &BanConfig, csrf_token: &str) -> Markup
 		var detailSpan = document.createElement('span');
 		detailSpan.className = 'flex-shrink-0 text-neutral-400 text-xs';
 		detailSpan.id = 'file-detail-' + index;
-		detailSpan.textContent = 'Computing SHA-256...';
+		detailSpan.textContent = window.__fluxerAdminT('Computing SHA-256...');
 		row.appendChild(statusIcon);
 		row.appendChild(nameSpan);
 		row.appendChild(detailSpan);
@@ -378,11 +378,11 @@ fn file_upload_ban_card(base: &str, cfg: &BanConfig, csrf_token: &str) -> Markup
 				var hashArray = Array.from(new Uint8Array(hashBuffer));
 				var sha256Hex = hashArray.map(function(b) { return b.toString(16).padStart(2, '0'); }).join('');
 				sha256Results.push(sha256Hex);
-				document.getElementById('file-detail-' + index).textContent = 'SHA: ' + sha256Hex.substring(0, 16) + '...';
+				document.getElementById('file-detail-' + index).textContent = window.__fluxerAdminT('SHA: ') + sha256Hex.substring(0, 16) + '...';
 				document.getElementById('file-icon-' + index).textContent = 'OK';
 				fileComplete();
 			}).catch(function() {
-				document.getElementById('file-detail-' + index).textContent = 'Error computing SHA-256';
+				document.getElementById('file-detail-' + index).textContent = window.__fluxerAdminT('Error computing SHA-256');
 				document.getElementById('file-icon-' + index).textContent = 'ERR';
 				fileComplete();
 			});
@@ -410,7 +410,7 @@ fn duration_field() -> Markup {
     html! {
         div class="space-y-1" {
             label for="duration_hours" class="block text-sm font-medium text-neutral-700" {
-                "Duration"
+                (crate::i18n::t("Duration"))
             }
             select id="duration_hours" name="duration_hours"
                 class="block w-full rounded-md border border-neutral-300 px-3 py-2 text-sm \

@@ -6,4 +6,5 @@ pub mod csrf;
 pub mod default_avatars;
 pub mod flash;
 pub mod htmx;
+pub mod locale;
 pub mod self_hosted;

@@ -53,7 +53,7 @@ pub(super) fn sso_config_section(
                         (alert(
                             AlertVariant::Warning,
                             Some("SSO is off until you add an issuer."),
-                            html! { "Fill in Issuer below, or run rexctl config set sso.issuer <issuer URL> on the server." },
+                            html! { (crate::i18n::t("Fill in Issuer below, or run rexctl config set sso.issuer <issuer URL> on the server.")) },
                         ))
                     }
                     div class="flex flex-col gap-2" {
@@ -72,7 +72,7 @@ pub(super) fn sso_config_section(
                             enabled: true,
                         }.render())
                         p class="text-xs text-neutral-500" {
-                            "If your provider is down, run rexctl admins sign-in-link <admin> on the server to get in."
+                            (crate::i18n::t("If your provider is down, run rexctl admins sign-in-link <admin> on the server to get in."))
                         }
                         (Checkbox {
                             name: "sso_auto_provision",
@@ -82,7 +82,7 @@ pub(super) fn sso_config_section(
                             enabled: true,
                         }.render())
                         p class="text-xs text-neutral-500" {
-                            "New people get an account even when registration is closed, and still wait for approval if accounts need it. Limit who gets in at your provider or with Allowed Email Domains."
+                            (crate::i18n::t("New people get an account even when registration is closed, and still wait for approval if accounts need it. Limit who gets in at your provider or with Allowed Email Domains."))
                         }
                         (Checkbox {
                             name: "sso_username_from_provider",
@@ -93,9 +93,9 @@ pub(super) fn sso_config_section(
                         }.render())
                         p class="text-xs text-neutral-500" {
                             @if identity.is_username() {
-                                "Every SSO sign-in sets the person's username from the provider, and people can't change it in Fluxer."
+                                (crate::i18n::t("Every SSO sign-in sets the person's username from the provider, and people can't change it in Fluxer."))
                             } @else {
-                                "Only for instances where people sign in with a username."
+                                (crate::i18n::t("Only for instances where people sign in with a username."))
                             }
                         }
                     }
@@ -105,7 +105,7 @@ pub(super) fn sso_config_section(
                             html! {
                                 input type="text" id="sso_issuer" name="sso_issuer"
                                     value=(sso.issuer.as_deref().unwrap_or(""))
-                                    placeholder="https://idp.example.com"
+                                    placeholder=(crate::i18n::t("https://idp.example.com"))
                                     class=(FORM_INPUT_CLASS);
                             },
                         ))
@@ -116,7 +116,7 @@ pub(super) fn sso_config_section(
                                 ("leave", "Leave them on the old issuer"),
                             ], ""))
                             p class="text-xs text-neutral-500" {
-                                "Only used for this save. Move them when it's the same provider at a new address. Leave them when it's a different provider."
+                                (crate::i18n::t("Only used for this save. Move them when it's the same provider at a new address. Leave them when it's a different provider."))
                             }
                         }
                     }
@@ -146,7 +146,7 @@ pub(super) fn sso_config_section(
                         div class="space-y-2" {
                             (form_field_group("Client Secret", "sso_client_secret", false, None, None, html! {
                                 input type="password" id="sso_client_secret" name="sso_client_secret"
-                                    placeholder="Leave blank to keep existing"
+                                    placeholder=(crate::i18n::t("Leave blank to keep existing"))
                                     class=(FORM_INPUT_CLASS);
                             }))
                             (Checkbox {
@@ -188,10 +188,10 @@ pub(super) fn sso_config_section(
                             false,
                         ))
                         p class="text-xs text-neutral-500" {
-                            "Only used in single-community mode. Write one mapping per line, as the group name the provider sends, \"=\" and the ID of a role in the single community. \
+                            (crate::i18n::t("Only used in single-community mode. Write one mapping per line, as the group name the provider sends, \"=\" and the ID of a role in the single community. \
                              At every SSO sign-in, members get each listed role whose group they are in and lose each listed role whose group they left. \
                              Roles not listed here are never changed. If the provider sends no groups claim, members lose every listed role. Keycloak leaves the claim out when someone is in no groups. \
-                             Leave the claim empty to use \"groups\"."
+                             Leave the claim empty to use \"groups\"."))
                         }
                     }
                     (form_actions(html! {

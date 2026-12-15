@@ -49,7 +49,7 @@ pub fn applications_list_page(
         @if let Some(count) = owner_count {
             (page_header_with_actions("Applications", None, html! {
                 p class="text-sm text-neutral-500" {
-                    (count) " owned by "
+                    (count) (crate::i18n::t(" owned by "))
                     a href={(base) "/users/" (owner_id_query)}
                         class="transition-colors hover:text-blue-600 hover:underline" {
                         (owner_id_query)
@@ -63,7 +63,7 @@ pub fn applications_list_page(
         div class="space-y-4 mb-6" {
             div class="space-y-2" {
                 h3 class="text-sm font-medium text-neutral-900" {
-                    "Look up by application ID"
+                    (crate::i18n::t("Look up by application ID"))
                 }
                 (search_input(
                     "application_id",
@@ -75,7 +75,7 @@ pub fn applications_list_page(
             }
             div class="space-y-2" {
                 h3 class="text-sm font-medium text-neutral-900" {
-                    "List applications owned by user"
+                    (crate::i18n::t("List applications owned by user"))
                 }
                 (search_input(
                     "owner_id",
@@ -154,10 +154,10 @@ fn render_application_card(config: &AdminConfig, base: &str, app: &Application) 
                     (app.name)
                 }
                 p class="text-sm text-neutral-500 break-all" {
-                    "ID: " (app.id)
+                    (crate::i18n::t("ID: ")) (app.id)
                 }
                 p class="text-sm text-neutral-500" {
-                    "Owner: "
+                    (crate::i18n::t("Owner: "))
                     a href={(base) "/users/" (owner_id)}
                         class="transition-colors hover:text-blue-600 hover:underline" {
                         (owner_display)
@@ -165,7 +165,7 @@ fn render_application_card(config: &AdminConfig, base: &str, app: &Application) 
                 }
                 @if let Some(ref bot_id) = app.bot_user_id {
                     p class="text-sm text-neutral-500" {
-                        "Bot user: "
+                        (crate::i18n::t("Bot user: "))
                         a href={(base) "/users/" (bot_id)}
                             class="transition-colors hover:text-blue-600 hover:underline" {
                             (format_bot_display(app))
@@ -173,7 +173,7 @@ fn render_application_card(config: &AdminConfig, base: &str, app: &Application) 
                     }
                 } @else {
                     p class="text-sm text-neutral-500" {
-                        "No bot user (OAuth2 only)"
+                        (crate::i18n::t("No bot user (OAuth2 only)"))
                     }
                 }
             }
@@ -181,7 +181,7 @@ fn render_application_card(config: &AdminConfig, base: &str, app: &Application) 
                 class="inline-flex items-center rounded-md bg-brand-primary px-4 py-2 \
                        text-sm font-medium text-white shadow-sm \
                        hover:bg-brand-primary-dark" {
-                "View Details"
+                (crate::i18n::t("View Details"))
             }
         }
     })

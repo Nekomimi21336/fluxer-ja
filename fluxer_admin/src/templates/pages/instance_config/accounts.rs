@@ -72,19 +72,19 @@ pub(super) fn account_identity_section(account_identity: &AccountIdentityConfigR
                     p class="text-sm text-neutral-600" {
                         @match account_identity.tag_style {
                             TagStyle::None => {
-                                "Each name belongs to one person and is shown without a tag."
+                                (crate::i18n::t("Each name belongs to one person and is shown without a tag."))
                             }
                             TagStyle::Random => {
-                                "Names have a random tag, like alex#4821, so several people can share a name."
+                                (crate::i18n::t("Names have a random tag, like alex#4821, so several people can share a name."))
                             }
                         }
                     }
                 }
                 p class="text-xs text-neutral-500" {
                     @if account_identity.mode.is_username() {
-                        "The sign-in method is chosen during setup. It cannot be changed once setup is complete or the first account exists."
+                        (crate::i18n::t("The sign-in method is chosen during setup. It cannot be changed once setup is complete or the first account exists."))
                     } @else {
-                        "The sign-in method and the username tags are chosen during setup. They cannot be changed once setup is complete or the first account exists."
+                        (crate::i18n::t("The sign-in method and the username tags are chosen during setup. They cannot be changed once setup is complete or the first account exists."))
                     }
                 }
             }
@@ -247,8 +247,8 @@ pub(super) fn accounts_section(
                             &auth.identifier_first,
                         ))
                         p class="text-xs text-neutral-500" {
-                            "Clients ask for an email first, then offer a password, a passkey or a \
-                             code sent by email. Email codes need working email delivery."
+                            (crate::i18n::t("Clients ask for an email first, then offer a password, a passkey or a \
+                             code sent by email. Email codes need working email delivery."))
                         }
                     }
                     div class="flex flex-wrap items-center gap-2" {
@@ -273,7 +273,7 @@ pub(super) fn accounts_section(
                                 wording.step
                             ))
                         } @else {
-                            "Turn on the proof-of-work check first. Instant accounts need it."
+                            (crate::i18n::t("Turn on the proof-of-work check first. Instant accounts need it."))
                         }
                     }
                     (NumberField {
@@ -293,9 +293,9 @@ pub(super) fn accounts_section(
                         &accounts.date_of_birth,
                     ))
                     p class="text-xs text-neutral-500" {
-                        "With \u{201c}Don't ask\u{201d}, new accounts do not store a date of birth and \
+                        (crate::i18n::t("With \u{201c}Don't ask\u{201d}, new accounts do not store a date of birth and \
                          are treated as adults. Accounts that gave a date of birth under 18 still \
-                         cannot see mature content."
+                         cannot see mature content."))
                     }
                     div class="flex flex-col gap-2" {
                         (NumberField {
@@ -320,9 +320,9 @@ pub(super) fn accounts_section(
                             &accounts.verification_basis,
                         ))
                         p class="text-xs text-neutral-500" {
-                            "Turning email delivery on, or choosing \u{201c}A confirmed email\u{201d}, \
+                            (crate::i18n::t("Turning email delivery on, or choosing \u{201c}A confirmed email\u{201d}, \
                              makes accounts that have a password but an unconfirmed email count as \
-                             not set up until they confirm it."
+                             not set up until they confirm it."))
                         }
                     }
                     (choice_select(
@@ -350,7 +350,7 @@ pub(super) fn accounts_section(
                         ))
                     }
                     div class="space-y-4 border-t border-neutral-200 pt-6" {
-                        h3 class="text-sm font-semibold text-neutral-900" { "Accounts with no way back in" }
+                        h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Accounts with no way back in")) }
                         div class="grid grid-cols-1 gap-4 sm:grid-cols-3" {
                             (choice_select(
                                 "accounts_unclaimed_cleanup_mode",
@@ -385,7 +385,7 @@ pub(super) fn accounts_section(
                     }
                     div class="space-y-4 border-t border-neutral-200 pt-6" {
                         div class="flex flex-wrap items-center gap-2" {
-                            h3 class="text-sm font-semibold text-neutral-900" { "Accounts that never gave a date of birth" }
+                            h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Accounts that never gave a date of birth")) }
                             @if dob_missing.mode != CleanupMode::Off && accounts.date_of_birth == DateOfBirthPolicy::Off {
                                 (badge("Inactive: the date of birth is not asked for", BadgeVariant::Warning))
                             }
@@ -414,7 +414,7 @@ pub(super) fn accounts_section(
                         }
                     }
                     div class="space-y-4 border-t border-neutral-200 pt-6" {
-                        h3 class="text-sm font-semibold text-neutral-900" { "Inactive accounts" }
+                        h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Inactive accounts")) }
                         div class="grid grid-cols-1 gap-4 sm:grid-cols-3" {
                             (choice_select(
                                 "accounts_inactivity_deletion_mode",

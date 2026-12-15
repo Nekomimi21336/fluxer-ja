@@ -153,15 +153,15 @@ pub fn report_group_page(
             @if arrived_later > 0 {
                 (alert(AlertVariant::Warning, None, html! {
                     @if arrived_later == 1 {
-                        "1 report was filed after you opened this group. It was left open and is marked below."
+                        (crate::i18n::t("1 report was filed after you opened this group. It was left open and is marked below."))
                     } @else {
-                        (arrived_later) " reports were filed after you opened this group. They were left open and are marked below."
+                        (arrived_later) (crate::i18n::t(" reports were filed after you opened this group. They were left open and are marked below."))
                     }
                 }))
             }
             @if reports.is_empty() {
                 (section_card(None, None, None, html! {
-                    p class="text-neutral-600 text-sm" { "No reports in this group match the filters." }
+                    p class="text-neutral-600 text-sm" { (crate::i18n::t("No reports in this group match the filters.")) }
                 }))
             } @else {
                 div class="grid grid-cols-1 gap-6 lg:grid-cols-3" {
@@ -216,20 +216,20 @@ fn summary_card(
                     (target_identity(config, view.target_key, report))
                 }
                 p class="text-neutral-700 text-sm" data-report-group-summary="" {
-                    (count_noun(shown, "report", "reports")) " from " (count_noun(reporters, "reporter", "reporters"))
+                    (count_noun(shown, "report", "reports")) (crate::i18n::t(" from ")) (count_noun(reporters, "reporter", "reporters"))
                     @if open != shown {
-                        ", " (open) " of them open"
+                        ", " (open) (crate::i18n::t(" of them open"))
                     }
                     "."
                     @if view.reports.total > shown {
-                        " This page shows the oldest " (shown) " of " (view.reports.total) "."
+                        (crate::i18n::t(" This page shows the oldest ")) (shown) (crate::i18n::t(" of ")) (view.reports.total) "."
                     }
                 }
                 @if let (Some(oldest), Some(newest)) = (oldest, newest) {
                     p class="text-neutral-500 text-sm" {
-                        "Oldest filed " (format_admin_timestamp(oldest))
+                        (crate::i18n::t("Oldest filed ")) (format_admin_timestamp(oldest))
                         @if newest != oldest {
-                            ", newest filed " (format_admin_timestamp(newest))
+                            (crate::i18n::t(", newest filed ")) (format_admin_timestamp(newest))
                         }
                         "."
                     }
@@ -237,14 +237,14 @@ fn summary_card(
                 div class="flex flex-wrap gap-4 text-sm" {
                     @match kind {
                         "user" => {
-                            a href={(base) "/users/" (id)} class="text-blue-600 hover:underline" { "Open the user" }
-                            a href={(base) "/users/" (id) "?tab=reports"} class="text-blue-600 hover:underline" { "Every report about this user" }
+                            a href={(base) "/users/" (id)} class="text-blue-600 hover:underline" { (crate::i18n::t("Open the user")) }
+                            a href={(base) "/users/" (id) "?tab=reports"} class="text-blue-600 hover:underline" { (crate::i18n::t("Every report about this user")) }
                             @if can_take_action(auth.acls()) {
-                                a href=(take_action_href(base, id, None, None)) class="text-blue-600 hover:underline" { "Take action" }
+                                a href=(take_action_href(base, id, None, None)) class="text-blue-600 hover:underline" { (crate::i18n::t("Take action")) }
                             }
                         }
                         "guild" => {
-                            a href={(base) "/guilds/" (id)} class="text-blue-600 hover:underline" { "Open the community" }
+                            a href={(base) "/guilds/" (id)} class="text-blue-600 hover:underline" { (crate::i18n::t("Open the community")) }
                         }
                         _ => {}
                     }
@@ -291,15 +291,15 @@ fn section_card_markup(
                 h2 class="font-semibold text-base text-neutral-900" { (section.title) }
                 p class="text-neutral-500 text-sm" {
                     (count_noun(count, "report", "reports"))
-                    @if section.message_id.is_some() { " about this message" }
+                    @if section.message_id.is_some() { (crate::i18n::t(" about this message")) }
                     @if let Some(channel_id) = &first.reported_channel_id {
-                        " in "
+                        (crate::i18n::t(" in "))
                         a href=(message_lookup_href(base, channel_id, section.message_id))
                             class="text-blue-600 hover:underline" {
                             @if let Some(name) = &first.reported_channel_name {
                                 "#" (name)
                             } @else {
-                                "a direct message"
+                                (crate::i18n::t("a direct message"))
                             }
                         }
                     }
@@ -311,7 +311,7 @@ fn section_card_markup(
                         (context)
                     } @else {
                         p class="px-4 py-2 text-neutral-500 text-sm sm:px-6" {
-                            "The message is shown on the page of each report."
+                            (crate::i18n::t("The message is shown on the page of each report."))
                         }
                     }
                 }
@@ -324,7 +324,7 @@ fn section_card_markup(
             @if can_resolve && open.len() > 1 {
                 details class="border-neutral-200 border-t px-4 py-3 sm:px-6" {
                     summary class="cursor-pointer font-medium text-neutral-900 text-sm" {
-                        "Resolve these " (open.len()) " reports"
+                        (crate::i18n::t("Resolve these ")) (open.len()) (crate::i18n::t(" reports"))
                     }
                     div class="pt-3" {
                         (resolve_form(base, view, &open, page_url, &format!("{}-", section.anchor), &format!("Resolve {} reports", open.len())))
@@ -356,20 +356,20 @@ fn report_item(config: &AdminConfig, report: &ReportEntry, view: &ReportGroupVie
                 div class="min-w-0 flex flex-col gap-1" {
                     (reporter_cell(config, report))
                     div class="text-neutral-600 text-xs" {
-                        "Filed " (format_admin_timestamp(&report.reported_at))
+                        (crate::i18n::t("Filed ")) (format_admin_timestamp(&report.reported_at))
                         @if let Some(age) = age {
                             ", " (format_age(age))
                         }
                     }
                     @if later {
-                        div class="font-medium text-amber-800 text-xs" { "Filed after you opened this group" }
+                        div class="font-medium text-amber-800 text-xs" { (crate::i18n::t("Filed after you opened this group")) }
                     } @else if age.is_some_and(|age| age < RECENT_SECONDS) {
-                        div class="font-medium text-amber-800 text-xs" { "Filed in the last 15 minutes" }
+                        div class="font-medium text-amber-800 text-xs" { (crate::i18n::t("Filed in the last 15 minutes")) }
                     }
                 }
                 div class="flex flex-shrink-0 items-center gap-3" {
                     @if report.status != 0 {
-                        span class="text-neutral-500 text-xs" { "Resolved" }
+                        span class="text-neutral-500 text-xs" { (crate::i18n::t("Resolved")) }
                     }
                     button type="button"
                         data-drawer-open="report-peek"
@@ -381,11 +381,11 @@ fn report_item(config: &AdminConfig, report: &ReportEntry, view: &ReportGroupVie
                         hx-swap="innerHTML"
                         aria-label={"Peek report " (report.report_id)}
                         class="rounded-md border border-neutral-300 px-3 py-1 font-medium text-neutral-700 text-sm hover:bg-neutral-50" {
-                        "Peek"
+                        (crate::i18n::t("Peek"))
                     }
                     a href={(base) "/reports/" (report.report_id)}
                         class="font-medium text-blue-600 text-sm hover:underline" {
-                        "Details " (PreEscaped("&rarr;"))
+                        (crate::i18n::t("Details ")) (PreEscaped("&rarr;"))
                     }
                 }
             }
@@ -449,8 +449,8 @@ fn resolve_all_card(
         div class="lg:sticky lg:top-4" {
             (section_card(Some("Resolve all"), None, None, html! {
                 p class="text-neutral-600 text-sm" {
-                    "Resolves the " (count_noun(count, "open report", "open reports"))
-                    " on this page with one outcome and one comment. Each report still gets its own audit log entry and each reporter their own notice. Reports filed after this page loaded are left open."
+                    (crate::i18n::t("Resolves the ")) (count_noun(count, "open report", "open reports"))
+                    (crate::i18n::t(" on this page with one outcome and one comment. Each report still gets its own audit log entry and each reporter their own notice. Reports filed after this page loaded are left open."))
                 }
                 (resolve_form(base, view, open, page_url, "all-", &format!("Resolve {}", count_noun(count, "report", "reports"))))
             }))

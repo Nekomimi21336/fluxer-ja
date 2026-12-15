@@ -15,15 +15,15 @@ pub fn pager_with_missing(
     html! {
         div class="mt-4 flex items-center justify-between gap-3" {
             @if let Some(url) = prev {
-                a href=(url) class="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium text-neutral-700 hover:bg-neutral-50" { "← Previous" }
+                a href=(url) class="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium text-neutral-700 hover:bg-neutral-50" { (crate::i18n::t("← Previous")) }
             } @else if !omit_missing {
-                span class="rounded-md border border-neutral-200 bg-neutral-50 px-3 py-2 text-sm text-neutral-400" { "← Previous" }
+                span class="rounded-md border border-neutral-200 bg-neutral-50 px-3 py-2 text-sm text-neutral-400" { (crate::i18n::t("← Previous")) }
             }
             @if let Some(text) = label { span class="text-sm text-neutral-500" { (text) } }
             @if let Some(url) = next {
-                a href=(url) class="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium text-neutral-700 hover:bg-neutral-50" { "Next →" }
+                a href=(url) class="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium text-neutral-700 hover:bg-neutral-50" { (crate::i18n::t("Next →")) }
             } @else if !omit_missing {
-                span class="rounded-md border border-neutral-200 bg-neutral-50 px-3 py-2 text-sm text-neutral-400" { "Next →" }
+                span class="rounded-md border border-neutral-200 bg-neutral-50 px-3 py-2 text-sm text-neutral-400" { (crate::i18n::t("Next →")) }
             }
         }
     }

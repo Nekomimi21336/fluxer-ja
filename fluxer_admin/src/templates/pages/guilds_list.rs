@@ -104,16 +104,16 @@ pub fn guilds_list_page(
                         @let found = result_state.guilds.map(|guilds| guilds.len()).unwrap_or_default();
                         @let requested = params.requested_ids.len();
                         @let missing = requested.saturating_sub(found);
-                        (found) " of " (requested) " requested guild" (if requested == 1 { "" } else { "s" }) " found"
+                        (found) (crate::i18n::t(" of ")) (requested) (crate::i18n::t(" requested guild")) (if requested == 1 { "" } else { "s" }) (crate::i18n::t(" found"))
                         @if missing > 0 {
-                            " (" (missing) " missing)"
+                            " (" (missing) (crate::i18n::t(" missing)"))
                         }
                     }
                 }))
             } @else if let Some(count) = result_state.total {
                 (page_header_with_actions("Guilds", None, html! {
                     p class="text-sm font-normal text-neutral-500" {
-                        "Found " (count_noun(count, "result", "results")) " (showing "
+                        (crate::i18n::t("Found ")) (count_noun(count, "result", "results")) (crate::i18n::t(" (showing "))
                         (result_state.guilds.map(|guilds| guilds.len()).unwrap_or_default())
                         ")"
                     }
@@ -223,13 +223,13 @@ fn render_guilds_cards(config: &AdminConfig, guilds: &[GuildInfo]) -> Markup {
                                 }
                                 div class="space-y-0.5" {
                                     p class="text-sm font-normal text-neutral-500 break-all" {
-                                        "ID: " (guild.id)
+                                        (crate::i18n::t("ID: ")) (guild.id)
                                     }
                                     p class="text-sm font-normal text-neutral-500" {
-                                        "Members: " (guild.member_count)
+                                        (crate::i18n::t("Members: ")) (guild.member_count)
                                     }
                                     p class="text-sm font-normal text-neutral-500" {
-                                        "Owner: "
+                                        (crate::i18n::t("Owner: "))
                                         a href={(base) "/users/" (guild.owner_id)}
                                             class="transition-colors hover:text-blue-600 \
                                                    hover:underline" {
@@ -245,7 +245,7 @@ fn render_guilds_cards(config: &AdminConfig, guilds: &[GuildInfo]) -> Markup {
                                        focus:ring-2 focus:ring-offset-2 bg-neutral-900 text-white \
                                        hover:bg-neutral-800 px-3 py-1.5 text-sm w-fit \
                                        focus:ring-offset-white" {
-                                span { "View Details" }
+                                span { (crate::i18n::t("View Details")) }
                             }
                         }
                     }

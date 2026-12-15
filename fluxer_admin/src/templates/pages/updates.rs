@@ -40,7 +40,7 @@ pub fn strip(base: &str, report: Option<&Report>) -> Markup {
     html! {
         div class="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-blue-800 text-sm" role="status" {
             (text) " "
-            a href={(base) "/updates"} class=(LINK_CLASS) { "See how to upgrade" }
+            a href={(base) "/updates"} class=(LINK_CLASS) { (crate::i18n::t("See how to upgrade")) }
         }
     }
 }
@@ -53,12 +53,12 @@ pub fn updates_page(config: &AdminConfig, auth: &AuthContext, now: OffsetDateTim
     let content = if !config.self_hosted {
         html! {
             (page_header("Updates", None))
-            (alert_info(html! { "This page is for instances you run yourself." }))
+            (alert_info(html! { (crate::i18n::t("This page is for instances you run yourself.")) }))
         }
     } else if !acl::has_any_permission(auth.acls(), updates::REQUIRED_ACLS) {
         html! {
             (page_header("Updates", None))
-            (alert_info(html! { "Seeing updates needs the " code { (acl::INSTANCE_CONFIG_VIEW) } " permission." }))
+            (alert_info(html! { (crate::i18n::t("Seeing updates needs the ")) code { (acl::INSTANCE_CONFIG_VIEW) } (crate::i18n::t(" permission.")) }))
         }
     } else {
         updates_content(updates::visible(config, auth.acls()).as_ref(), now)
@@ -72,9 +72,9 @@ pub fn updates_content(report: Option<&Report>, now: OffsetDateTime) -> Markup {
             div class="space-y-6" {
                 (page_header("Updates", None))
                 (alert_info(html! {
-                    "Fluxer doesn't look for new releases by itself until you turn the check on with FLUXER_UPDATE_CHECK. "
-                    a href=(DOCS_URL) class=(LINK_CLASS) { "Upgrades and rollbacks" }
-                    " has the steps for every way of running Fluxer."
+                    (crate::i18n::t("Fluxer doesn't look for new releases by itself until you turn the check on with FLUXER_UPDATE_CHECK. "))
+                    a href=(DOCS_URL) class=(LINK_CLASS) { (crate::i18n::t("Upgrades and rollbacks")) }
+                    (crate::i18n::t(" has the steps for every way of running Fluxer."))
                 }))
             }
         };
@@ -96,22 +96,22 @@ fn status(report: &Report) -> Markup {
         div class="space-y-2 text-neutral-700 text-sm" {
             @if report.outdated {
                 p {
-                    "This instance runs Fluxer " (report.running) ". A newer release is out, and it lists releases in a format this one doesn't read."
+                    (crate::i18n::t("This instance runs Fluxer ")) (report.running) (crate::i18n::t(". A newer release is out, and it lists releases in a format this one doesn't read."))
                 }
             } @else if let Some(top) = report.newest() {
                 p {
-                    "This instance runs Fluxer " (report.running) ". Fluxer " (top.version)
-                    @if let Some(day) = updates::day(&top.date) { " came out on " (day) }
-                    @else { " is out" }
+                    (crate::i18n::t("This instance runs Fluxer ")) (report.running) (crate::i18n::t(". Fluxer ")) (top.version)
+                    @if let Some(day) = updates::day(&top.date) { (crate::i18n::t(" came out on ")) (day) }
+                    @else { (crate::i18n::t(" is out")) }
                     "."
                 }
                 @if report.newer.len() > 1 {
-                    p { "There are " (report.newer.len()) " releases since this one, and one upgrade takes you straight to the newest." }
+                    p { (crate::i18n::t("There are ")) (report.newer.len()) (crate::i18n::t(" releases since this one, and one upgrade takes you straight to the newest.")) }
                 }
             } @else if !report.latest.is_empty() {
-                p { "This instance runs Fluxer " (report.running) ", the newest release." }
+                p { (crate::i18n::t("This instance runs Fluxer ")) (report.running) (crate::i18n::t(", the newest release.")) }
             } @else {
-                p { "This instance runs Fluxer " (report.running) "." }
+                p { (crate::i18n::t("This instance runs Fluxer ")) (report.running) "." }
             }
         }
     }
@@ -127,13 +127,13 @@ fn upgrade(report: &Report) -> Markup {
                 button type="button"
                     class="cursor-pointer text-blue-600 hover:underline"
                     data-copy-value=(report.command)
-                    onclick="window.__adminCopyToClipboard && window.__adminCopyToClipboard(this.dataset.copyValue, this, 'Copied')" {
-                    "Copy command"
+                    onclick=(crate::trf!("window.__adminCopyToClipboard && window.__adminCopyToClipboard(this.dataset.copyValue, this, '{}')", crate::i18n::t("Copied"))) {
+                    (crate::i18n::t("Copy command"))
                 }
             }
             @if !report.then.is_empty() { p { (report.then) } }
             @if !report.backup.is_empty() { p { (report.backup) } }
-            p { a href=(DOCS_URL) class=(LINK_CLASS) { "Upgrades and rollbacks" } }
+            p { a href=(DOCS_URL) class=(LINK_CLASS) { (crate::i18n::t("Upgrades and rollbacks")) } }
         }
     }
 }

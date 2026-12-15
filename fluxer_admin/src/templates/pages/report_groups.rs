@@ -43,7 +43,7 @@ pub fn report_groups_page(
                 @if let Some(result) = result {
                     p class="text-neutral-500 text-sm" {
                         (count_noun(result.total, "group", "groups"))
-                        " of reports about the same user, webhook or community"
+                        (crate::i18n::t(" of reports about the same user, webhook or community"))
                     }
                 }
             }))
@@ -171,7 +171,7 @@ fn group_row(
                     (count_noun(group.report_count, "report", "reports"))
                 }
                 div class="text-neutral-500 text-xs" {
-                    "from " (count_noun(group.reporter_count, "reporter", "reporters"))
+                    (crate::i18n::t("from ")) (count_noun(group.reporter_count, "reporter", "reporters"))
                 }
             }
             td class="px-3 py-3 text-sm" {
@@ -190,7 +190,7 @@ fn group_row(
             }
             td class="px-3 py-3 text-sm" {
                 @if group.messages.is_empty() {
-                    span class="text-neutral-400 text-xs" { "None" }
+                    span class="text-neutral-400 text-xs" { (crate::i18n::t("None")) }
                 } @else {
                     div class="flex flex-col gap-0.5" {
                         @for message in group.messages.iter().take(SHOWN_MESSAGES) {
@@ -204,7 +204,7 @@ fn group_row(
                         }
                         @if group.message_count > SHOWN_MESSAGES as u64 {
                             span class="text-neutral-500 text-xs" {
-                                "and " (count_noun(group.message_count - SHOWN_MESSAGES as u64, "more message", "more messages"))
+                                (crate::i18n::t("and ")) (count_noun(group.message_count - SHOWN_MESSAGES as u64, "more message", "more messages"))
                             }
                         }
                     }
@@ -222,7 +222,7 @@ fn group_row(
                            border border-neutral-300 px-3 py-1.5 font-medium \
                            text-neutral-700 text-sm transition-colors hover:border-neutral-400 \
                            hover:bg-neutral-50" {
-                    "Open"
+                    (crate::i18n::t("Open"))
                 }
             }
         }

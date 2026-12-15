@@ -111,12 +111,12 @@ fn entries_card(base: &str, csrf_token: &str, entries: Option<&BlocklistEntryPag
     html! {
         div class="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm sm:p-6" {
             div class="mb-4 flex items-center justify-between gap-4" {
-                h3 class="text-base font-medium text-neutral-900" { "Blocked Domains and Patterns" }
-                a href={(base) "/url-domain-bans"} class="text-sm text-brand-primary hover:underline" { "Refresh" }
+                h3 class="text-base font-medium text-neutral-900" { (crate::i18n::t("Blocked Domains and Patterns")) }
+                a href={(base) "/url-domain-bans"} class="text-sm text-brand-primary hover:underline" { (crate::i18n::t("Refresh")) }
             }
             @match entries {
                 None => {
-                    p class="text-sm text-red-700" { "Failed to load the blocklist entries" }
+                    p class="text-sm text-red-700" { (crate::i18n::t("Failed to load the blocklist entries")) }
                 }
                 Some(page) => {
                     (entries_table(base, csrf_token, page))
@@ -144,7 +144,7 @@ fn entries_table(base: &str, csrf_token: &str, page: &BlocklistEntryPage) -> Mar
             div class="mt-4" {
                 a href={(base) "/url-domain-bans?after=" (urlencoding::encode(next))}
                     class="text-sm text-brand-primary hover:underline" {
-                    "Next page"
+                    (crate::i18n::t("Next page"))
                 }
             }
         }
@@ -164,7 +164,7 @@ fn entry_row(base: &str, csrf_token: &str, entry: &BlocklistEntry) -> Markup {
             }
         }))
         (table_cell(true, html! {
-            @if entry.match_subdomains.unwrap_or(true) { "Yes" } @else { "No" }
+            @if entry.match_subdomains.unwrap_or(true) { (crate::i18n::t("Yes")) } @else { (crate::i18n::t("No")) }
         }))
         (table_cell(true, html! { (entry.category.as_deref().unwrap_or("")) }))
         (table_cell(true, html! { (entry.created_at.as_deref().map(format_admin_timestamp).unwrap_or_default()) }))
@@ -173,7 +173,7 @@ fn entry_row(base: &str, csrf_token: &str, entry: &BlocklistEntry) -> Markup {
                 (csrf_input(csrf_token))
                 input type="hidden" name="domain" value=(entry.value);
                 button type="submit" class="text-sm font-medium text-red-600 hover:text-red-700" {
-                    "Remove"
+                    (crate::i18n::t("Remove"))
                 }
             }
         }))

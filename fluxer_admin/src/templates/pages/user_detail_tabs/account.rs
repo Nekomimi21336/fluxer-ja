@@ -95,8 +95,8 @@ fn password_reset_link_card(
             div class="space-y-4" {
                 (password_reset_link_result(link))
                 p class="text-sm text-neutral-600" {
-                    "Create a one-time link that lets this user choose a new password. \
-                     Hand it to them yourself. It works once and expires after an hour."
+                    (crate::i18n::t("Create a one-time link that lets this user choose a new password. \
+                     Hand it to them yourself. It works once and expires after an hour."))
                 }
                 form method="post"
                     action=(&action_url)
@@ -106,7 +106,7 @@ fn password_reset_link_card(
                     hx-swap="outerHTML"
                     hx-push-url="false" {
                     (csrf_input(csrf_token))
-                    button type="submit" class=(BTN_CLS) { "Create Password Reset Link" }
+                    button type="submit" class=(BTN_CLS) { (crate::i18n::t("Create Password Reset Link")) }
                 }
             }
         }))
@@ -122,21 +122,21 @@ pub fn password_reset_link_result(link: Option<&PasswordResetLinkResponse>) -> M
                 (alert(AlertVariant::Success, Some("Password reset link created"), html! {
                     div class="flex flex-col gap-2" {
                         p class="text-sm" {
-                            "Copy this link now. It is shown only once."
+                            (crate::i18n::t("Copy this link now. It is shown only once."))
                         }
                         div class="flex items-center gap-2" {
                             input type="url" readonly value=(link.url)
-                                aria-label="Password reset link"
+                                aria-label=(crate::i18n::t("Password reset link"))
                                 class="h-8 min-w-0 flex-1 rounded-lg border border-green-200 bg-white px-3 py-1.5 text-xs text-neutral-900";
                             button type="button"
                                 class="inline-flex h-8 shrink-0 items-center justify-center rounded-lg border border-neutral-300 bg-neutral-50 px-3 text-xs font-medium text-neutral-700 hover:border-neutral-400 hover:text-neutral-900"
                                 data-copy-value=(link.url)
-                                onclick="window.__adminCopyToClipboard && window.__adminCopyToClipboard(this.dataset.copyValue, this, 'Copied')" {
-                                "Copy Link"
+                                onclick=(crate::trf!("window.__adminCopyToClipboard && window.__adminCopyToClipboard(this.dataset.copyValue, this, '{}')", crate::i18n::t("Copied"))) {
+                                (crate::i18n::t("Copy Link"))
                             }
                         }
                         p class="text-xs" {
-                            "Expires " (format_admin_timestamp(&link.expires_at))
+                            (crate::i18n::t("Expires ")) (format_admin_timestamp(&link.expires_at))
                         }
                     }
                 }))
@@ -156,12 +156,12 @@ fn edit_account_card(
         (card_with_header("Edit Account Information", html! {
             div class="grid gap-4 md:grid-cols-2" {
                 (post_form(base, &user.id, "change_username", "account", html! {
-                    p class="text-sm font-medium text-neutral-700" { "Change Username:" }
-                    input type="text" name="username" placeholder="New username"
+                    p class="text-sm font-medium text-neutral-700" { (crate::i18n::t("Change Username:")) }
+                    input type="text" name="username" placeholder=(crate::i18n::t("New username"))
                         required class=(INPUT_CLS);
                     @if !crate::utils::user_tag::unique_usernames() || user.bot {
                         input type="text" name="discriminator"
-                            placeholder="Discriminator (optional)" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4"
+                            placeholder=(crate::i18n::t("Discriminator (optional)")) inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4"
                             class=(INPUT_CLS);
                     }
                     (form_actions(html! {
@@ -169,14 +169,14 @@ fn edit_account_card(
                     }))
                     @if username_from_sso && !user.bot {
                         p class="text-sm text-neutral-500" {
-                            "Usernames come from your SSO provider. The person's next SSO sign-in replaces this change."
+                            (crate::i18n::t("Usernames come from your SSO provider. The person's next SSO sign-in replaces this change."))
                         }
                     }
                 }, csrf_token))
                 @if !identity.is_username() {
                     (post_form(base, &user.id, "change_email", "account", html! {
-                        p class="text-sm font-medium text-neutral-700" { "Change Email:" }
-                        input type="email" name="email" placeholder="New email address"
+                        p class="text-sm font-medium text-neutral-700" { (crate::i18n::t("Change Email:")) }
+                        input type="email" name="email" placeholder=(crate::i18n::t("New email address"))
                             required class=(INPUT_CLS);
                         (form_actions(html! {
                             (submit_button("Change Email"))
@@ -184,7 +184,7 @@ fn edit_account_card(
                     }, csrf_token))
                 }
                 (post_form(base, &user.id, "change_dob", "account", html! {
-                    p class="text-sm font-medium text-neutral-700" { "Change Date of Birth:" }
+                    p class="text-sm font-medium text-neutral-700" { (crate::i18n::t("Change Date of Birth:")) }
                     input type="date" name="date_of_birth"
                         value=(user.date_of_birth.as_deref().unwrap_or(""))
                         required class=(INPUT_CLS);
@@ -204,17 +204,17 @@ fn sessions_card(config: &AdminConfig, sessions: &[UserSession]) -> Markup {
     html! {
         (card_with_header("Sessions", html! {
             @if sessions.is_empty() {
-                p class="text-sm text-neutral-500" { "No sessions" }
+                p class="text-sm text-neutral-500" { (crate::i18n::t("No sessions")) }
             } @else {
                 div class="space-y-3" {
                     @if !active.is_empty() {
-                        p class="text-xs font-medium uppercase tracking-wide text-neutral-500" { "Active" }
+                        p class="text-xs font-medium uppercase tracking-wide text-neutral-500" { (crate::i18n::t("Active")) }
                     }
                     @for s in &active {
                         (session_entry(base, s))
                     }
                     @if !terminated.is_empty() {
-                        p class="mt-4 text-xs font-medium uppercase tracking-wide text-neutral-400" { "Terminated" }
+                        p class="mt-4 text-xs font-medium uppercase tracking-wide text-neutral-400" { (crate::i18n::t("Terminated")) }
                     }
                     @for s in &terminated {
                         (session_entry(base, s))
@@ -238,7 +238,7 @@ fn session_entry(base: &str, s: &UserSession) -> Markup {
                 (meta_cell("Session ID", html! {
                     span class="text-xs" { (s.session_id_hash) }
                     @if is_tombstone {
-                        span class="ml-2 inline-flex items-center rounded-full bg-neutral-200 px-2 py-0.5 text-xs font-medium text-neutral-600" { "Terminated" }
+                        span class="ml-2 inline-flex items-center rounded-full bg-neutral-200 px-2 py-0.5 text-xs font-medium text-neutral-600" { (crate::i18n::t("Terminated")) }
                     }
                 }))
                 (meta_cell("Created", html! { (format_admin_timestamp(&s.created_at)) }))
@@ -253,13 +253,13 @@ fn session_entry(base: &str, s: &UserSession) -> Markup {
                             span class="" { (ip) }
                             a href={(base) "/users?ip=" (ip)}
                                 class="ml-2 text-xs text-blue-600 no-underline hover:underline" {
-                                "Find related users"
+                                (crate::i18n::t("Find related users"))
                             }
                             @if let Some(ref rev) = s.client_ip_reverse {
                                 span class="ml-2 text-neutral-600" { "(" (rev) ")" }
                             }
                         } @else {
-                            span class="text-neutral-600" { "Cleared after the session went unused" }
+                            span class="text-neutral-600" { (crate::i18n::t("Cleared after the session went unused")) }
                         }
                     }))
                 }
@@ -402,7 +402,7 @@ fn clear_fields_card(base: &str, user: &AdminUser, csrf_token: &str) -> Markup {
                         plain_note_help: "Staff only. Saved in the audit log.",
                         enforcement_extra: html! {
                             p class=(FIELD_HELP_CLASS) {
-                                "The current values are saved as evidence before they are cleared. The cleared fields are the facts, so evidence and a note to the user are optional."
+                                (crate::i18n::t("The current values are saved as evidence before they are cleared. The cleared fields are the facts, so evidence and a note to the user are optional."))
                             }
                         },
                     }))
@@ -479,9 +479,9 @@ fn webauthn_credentials_card(
                 table class="w-full text-sm" {
                     thead {
                         tr class="border-neutral-200 border-b text-left" {
-                            th class="pb-2 font-medium text-neutral-600" { "Name" }
-                            th class="pb-2 font-medium text-neutral-600" { "Created" }
-                            th class="pb-2 font-medium text-neutral-600" { "Last Used" }
+                            th class="pb-2 font-medium text-neutral-600" { (crate::i18n::t("Name")) }
+                            th class="pb-2 font-medium text-neutral-600" { (crate::i18n::t("Created")) }
+                            th class="pb-2 font-medium text-neutral-600" { (crate::i18n::t("Last Used")) }
                             th class="pb-2 font-medium text-neutral-600" {}
                         }
                     }
@@ -530,7 +530,7 @@ fn webauthn_credential_row(
                     input type="hidden" name="credential_id" value=(credential.id);
                     button type="submit"
                         class="inline-flex items-center justify-center rounded-md bg-brand-primary px-3 py-1.5 text-sm font-medium text-white shadow-sm hover:bg-brand-primary-dark" {
-                        "Delete"
+                        (crate::i18n::t("Delete"))
                     }
                 }
             }

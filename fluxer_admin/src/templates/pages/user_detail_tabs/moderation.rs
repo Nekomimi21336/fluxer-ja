@@ -141,7 +141,7 @@ pub fn moderation_tab(
                 (card_with_header("Decisions", html! {
                     @match result {
                         Ok(response) => { (decisions_table(base, &response.decisions)) }
-                        Err(_) => { p class="text-sm text-red-700" { "Failed to load decisions." } }
+                        Err(_) => { p class="text-sm text-red-700" { (crate::i18n::t("Failed to load decisions.")) } }
                     }
                 }))
             }
@@ -165,20 +165,20 @@ fn ip_block_exemption_card(
     html! {
         (card_with_header("IP block exemption", html! {
             @match result {
-                Err(_) => { p class="text-sm text-red-700" { "Failed to load the exemption." } }
+                Err(_) => { p class="text-sm text-red-700" { (crate::i18n::t("Failed to load the exemption.")) } }
                 Ok(check) if check.banned => {
                     div class="space-y-4" {
                         p class="text-sm text-neutral-700" {
                             @match check.expires_at.as_deref() {
                                 Some(expires_at) => {
-                                    "This account can use networks on an automated network list until "
+                                    (crate::i18n::t("This account can use networks on an automated network list until "))
                                     (format_admin_timestamp(expires_at)) "."
                                 }
-                                None => { "This account can use networks on an automated network list. The exemption has no expiry." }
+                                None => { (crate::i18n::t("This account can use networks on an automated network list. The exemption has no expiry.")) }
                             }
                         }
                         @if !user.email_verified {
-                            p class=(FIELD_HELP_CLASS) { "It applies once the email address is verified." }
+                            p class=(FIELD_HELP_CLASS) { (crate::i18n::t("It applies once the email address is verified.")) }
                         }
                         @if acl::has_permission(admin_acls, acl::BAN_IP_REMOVE) {
                             form method="post"
@@ -193,7 +193,7 @@ fn ip_block_exemption_card(
                 Ok(_) => {
                     div class="space-y-4" {
                         p class="text-sm text-neutral-700" {
-                            "Blocks of networks on an automated network list apply to this account. An exemption lets it sign up, sign in and connect from them. Staff blocks of an address or range still apply, and an enforcement decision removes the exemption."
+                            (crate::i18n::t("Blocks of networks on an automated network list apply to this account. An exemption lets it sign up, sign in and connect from them. Staff blocks of an address or range still apply, and an enforcement decision removes the exemption."))
                         }
                         @if acl::has_permission(admin_acls, acl::BAN_IP_ADD) {
                             form method="post"
@@ -239,9 +239,9 @@ fn current_restriction_card(
                 } @else if let Some(pending) = &user.pending_deletion_at {
                     (legacy_deletion_restriction(base, user, csrf_token, admin_acls, pending, context.deletion_scheduler))
                 } @else if deletion_complete(user) {
-                    p class="text-sm text-neutral-900" { "This account was deleted." }
+                    p class="text-sm text-neutral-900" { (crate::i18n::t("This account was deleted.")) }
                 } @else {
-                    p class="text-sm text-neutral-500" { "No current restriction." }
+                    p class="text-sm text-neutral-500" { (crate::i18n::t("No current restriction.")) }
                 }
             }
         }))
@@ -281,7 +281,7 @@ fn decision_restriction(
                 (state.trim_end())
                 " "
                 a href={(base) "/decisions/" (decision_id)} class="text-blue-600 hover:underline" {
-                    "Decision " (decision_id)
+                    (crate::i18n::t("Decision ")) (decision_id)
                 }
             }
             @match decision {
@@ -297,7 +297,7 @@ fn decision_restriction(
                 }
                 Some(_) => {}
                 None => {
-                    p class="text-sm text-neutral-500" { "Open the decision to see or end it." }
+                    p class="text-sm text-neutral-500" { (crate::i18n::t("Open the decision to see or end it.")) }
                 }
             }
         }
@@ -315,7 +315,7 @@ fn legacy_suspension_restriction(
     html! {
         div class="space-y-4" {
             p class="text-sm text-neutral-900" {
-                (suspension_label(until)) ". Recorded before decisions, so it has no decision."
+                (suspension_label(until)) (crate::i18n::t(". Recorded before decisions, so it has no decision."))
             }
             (legacy_suspension_details(base, legacy_suspension))
             @if acl::has_permission(admin_acls, acl::USER_TEMP_BAN) {
@@ -325,7 +325,7 @@ fn legacy_suspension_restriction(
                     (csrf_input(csrf_token))
                     div class="space-y-3" {
                         (internal_note_field("lift", "Staff only. Saved in the audit log."))
-                        p class=(FIELD_HELP_CLASS) { "The user is told by email that the suspension was lifted." }
+                        p class=(FIELD_HELP_CLASS) { (crate::i18n::t("The user is told by email that the suspension was lifted.")) }
                         (form_actions(submit_button("Lift suspension")))
                     }
                 }
@@ -341,23 +341,23 @@ fn legacy_suspension_details(
     let Some(suspension) = legacy_suspension else {
         return html! {
             p class="text-sm text-neutral-500" {
-                "The audit log entry of this suspension could not be loaded."
+                (crate::i18n::t("The audit log entry of this suspension could not be loaded."))
             }
         };
     };
     html! {
         dl class="space-y-1 text-sm text-neutral-700" {
             div {
-                dt class="inline font-medium" { "Suspended by: " }
+                dt class="inline font-medium" { (crate::i18n::t("Suspended by: ")) }
                 dd class="inline" {
                     a href={(base) "/users/" (suspension.entry.admin_user_id)} class="underline" {
                         (admin_name(suspension.entry))
                     }
-                    " on " (format_admin_timestamp(&suspension.entry.created_at))
+                    (crate::i18n::t(" on ")) (format_admin_timestamp(&suspension.entry.created_at))
                 }
             }
             div {
-                dt class="inline font-medium" { "Internal note: " }
+                dt class="inline font-medium" { (crate::i18n::t("Internal note: ")) }
                 dd class="inline" { (suspension.entry.audit_log_reason.as_deref().unwrap_or("None recorded")) }
             }
         }
@@ -452,7 +452,7 @@ fn pending_deletion_summary(
     let markup = html! {
         dl class="space-y-1 text-sm text-neutral-700" {
             div {
-                dt class="inline font-medium" { "Scheduled by: " }
+                dt class="inline font-medium" { (crate::i18n::t("Scheduled by: ")) }
                 dd class="inline" {
                     @match user.deletion_scheduled_by.as_deref() {
                         Some(id) => {
@@ -461,27 +461,27 @@ fn pending_deletion_summary(
                         None => { (scheduler_name) }
                     }
                     @if let Some(at) = user.deletion_scheduled_at.as_deref() {
-                        " on " (format_admin_timestamp(at))
+                        (crate::i18n::t(" on ")) (format_admin_timestamp(at))
                     }
                 }
             }
             div {
-                dt class="inline font-medium" { "Due: " }
+                dt class="inline font-medium" { (crate::i18n::t("Due: ")) }
                 dd class="inline" { (due) }
             }
             div {
-                dt class="inline font-medium" { "Reason: " }
+                dt class="inline font-medium" { (crate::i18n::t("Reason: ")) }
                 dd class="inline" { (reason) }
             }
             @if let Some(public_reason) = &user.deletion_public_reason {
                 div {
-                    dt class="inline font-medium" { "Public reason: " }
+                    dt class="inline font-medium" { (crate::i18n::t("Public reason: ")) }
                     dd class="inline" { (public_reason) }
                 }
             }
             @if let Some(private_reason) = &user.deletion_audit_log_reason {
                 div {
-                    dt class="inline font-medium" { "Private reason: " }
+                    dt class="inline font-medium" { (crate::i18n::t("Private reason: ")) }
                     dd class="inline" { (private_reason) }
                 }
             }
@@ -505,7 +505,7 @@ fn legacy_deletion_restriction(
     html! {
         div class="space-y-4" {
             p class="text-sm text-neutral-900" {
-                "Scheduled for deletion. No decision owns it, so it is cancelled here."
+                (crate::i18n::t("Scheduled for deletion. No decision owns it, so it is cancelled here."))
             }
             (summary)
             @if acl::has_permission(admin_acls, acl::USER_DELETE) {
@@ -516,7 +516,7 @@ fn legacy_deletion_restriction(
                     input type="hidden" name="expected_pending_deletion_at" value=(pending);
                     div class="space-y-3" {
                         (internal_note_field("cancel-deletion", "Staff only. Saved in the audit log."))
-                        p class=(FIELD_HELP_CLASS) { "The user is told by email that the deletion was cancelled." }
+                        p class=(FIELD_HELP_CLASS) { (crate::i18n::t("The user is told by email that the deletion was cancelled.")) }
                         (Checkbox {
                             name: "confirm",
                             value: "true",
@@ -575,7 +575,7 @@ fn close_card(
                     }
                     @if let Some(pending) = &user.pending_deletion_at {
                         input type="hidden" name="replace_pending_deletion_at" value=(pending);
-                        p class=(FIELD_HELP_CLASS) { "This replaces the deletion already scheduled." }
+                        p class=(FIELD_HELP_CLASS) { (crate::i18n::t("This replaces the deletion already scheduled.")) }
                     }
                     (form_actions(danger_button("Close account")))
                 }
@@ -595,11 +595,11 @@ fn delete_immediately_fields() -> Markup {
                 enabled: true,
             }.render())
             p class=(FIELD_HELP_CLASS) {
-                "Skips the waiting period and sends no email. The account and its data are deleted \
-                 within a minute and cannot be restored."
+                (crate::i18n::t("Skips the waiting period and sends no email. The account and its data are deleted \
+                 within a minute and cannot be restored."))
             }
             div class="space-y-1" {
-                label for="close-delete-confirm" class=(FIELD_LABEL_CLASS) { "Type DELETE to confirm" }
+                label for="close-delete-confirm" class=(FIELD_LABEL_CLASS) { (crate::i18n::t("Type DELETE to confirm")) }
                 input type="text" id="close-delete-confirm" name="delete_immediately_confirm"
                     autocomplete="off" class=(FIELD_INPUT_CLASS);
             }
@@ -617,7 +617,7 @@ fn remove_evidence_field() -> Markup {
                 checked: false,
                 enabled: true,
             }.render())
-            p class=(FIELD_HELP_CLASS) { "Removes the messages listed above after they are saved as evidence." }
+            p class=(FIELD_HELP_CLASS) { (crate::i18n::t("Removes the messages listed above after they are saved as evidence.")) }
         }
     }
 }
@@ -664,7 +664,7 @@ fn limit_card(base: &str, user: &AdminUser, csrf_token: &str, prefill: &Decision
                         allow_restricted: true,
                     }))
                     fieldset class="space-y-1" {
-                        legend class=(FIELD_LABEL_CLASS) { "Limit" (required_mark()) }
+                        legend class=(FIELD_LABEL_CLASS) { (crate::i18n::t("Limit")) (required_mark()) }
                         div class="flex flex-wrap gap-x-4 gap-y-1" {
                             @for limit in ENFORCEMENT_LIMITS {
                                 @let id = format!("limit-{}", limit.value);
@@ -676,12 +676,12 @@ fn limit_card(base: &str, user: &AdminUser, csrf_token: &str, prefill: &Decision
                                 }
                             }
                         }
-                        p class=(FIELD_HELP_CLASS) { "Each reason offers only the limits it allows." }
+                        p class=(FIELD_HELP_CLASS) { (crate::i18n::t("Each reason offers only the limits it allows.")) }
                     }
                     fieldset class="space-y-1" data-show-for-limit="reports" hidden disabled {
                         (field_label("limit-ends-on", "Ends on"))
                         input type="date" id="limit-ends-on" name="ends_on" value=(reports_end) required class=(FIELD_INPUT_CLASS);
-                        p class=(FIELD_HELP_CLASS) { "At most 365 days from now." }
+                        p class=(FIELD_HELP_CLASS) { (crate::i18n::t("At most 365 days from now.")) }
                     }
                     (form_actions(submit_button("Limit features")))
                 }
@@ -705,7 +705,7 @@ fn delete_all_messages_card(
         (card_with_header("Delete all messages", html! {
             div class="space-y-4" {
                 p class="text-sm text-neutral-600" {
-                    "Removes every message this user has sent. Preview the count first. Child safety and violent extremism reasons can't be used here, because the messages can't all be saved as evidence first. Use the message shredder with the messages instead."
+                    (crate::i18n::t("Removes every message this user has sent. Preview the count first. Child safety and violent extremism reasons can't be used here, because the messages can't all be saved as evidence first. Use the message shredder with the messages instead."))
                 }
                 form method="post" action=(action) data-admin-result-form="true" {
                     (csrf_input(csrf_token))
@@ -718,7 +718,7 @@ fn delete_all_messages_card(
                         (csrf_input(csrf_token))
                         input type="hidden" name="dry_run" value="false";
                         p class="text-sm text-neutral-700" {
-                            (count_noun(message_count, "message", "messages")) " in " (count_noun(channel_count, "channel", "channels")) "."
+                            (count_noun(message_count, "message", "messages")) (crate::i18n::t(" in ")) (count_noun(channel_count, "channel", "channels")) "."
                         }
                         (basis_fields(&content_basis_fields("delete-all", user, prefill, false)))
                         (form_actions(danger_button("Delete all messages")))
@@ -741,7 +741,7 @@ fn message_shred_card(
         (card_with_header("Message shredder", html! {
             div class="space-y-4" {
                 p class="text-sm text-neutral-600" {
-                    "Upload a CSV file with one channel_id,message_id pair per row. You see exactly which messages will be deleted before anything is deleted. When a rule was broken, the first 50 messages are saved as evidence before they are removed, and every message for child safety and violent extremism reasons."
+                    (crate::i18n::t("Upload a CSV file with one channel_id,message_id pair per row. You see exactly which messages will be deleted before anything is deleted. When a rule was broken, the first 50 messages are saved as evidence before they are removed, and every message for child safety and violent extremism reasons."))
                 }
                 form method="post"
                     action={(base) "/users/" (user.id) "?action=message_shred&tab=moderation"}
@@ -758,10 +758,10 @@ fn message_shred_card(
                                 button type="button"
                                     class="inline-flex items-center justify-center gap-2 rounded-lg border border-neutral-300 bg-neutral-50 px-3 py-1.5 text-sm font-medium text-neutral-700 transition-all duration-150 hover:border-neutral-400 hover:text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
                                     onclick="document.getElementById('message-shred-file').click()" {
-                                    span { "Choose file" }
+                                    span { (crate::i18n::t("Choose file")) }
                                 }
                                 span class="text-sm text-neutral-500" id="message-shred-file-name" {
-                                    "No file chosen"
+                                    (crate::i18n::t("No file chosen"))
                                 }
                             }
                         }
@@ -770,7 +770,7 @@ fn message_shred_card(
                         button type="submit"
                             id="message-shred-submit"
                             class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-neutral-900 px-4 py-2 text-base font-medium text-white transition-all duration-150 hover:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-neutral-900 focus:ring-offset-2 focus:ring-offset-white disabled:cursor-not-allowed disabled:opacity-50" {
-                            span { "Preview messages" }
+                            span { (crate::i18n::t("Preview messages")) }
                         }
                     }
                 }
@@ -819,9 +819,9 @@ pub fn message_shred_preview(
             data-message-count=(count) {
             p class="text-sm font-medium text-neutral-900" {
                 @if count == 0 {
-                    "None of the " (count_noun(requested, "entry", "entries")) " match a message this user sent. Nothing would be deleted."
+                    (crate::i18n::t("None of the ")) (count_noun(requested, "entry", "entries")) (crate::i18n::t(" match a message this user sent. Nothing would be deleted."))
                 } @else {
-                    (count_noun(count, "message", "messages")) " will be deleted. Nothing has been deleted yet."
+                    (count_noun(count, "message", "messages")) (crate::i18n::t(" will be deleted. Nothing has been deleted yet."))
                 }
             }
             @if !preview.messages.is_empty() {
@@ -829,10 +829,10 @@ pub fn message_shred_preview(
                     table class="w-full text-left text-xs" {
                         thead class="bg-neutral-100 text-neutral-600" {
                             tr {
-                                th class="px-2 py-1" { "Sent" }
-                                th class="px-2 py-1" { "Channel" }
-                                th class="px-2 py-1" { "Message" }
-                                th class="px-2 py-1" { "Content" }
+                                th class="px-2 py-1" { (crate::i18n::t("Sent")) }
+                                th class="px-2 py-1" { (crate::i18n::t("Channel")) }
+                                th class="px-2 py-1" { (crate::i18n::t("Message")) }
+                                th class="px-2 py-1" { (crate::i18n::t("Content")) }
                             }
                         }
                         tbody {
@@ -854,18 +854,18 @@ pub fn message_shred_preview(
                     }
                 }
                 @if hidden > 0 {
-                    p class="text-xs text-neutral-500" { "And " (count_noun(hidden as u64, "more message", "more messages")) "." }
+                    p class="text-xs text-neutral-500" { (crate::i18n::t("And ")) (count_noun(hidden as u64, "more message", "more messages")) "." }
                 }
             }
             @if !added.is_empty() {
                 div class="text-sm text-neutral-700" {
-                    p { "Added from linked reports:" }
+                    p { (crate::i18n::t("Added from linked reports:")) }
                     ul class="mt-1 space-y-1 text-xs" {
                         @for report in &added {
                             @if let Some((channel_id, message_id)) = &report.message {
                                 li class="font-mono" {
                                     (channel_id) "," (message_id) " "
-                                    span class="font-sans text-neutral-500" { "report " (report.report_id) }
+                                    span class="font-sans text-neutral-500" { (crate::i18n::t("report ")) (report.report_id) }
                                 }
                             }
                         }
@@ -875,9 +875,9 @@ pub fn message_shred_preview(
             @if !open.is_empty() {
                 div class="rounded border border-red-200 bg-red-50 p-3 text-sm text-red-800" {
                     p {
-                        (count_noun(open.len() as u64, "linked report stays", "linked reports stay")) " open, because "
-                        @if open.len() == 1 { "its message is" } @else { "their messages are" }
-                        " not deleted here:"
+                        (count_noun(open.len() as u64, "linked report stays", "linked reports stay")) (crate::i18n::t(" open, because "))
+                        @if open.len() == 1 { (crate::i18n::t("its message is")) } @else { (crate::i18n::t("their messages are")) }
+                        (crate::i18n::t(" not deleted here:"))
                     }
                     ul class="mt-1 space-y-1 text-xs" {
                         @for report in &open {
@@ -886,12 +886,12 @@ pub fn message_shred_preview(
                                 span class="font-sans" {
                                     @match &report.message {
                                         Some((channel_id, message_id)) => {
-                                            "message " (channel_id) "," (message_id) " "
+                                            (crate::i18n::t("message ")) (channel_id) "," (message_id) " "
                                             (preview.skipped.iter()
                                                 .find(|entry| entry.channel_id.as_str() == channel_id && entry.message_id.as_str() == message_id)
                                                 .map_or("is not deleted", |entry| skipped_reason_label(&entry.reason)))
                                         }
-                                        None => "is not about a message this user sent",
+                                        None => (crate::i18n::t("is not about a message this user sent")),
                                     }
                                 }
                             }
@@ -902,7 +902,7 @@ pub fn message_shred_preview(
             @if !preview.skipped.is_empty() {
                 details class="text-sm text-neutral-700" {
                     summary class="cursor-pointer" {
-                        (count_noun(preview.skipped.len() as u64, "entry", "entries")) " will be left alone"
+                        (count_noun(preview.skipped.len() as u64, "entry", "entries")) (crate::i18n::t(" will be left alone"))
                     }
                     ul class="mt-2 space-y-1 text-xs" {
                         @for entry in &preview.skipped {
@@ -957,10 +957,10 @@ fn message_shred_status_section(
             hx-swap=[poll.as_ref().map(|_| "outerHTML")]
             hx-push-url=[poll.as_ref().map(|_| "false")] {
             div class="flex items-center justify-between gap-3" {
-                h3 class="text-sm font-medium text-neutral-900" { "Message shred status" }
+                h3 class="text-sm font-medium text-neutral-900" { (crate::i18n::t("Message shred status")) }
                 a href={(base) "/users/" (user.id) "?tab=moderation"}
                     class="text-sm text-neutral-500 hover:text-neutral-900" {
-                    "Clear"
+                    (crate::i18n::t("Clear"))
                 }
             }
             @match status {
@@ -968,7 +968,7 @@ fn message_shred_status_section(
                     (message_shred_status_content(&response.data))
                 }
                 Some(Err(ApiError::Http { status: 404, .. })) | None => {
-                    p class="text-sm text-neutral-700" { "Preparing job... check back in a moment." }
+                    p class="text-sm text-neutral-700" { (crate::i18n::t("Preparing job... check back in a moment.")) }
                 }
                 Some(Err(error)) => {
                     (message_shred_status_error(error))
@@ -984,7 +984,7 @@ fn message_shred_status_content(status: &serde_json::Value) -> Markup {
         return html! {
             div class="space-y-3" {
                 p class="text-sm text-neutral-700" {
-                    "Status: " (message_shred_status_label(status_value))
+                    (crate::i18n::t("Status: ")) (message_shred_status_label(status_value))
                 }
             }
         };
@@ -1000,10 +1000,10 @@ fn message_shred_status_content(status: &serde_json::Value) -> Markup {
     html! {
         div class="space-y-3" {
             p class="text-sm text-neutral-700" {
-                "Status: " (message_shred_status_label(status_value))
+                (crate::i18n::t("Status: ")) (message_shred_status_label(status_value))
             }
             p class="text-sm text-neutral-700" {
-                "Requested " (count_noun(requested, "entry", "entries")) ", skipped " (count_noun(skipped, "entry", "entries"))
+                (crate::i18n::t("Requested ")) (count_noun(requested, "entry", "entries")) (crate::i18n::t(", skipped ")) (count_noun(skipped, "entry", "entries"))
             }
             @if status_value == "in_progress" {
                 div class="space-y-2" {
@@ -1018,17 +1018,17 @@ fn message_shred_status_content(status: &serde_json::Value) -> Markup {
             }
             @if status_value == "completed" || status_value == "failed" {
                 p class="text-sm text-neutral-700" {
-                    "Deleted " (processed) " / " (total) " " (noun_for(total, "entry", "entries"))
+                    (crate::i18n::t("Deleted ")) (processed) " / " (total) " " (noun_for(total, "entry", "entries"))
                 }
             }
             @if let Some(started_at) = value_str(status, "started_at") {
-                p class="text-xs text-neutral-500" { "Started " (format_admin_timestamp(started_at)) }
+                p class="text-xs text-neutral-500" { (crate::i18n::t("Started ")) (format_admin_timestamp(started_at)) }
             }
             @if let Some(completed_at) = value_str(status, "completed_at") {
-                p class="text-xs text-neutral-500" { "Completed " (format_admin_timestamp(completed_at)) }
+                p class="text-xs text-neutral-500" { (crate::i18n::t("Completed ")) (format_admin_timestamp(completed_at)) }
             }
             @if let Some(failed_at) = value_str(status, "failed_at") {
-                p class="text-xs text-red-600" { "Failed " (format_admin_timestamp(failed_at)) }
+                p class="text-xs text-red-600" { (crate::i18n::t("Failed ")) (format_admin_timestamp(failed_at)) }
             }
             @if let Some(error) = value_str(status, "error") {
                 p class="text-sm text-red-600" { (error) }
@@ -1044,7 +1044,7 @@ fn message_shred_status_error(error: &ApiError) -> Markup {
     };
     html! {
         div class="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800" {
-            "Failed to load message shred status"
+            (crate::i18n::t("Failed to load message shred status"))
             @if !message.is_empty() {
                 div class="mt-1 text-xs" { (message) }
             }
@@ -1123,7 +1123,7 @@ const MESSAGE_SHRED_FORM_SCRIPT: &str = r#"
 		tokenInput.value = '';
 		csvInput.value = '';
 		preview.innerHTML = '';
-		setButton('Preview messages');
+		setButton(window.__fluxerAdminT('Preview messages'));
 	}
 	function linkedReports() {
 		var basis = form.querySelector('[name="basis"]:checked');
@@ -1140,7 +1140,7 @@ const MESSAGE_SHRED_FORM_SCRIPT: &str = r#"
 		if (fileName) {
 			fileName.textContent = file.files && file.files[0]
 				? file.files[0].name
-				: 'No file chosen';
+				: window.__fluxerAdminT('No file chosen');
 		}
 		clearPreview();
 	});
@@ -1152,18 +1152,18 @@ const MESSAGE_SHRED_FORM_SCRIPT: &str = r#"
 		if (tokenInput.value && csvInput.value) {
 			processing = true;
 			submitButton.disabled = true;
-			submitButton.querySelector('span').textContent = 'Deleting...';
+			submitButton.querySelector('span').textContent = window.__fluxerAdminT('Deleting...');
 			return;
 		}
 		event.preventDefault();
 		var selected = file.files && file.files[0];
 		if (!selected) {
-			toast('error', 'Please select a CSV file to continue.');
+			toast('error', window.__fluxerAdminT('Please select a CSV file to continue.'));
 			return;
 		}
 		processing = true;
 		submitButton.disabled = true;
-		submitButton.querySelector('span').textContent = 'Checking...';
+		submitButton.querySelector('span').textContent = window.__fluxerAdminT('Checking...');
 		var reader = new FileReader();
 		reader.onload = function () {
 			csvInput.value = reader.result || '';
@@ -1188,27 +1188,27 @@ const MESSAGE_SHRED_FORM_SCRIPT: &str = r#"
 					clearPreview();
 					return;
 				}
-				if (!response.ok) throw new Error('Failed to preview the messages.');
+				if (!response.ok) throw new Error(window.__fluxerAdminT('Failed to preview the messages.'));
 				return response.text().then(function (html) {
 					preview.innerHTML = html;
 					var result = preview.firstElementChild;
 					var count = result ? Number(result.getAttribute('data-message-count')) || 0 : 0;
 					if (count > 0) {
 						tokenInput.value = result.getAttribute('data-preview-token') || '';
-						setButton(count === 1 ? 'Delete 1 message' : 'Delete ' + count + ' messages');
+						setButton(count === 1 ? window.__fluxerAdminT('Delete 1 message') : window.__fluxerAdminT('Delete ') + count + window.__fluxerAdminT(' messages'));
 					} else {
 						tokenInput.value = '';
-						setButton('Preview messages');
+						setButton(window.__fluxerAdminT('Preview messages'));
 					}
 				});
 			}).catch(function (error) {
-				toast('error', error && error.message ? error.message : 'Failed to preview the messages.');
+				toast('error', error && error.message ? error.message : window.__fluxerAdminT('Failed to preview the messages.'));
 				clearPreview();
 			});
 		};
 		reader.onerror = function () {
 			clearPreview();
-			toast('error', 'Failed to read the CSV file. Please try again.');
+			toast('error', window.__fluxerAdminT('Failed to read the CSV file. Please try again.'));
 		};
 		reader.readAsText(selected);
 	});

@@ -111,7 +111,7 @@ pub(super) fn branding_section(
                             "Fluxer",
                         ))
                         p class="text-xs leading-5 text-neutral-500" {
-                            "Shows in the browser tab, the instance list and across the app. Without a wordmark, it also shows on the sign-in page and in the desktop app title bar."
+                            (crate::i18n::t("Shows in the browser tab, the instance list and across the app. Without a wordmark, it also shows on the sign-in page and in the desktop app title bar."))
                         }
                     }
                     div class="flex flex-col gap-2" {
@@ -122,11 +122,11 @@ pub(super) fn branding_section(
                             "#4641d9",
                         ))
                         p class="text-xs leading-5 text-neutral-500" {
-                            "Buttons and highlights across the app use this color, and phone browsers use it for their toolbar. Leave it empty to keep Fluxer's indigo."
+                            (crate::i18n::t("Buttons and highlights across the app use this color, and phone browsers use it for their toolbar. Leave it empty to keep Fluxer's indigo."))
                         }
                     }
                     div class="space-y-4 border-t border-neutral-200 pt-6" {
-                        h3 class="text-sm font-semibold text-neutral-900" { "Images" }
+                        h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Images")) }
                         @for kind in ASSET_ORDER {
                             (branding_asset_field(config, kind, kind.url(&app_public.branding)))
                         }
@@ -137,7 +137,7 @@ pub(super) fn branding_section(
                     div class="flex flex-col gap-2 border-t border-neutral-200 pt-6" {
                         (custom_css_field(app_public.branding.custom_css.as_deref().unwrap_or("")))
                         p class="text-xs leading-5 text-neutral-500" {
-                            "Applies to the web and desktop app for everyone on this instance, including on sign-in pages. The desktop app loads images and fonts for it only from this instance, Google Fonts and coolLabs Fonts, so link files with full https:// addresses. Fonts on this instance also need an Access-Control-Allow-Origin header. Each person's own theme and custom CSS load after it and can override it. Use the color variables on :root where you can, because class names can change between releases."
+                            (crate::i18n::t("Applies to the web and desktop app for everyone on this instance, including on sign-in pages. The desktop app loads images and fonts for it only from this instance, Google Fonts and coolLabs Fonts, so link files with full https:// addresses. Fonts on this instance also need an Access-Control-Allow-Origin header. Each person's own theme and custom CSS load after it and can override it. Use the color variables on :root where you can, because class names can change between releases."))
                         }
                     }
                     div class="flex flex-col gap-2 border-t border-neutral-200 pt-6" {
@@ -150,7 +150,7 @@ pub(super) fn branding_section(
                             false,
                         ))
                         p class="text-xs leading-5 text-neutral-500" {
-                            "Shows when someone picks a file over their upload limit, in place of \"This limit is configured by your instance administrator.\" Markdown links work. Up to 500 characters. Leave it empty to keep the default sentence."
+                            (crate::i18n::t("Shows when someone picks a file over their upload limit, in place of \"This limit is configured by your instance administrator.\" Markdown links work. Up to 500 characters. Leave it empty to keep the default sentence."))
                         }
                     }
                     div class="flex flex-col gap-2 border-t border-neutral-200 pt-6" {
@@ -163,7 +163,7 @@ pub(super) fn branding_section(
                             false,
                         ))
                         p class="text-xs leading-5 text-neutral-500" {
-                            "Links to these domains open without the external link warning for everyone on this instance. Put one domain on each line, up to 50. Start a line with *. to also cover its subdomains, as in *.example.com. Your instance's own addresses are always trusted."
+                            (crate::i18n::t("Links to these domains open without the external link warning for everyone on this instance. Put one domain on each line, up to 50. Start a line with *. to also cover its subdomains, as in *.example.com. Your instance's own addresses are always trusted."))
                         }
                     }
                     div class="flex flex-col gap-2 border-t border-neutral-200 pt-6" {
@@ -182,7 +182,7 @@ pub(super) fn branding_section(
                             ))
                         }
                         p class="text-xs leading-5 text-neutral-500" {
-                            "The web app links to the status page when loading takes a long time. Fluxer checks whether it is an Instatus page. If it is, the web app also reads its current incidents and maintenance automatically. Pages from other providers are only linked."
+                            (crate::i18n::t("The web app links to the status page when loading takes a long time. Fluxer checks whether it is an Instatus page. If it is, the web app also reads its current incidents and maintenance automatically. Pages from other providers are only linked."))
                         }
                     }
                     div class="space-y-2" {
@@ -193,10 +193,10 @@ pub(super) fn branding_section(
                             checked: app_public.setup.configured,
                             enabled: true,
                         }.render())
-                        p class="text-xs text-neutral-500" { "When this is unchecked, the web app shows the self-host setup wizard." }
+                        p class="text-xs text-neutral-500" { (crate::i18n::t("When this is unchecked, the web app shows the self-host setup wizard.")) }
                     }
                     p class="text-xs text-neutral-500" {
-                        "Uploads and removals save right away. Use https URLs for images you link to, and save to apply the name, color, links and setup state."
+                        (crate::i18n::t("Uploads and removals save right away. Use https URLs for images you link to, and save to apply the name, color, links and setup state."))
                     }
                     (form_actions(html! {
                         (submit_button("Save Public App Identity"))
@@ -214,7 +214,7 @@ pub(super) fn branding_section(
 fn premium_page_fields(config: &AdminConfig, app_public: &AppPublicConfigResponse) -> Markup {
     html! {
         div class="space-y-4 border-t border-neutral-200 pt-6" {
-            h3 class="text-sm font-semibold text-neutral-900" { "Premium page" }
+            h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Premium page")) }
             div class="flex flex-col gap-2" {
                 (text_input(
                     "app_premium_page_color",
@@ -223,7 +223,7 @@ fn premium_page_fields(config: &AdminConfig, app_public: &AppPublicConfigRespons
                     "#4641d9",
                 ))
                 p class="text-xs leading-5 text-neutral-500" {
-                    "Recolors the premium page with this hue. The page keeps its own light and dark shades, so a light color shows up darker than the one you enter. A gray color makes the page gray. Text keeps the same contrast as with the default colors, so it stays easy to read. Leave it empty to keep the default colors."
+                    (crate::i18n::t("Recolors the premium page with this hue. The page keeps its own light and dark shades, so a light color shows up darker than the one you enter. A gray color makes the page gray. Text keeps the same contrast as with the default colors, so it stays easy to read. Leave it empty to keep the default colors."))
                 }
             }
             @for kind in BrandingAssetKind::PREMIUM_SHOWCASE {
@@ -247,9 +247,9 @@ fn custom_css_field(css: &str) -> Markup {
     let error_id = format!("{CUSTOM_CSS_FIELD}-error");
     html! {
         div class="flex flex-col gap-2" {
-            label for=(CUSTOM_CSS_FIELD) class=(FORM_LABEL_CLASS) { "Custom CSS" }
+            label for=(CUSTOM_CSS_FIELD) class=(FORM_LABEL_CLASS) { (crate::i18n::t("Custom CSS")) }
             textarea id=(CUSTOM_CSS_FIELD) name=(CUSTOM_CSS_FIELD)
-                placeholder=":root { --background-primary: #10141c; }" rows="8"
+                placeholder=(crate::i18n::t(":root { --background-primary: #10141c; }")) rows="8"
                 maxlength=(CUSTOM_CSS_MAX_CHARS)
                 aria-describedby={(count_id) " " (error_id)}
                 data-custom-css-limit=(CUSTOM_CSS_MAX_CHARS)
@@ -323,12 +323,12 @@ pub fn branding_asset_field(
                         aria-label={"Upload " (kind.label())};
                     button type="button" data-branding-asset-upload
                         class=(BRANDING_ASSET_BUTTON_CLASS) {
-                        @if url.is_some() { "Replace" } @else { "Upload image" }
+                        @if url.is_some() { (crate::i18n::t("Replace")) } @else { (crate::i18n::t("Upload image")) }
                     }
                     @if url.is_some() {
                         button type="button" data-branding-asset-remove
                             class=(BRANDING_ASSET_BUTTON_CLASS) {
-                            "Remove"
+                            (crate::i18n::t("Remove"))
                         }
                     }
                 }
@@ -351,11 +351,11 @@ fn branding_preview(host: &str, image_origins: &[String]) -> Markup {
     let image_origins = serde_json::to_string(image_origins).unwrap_or_else(|_| "[]".to_owned());
     html! {
         div class="bp-root" data-branding-preview data-bp-image-origins=(image_origins) {
-            div class="bp-tabs" role="tablist" aria-label="Preview" {
-                button type="button" role="tab" class="bp-tab" aria-selected="true" data-bp-tab="sign_in" { "Sign-in page" }
-                button type="button" role="tab" class="bp-tab" aria-selected="false" tabindex="-1" data-bp-tab="phone" { "Phone" }
-                button type="button" role="tab" class="bp-tab" aria-selected="false" tabindex="-1" data-bp-tab="desktop" { "Desktop app" }
-                button type="button" role="tab" class="bp-tab" aria-selected="false" tabindex="-1" data-bp-tab="instances" { "Instance list" }
+            div class="bp-tabs" role="tablist" aria-label=(crate::i18n::t("Preview")) {
+                button type="button" role="tab" class="bp-tab" aria-selected="true" data-bp-tab="sign_in" { (crate::i18n::t("Sign-in page")) }
+                button type="button" role="tab" class="bp-tab" aria-selected="false" tabindex="-1" data-bp-tab="phone" { (crate::i18n::t("Phone")) }
+                button type="button" role="tab" class="bp-tab" aria-selected="false" tabindex="-1" data-bp-tab="desktop" { (crate::i18n::t("Desktop app")) }
+                button type="button" role="tab" class="bp-tab" aria-selected="false" tabindex="-1" data-bp-tab="instances" { (crate::i18n::t("Instance list")) }
             }
             p class="bp-note" data-bp="unpreviewable-note" hidden { (UNPREVIEWABLE_PREVIEW_NOTE) }
             p class="bp-note" data-bp="unloadable-note" hidden { (UNLOADABLE_PREVIEW_NOTE) }
@@ -394,7 +394,7 @@ fn branding_preview(host: &str, image_origins: &[String]) -> Markup {
                             }
                         }
                     }
-                    p class="bp-caption" { "The sign-in page in a browser on a computer. The desktop app shows the same page." }
+                    p class="bp-caption" { (crate::i18n::t("The sign-in page in a browser on a computer. The desktop app shows the same page.")) }
                 }
                 div role="tabpanel" data-bp-panel="phone" hidden {
                     div class="bp-phone-stage" {
@@ -422,14 +422,14 @@ fn branding_preview(host: &str, image_origins: &[String]) -> Markup {
                             }
                         }
                     }
-                    p class="bp-caption" { "The sign-in page on a phone, in a mobile browser or the Fluxer mobile app." }
+                    p class="bp-caption" { (crate::i18n::t("The sign-in page on a phone, in a mobile browser or the Fluxer mobile app.")) }
                 }
                 div role="tabpanel" data-bp-panel="desktop" hidden {
                     div class="bp-titlebar-groups" {
                         (titlebar_group("Windows and Linux", false))
                         (titlebar_group("macOS", true))
                     }
-                    p class="bp-caption" { "The title bar of the desktop app. The wordmark is on the left on Windows and Linux, and on the right on macOS. The title bar follows the theme each person picks." }
+                    p class="bp-caption" { (crate::i18n::t("The title bar of the desktop app. The wordmark is on the left on Windows and Linux, and on the right on macOS. The title bar follows the theme each person picks.")) }
                 }
                 div role="tabpanel" data-bp-panel="instances" hidden {
                     div class="bp-instance-stage" aria-hidden="true" {
@@ -444,7 +444,7 @@ fn branding_preview(host: &str, image_origins: &[String]) -> Markup {
                             }
                         }
                     }
-                    p class="bp-caption" { "People who use more than one instance see this in the account switcher and when they pick an instance to sign in to." }
+                    p class="bp-caption" { (crate::i18n::t("People who use more than one instance see this in the account switcher and when they pick an instance to sign in to.")) }
                 }
             }
         }
@@ -623,13 +623,13 @@ const CUSTOM_CSS_COUNT_SCRIPT: &str = r#"
 		var count = document.getElementById(field.id + '-count');
 		var length = field.value.length;
 		var over = length > limit;
-		var text = length.toLocaleString('en-US') + ' of ' + limit.toLocaleString('en-US') + ' characters';
+		var text = length.toLocaleString('en-US') + window.__fluxerAdminT(' of ') + limit.toLocaleString('en-US') + window.__fluxerAdminT(' characters');
 		if (count) {
-			count.textContent = over ? text + '. Shorten it to save.' : text;
+			count.textContent = over ? text + window.__fluxerAdminT('. Shorten it to save.') : text;
 			count.classList.toggle('text-red-600', over);
 			count.classList.toggle('text-neutral-500', !over);
 		}
-		field.setCustomValidity(over ? 'Custom CSS can be up to ' + limit.toLocaleString('en-US') + ' characters.' : '');
+		field.setCustomValidity(over ? window.__fluxerAdminT('Custom CSS can be up to ') + limit.toLocaleString('en-US') + window.__fluxerAdminT(' characters.') : '');
 	}
 	document.querySelectorAll('textarea[data-custom-css-limit]').forEach(update);
 	if (window.__adminCustomCssCountBound) return;
@@ -910,7 +910,7 @@ const BRANDING_ASSET_SCRIPT: &str = r#"
 		var remove = target.closest('[data-branding-asset-remove]');
 		if (remove) {
 			var removeField = fieldOf(remove);
-			if (removeField) send(removeField, 'remove_branding_asset', null, 'Failed to remove the image');
+			if (removeField) send(removeField, 'remove_branding_asset', null, window.__fluxerAdminT('Failed to remove the image'));
 		}
 	});
 	document.addEventListener('change', function (event) {
@@ -927,19 +927,19 @@ const BRANDING_ASSET_SCRIPT: &str = r#"
 			var dataUrl = typeof reader.result === 'string' ? reader.result : '';
 			if (!dataUrl) {
 				setBusy(field, false);
-				toast('error', 'Failed to read the image');
+				toast('error', window.__fluxerAdminT('Failed to read the image'));
 				return;
 			}
 			if (maxChars > 0 && dataUrl.length > maxChars) {
 				setBusy(field, false);
-				toast('error', 'This image is too large to upload');
+				toast('error', window.__fluxerAdminT('This image is too large to upload'));
 				return;
 			}
-			send(field, 'upload_branding_asset', dataUrl, 'Failed to upload the image');
+			send(field, 'upload_branding_asset', dataUrl, window.__fluxerAdminT('Failed to upload the image'));
 		};
 		reader.onerror = function () {
 			setBusy(field, false);
-			toast('error', 'Failed to read the image');
+			toast('error', window.__fluxerAdminT('Failed to read the image'));
 		};
 		reader.readAsDataURL(selected);
 	});

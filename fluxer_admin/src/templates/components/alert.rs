@@ -18,7 +18,7 @@ pub fn alert(variant: AlertVariant, title: Option<&str>, content: Markup) -> Mar
     html! {
         div class={"rounded-lg border p-4 " (variant_classes)} {
             @if let Some(title_text) = title {
-                div class="mb-2 font-bold" { (title_text) }
+                div class="mb-2 font-bold" { (crate::i18n::t(title_text)) }
             }
             div { (content) }
         }

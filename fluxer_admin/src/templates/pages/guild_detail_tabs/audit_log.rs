@@ -29,13 +29,13 @@ pub fn audit_log_tab(
         div class="space-y-4" {
             div class="flex items-center justify-between" {
                 h3 class="text-base font-medium text-neutral-900" {
-                    "Guild Audit Log"
+                    (crate::i18n::t("Guild Audit Log"))
                 }
                 p class="text-sm text-neutral-500" {
                     @if entries.len() == PAGE_SIZE {
-                        "Showing latest " (PAGE_SIZE)
+                        (crate::i18n::t("Showing latest ")) (PAGE_SIZE)
                     } @else {
-                        "Showing " (entries.len())
+                        (crate::i18n::t("Showing ")) (entries.len())
                     }
                 }
             }
@@ -43,7 +43,7 @@ pub fn audit_log_tab(
             @if entries.is_empty() {
                 (card_with_header("Audit Log", html! {
                     p class="text-sm text-neutral-500" {
-                        "No audit log entries for this guild."
+                        (crate::i18n::t("No audit log entries for this guild."))
                     }
                 }))
             } @else {
@@ -63,7 +63,7 @@ pub fn audit_log_tab(
                         class="inline-flex items-center rounded-md border border-neutral-300 \
                                bg-white px-3 py-2 text-sm font-medium text-neutral-700 \
                                hover:bg-neutral-50" {
-                        "Older entries \u{2192}"
+                        (crate::i18n::t("Older entries \u{2192}"))
                     }
                 }
             }
@@ -146,7 +146,7 @@ fn audit_log_row(base: &str, entry: &GuildAuditLogEntry, users: &[GuildAuditLogU
                         (format_user(find_user(users, uid)))
                     }
                 } @else {
-                    span class="text-neutral-500" { "System" }
+                    span class="text-neutral-500" { (crate::i18n::t("System")) }
                 }
             }
             td class="whitespace-nowrap px-4 py-3 text-sm" {
@@ -176,14 +176,14 @@ fn details_cell(entry: &GuildAuditLogEntry) -> Markup {
         div class="max-w-md space-y-1" {
             @if let Some(ref reason) = entry.reason {
                 p class="text-sm" {
-                    strong { "Reason: " }
+                    strong { (crate::i18n::t("Reason: ")) }
                     (reason)
                 }
             }
             @if let Some(ref opts) = entry.options {
                 details {
                     summary class="cursor-pointer text-sm text-neutral-600" {
-                        "Options"
+                        (crate::i18n::t("Options"))
                     }
                     pre class="mt-1 max-h-48 overflow-auto rounded bg-neutral-100 p-2 text-xs" {
                         (serde_json::to_string_pretty(opts).unwrap_or_default())
@@ -194,7 +194,7 @@ fn details_cell(entry: &GuildAuditLogEntry) -> Markup {
                 @if !changes.is_empty() {
                     details {
                         summary class="cursor-pointer text-sm text-neutral-600" {
-                            "Changes (" (changes.len()) ")"
+                            (crate::i18n::t("Changes (")) (changes.len()) ")"
                         }
                         pre class="mt-1 max-h-64 overflow-auto rounded bg-neutral-100 p-2 text-xs" {
                             (serde_json::to_string_pretty(changes).unwrap_or_default())

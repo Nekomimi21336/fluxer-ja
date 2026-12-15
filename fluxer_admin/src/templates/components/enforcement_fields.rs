@@ -98,7 +98,7 @@ pub fn automated_limits(flags: u64) -> Vec<&'static str> {
 
 pub fn field_label(for_id: &str, text: &str) -> Markup {
     html! {
-        label for=(for_id) class=(FIELD_LABEL_CLASS) { (text) }
+        label for=(for_id) class=(FIELD_LABEL_CLASS) { (crate::i18n::t(text)) }
     }
 }
 
@@ -110,7 +110,7 @@ pub fn required_mark() -> Markup {
 
 fn required_label(for_id: &str, text: &str) -> Markup {
     html! {
-        label for=(for_id) class=(FIELD_LABEL_CLASS) { (text) (required_mark()) }
+        label for=(for_id) class=(FIELD_LABEL_CLASS) { (crate::i18n::t(text)) (required_mark()) }
     }
 }
 
@@ -121,7 +121,7 @@ pub fn internal_note_field(id_prefix: &str, help: &str) -> Markup {
             (required_label(&id, "Internal note"))
             input type="text" id=(id) name="internal_note" required
                 maxlength=(INTERNAL_NOTE_MAX_CHARS) class=(FIELD_INPUT_CLASS);
-            p class=(FIELD_HELP_CLASS) { (help) }
+            p class=(FIELD_HELP_CLASS) { (crate::i18n::t(help)) }
         }
     }
 }
@@ -145,7 +145,7 @@ pub fn deletion_days_field(id: &str, self_hosted: bool) -> Markup {
             (field_label(id, "Days until deletion"))
             input type="number" id=(id) name="days_until_deletion"
                 value=(days) min="1" max="365" required class=(FIELD_INPUT_CLASS);
-            p class=(FIELD_HELP_CLASS) { (help) }
+            p class=(FIELD_HELP_CLASS) { (crate::i18n::t(&help)) }
         }
     }
 }
@@ -157,7 +157,7 @@ pub fn statement_field(id_prefix: &str, help: &str) -> Markup {
             (field_label(&id, "Note to the user"))
             textarea id=(id) name="statement" rows="2" maxlength=(STATEMENT_MAX_CHARS)
                 class=(FIELD_INPUT_CLASS) {}
-            p class=(FIELD_HELP_CLASS) { (help) }
+            p class=(FIELD_HELP_CLASS) { (crate::i18n::t(help)) }
         }
     }
 }
@@ -175,7 +175,7 @@ fn checked_radio_group(
 ) -> Markup {
     html! {
         fieldset class="space-y-1" {
-            legend class=(FIELD_LABEL_CLASS) { (legend) (required_mark()) }
+            legend class=(FIELD_LABEL_CLASS) { (crate::i18n::t(legend)) (required_mark()) }
             div class="flex flex-wrap gap-x-4 gap-y-1" {
                 @for (value, label) in options {
                     @let id = format!("{id_prefix}-{name}-{value}");
@@ -183,7 +183,7 @@ fn checked_radio_group(
                         input type="radio" id=(id) name=(name) value=(value) required
                             checked[checked == Some(*value)]
                             class="h-4 w-4 accent-neutral-900";
-                        label for=(id) class="text-sm text-neutral-900" { (label) }
+                        label for=(id) class="text-sm text-neutral-900" { (crate::i18n::t(label)) }
                     }
                 }
             }
@@ -210,7 +210,7 @@ pub fn reason_select(
         div class="space-y-1" {
             (required_label(&id, "Reason"))
             select id=(id) name="reason_code" required class=(FIELD_INPUT_CLASS) {
-                option value="" disabled selected { "Choose a reason" }
+                option value="" disabled selected { (crate::i18n::t("Choose a reason")) }
                 @for (handling, group) in HANDLING_GROUPS
                     .iter()
                     .filter(|(handling, _)| allow_restricted || *handling != EnforcementHandling::Restricted)
@@ -239,9 +239,9 @@ fn automated_limits_hint(flags: u64) -> Markup {
     html! {
         p class=(FIELD_HELP_CLASS) data-automated-limits="" {
             @if limits.is_empty() {
-                "No automated limits on this account now."
+                (crate::i18n::t("No automated limits on this account now."))
             } @else {
-                "Automated limits on this account now: " (limits.join(", ")) "."
+                (crate::i18n::t("Automated limits on this account now: ")) (limits.join(", ")) "."
             }
         }
     }
@@ -272,11 +272,11 @@ pub fn enforcement_fields(fields: &DecisionFields<'_>) -> Markup {
             }
             div class="space-y-1" {
                 label for=(reports_id) class=(FIELD_LABEL_CLASS) {
-                    "Reports"
+                    (crate::i18n::t("Reports"))
                     span data-show-for-source="report" hidden[!from_report] { (required_mark()) }
                 }
                 textarea id=(reports_id) name="report_ids" rows="2"
-                    placeholder="One report ID per line" class=(FIELD_INPUT_CLASS) {
+                    placeholder=(crate::i18n::t("One report ID per line")) class=(FIELD_INPUT_CLASS) {
                     (fields.report_ids.join("\n"))
                 }
             }
@@ -284,15 +284,15 @@ pub fn enforcement_fields(fields: &DecisionFields<'_>) -> Markup {
                 div class="space-y-1" {
                     (field_label(&messages_id, "Messages"))
                     textarea id=(messages_id) name="evidence" rows="3"
-                        placeholder="One message link or channel_id/message_id per line"
+                        placeholder=(crate::i18n::t("One message link or channel_id/message_id per line"))
                         class=(FIELD_INPUT_CLASS) {
                         (messages.join("\n"))
                     }
                     p class=(FIELD_HELP_CLASS) data-hide-for-codes=(restricted_codes) {
-                        "Messages this user sent in a linked report are included automatically. Without any messages, add a note to the user."
+                        (crate::i18n::t("Messages this user sent in a linked report are included automatically. Without any messages, add a note to the user."))
                     }
                     p class=(FIELD_HELP_CLASS) data-show-for-codes=(restricted_codes) hidden {
-                        "Messages this user sent in a linked report are included automatically. At least one message is required."
+                        (crate::i18n::t("Messages this user sent in a linked report are included automatically. At least one message is required."))
                     }
                 }
             }
@@ -304,7 +304,7 @@ pub fn enforcement_fields(fields: &DecisionFields<'_>) -> Markup {
                 input type="text" id=(rights_holder_id) name="rights_holder" required disabled
                     maxlength=(RIGHTS_HOLDER_MAX_CHARS) class=(FIELD_INPUT_CLASS);
                 p class=(FIELD_HELP_CLASS) {
-                    "For example Example Records, or trademark. This is the one place a name is shown to the user."
+                    (crate::i18n::t("For example Example Records, or trademark. This is the one place a name is shown to the user."))
                 }
             }
             div class="space-y-2" data-show-for-codes=(restricted_codes) hidden {
@@ -362,17 +362,17 @@ pub fn network_block_fields(
     let days_id = format!("{id_prefix}-network-block-days");
     html! {
         fieldset class="space-y-2" data-network-blocks="" {
-            legend class=(FIELD_LABEL_CLASS) { "Block networks this account used" }
+            legend class=(FIELD_LABEL_CLASS) { (crate::i18n::t("Block networks this account used")) }
             @match candidates {
                 Err(_) => {
-                    p class="text-sm text-red-700" { "Failed to load the networks this account used." }
+                    p class="text-sm text-red-700" { (crate::i18n::t("Failed to load the networks this account used.")) }
                 }
                 Ok(response) if response.networks.is_empty() => {
-                    p class=(FIELD_HELP_CLASS) { "This account used no networks in the last 30 days." }
+                    p class=(FIELD_HELP_CLASS) { (crate::i18n::t("This account used no networks in the last 30 days.")) }
                 }
                 Ok(response) => {
                     p class=(FIELD_HELP_CLASS) {
-                        "Networks from the last 30 days. A network other unrestricted accounts use can't be blocked."
+                        (crate::i18n::t("Networks from the last 30 days. A network other unrestricted accounts use can't be blocked."))
                     }
                     @for network in &response.networks {
                         div {
@@ -384,7 +384,7 @@ pub fn network_block_fields(
                                 enabled: is_blockable(network),
                             }.render())
                             p class={(FIELD_HELP_CLASS) " pl-7"} {
-                                "Last used " (format_admin_timestamp(&network.last_seen_at)) ". " (network_note(network)) "."
+                                (crate::i18n::t("Last used ")) (format_admin_timestamp(&network.last_seen_at)) ". " (network_note(network)) "."
                             }
                         }
                     }
@@ -392,7 +392,7 @@ pub fn network_block_fields(
                         (field_label(&days_id, "Block length in days"))
                         input type="number" id=(days_id) name="network_block_days"
                             value=(NETWORK_BLOCK_DEFAULT_DAYS) min="1" max="365" class=(FIELD_INPUT_CLASS);
-                        p class=(FIELD_HELP_CLASS) { "Ending the decision or deleting the account removes the blocks sooner." }
+                        p class=(FIELD_HELP_CLASS) { (crate::i18n::t("Ending the decision or deleting the account removes the blocks sooner.")) }
                     }
                 }
             }

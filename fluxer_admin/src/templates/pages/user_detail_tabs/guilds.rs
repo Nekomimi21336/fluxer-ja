@@ -24,7 +24,7 @@ pub fn guilds_tab(config: &AdminConfig, user_id: &str, guilds: &[GuildInfo]) -> 
         (card_with_header(&title, html! {
             @if guilds.is_empty() {
                 p class="py-8 text-center text-sm text-neutral-500" {
-                    "This user is not a member of any guilds."
+                    (crate::i18n::t("This user is not a member of any guilds."))
                 }
             } @else {
                 div class="divide-y divide-neutral-100" {
@@ -59,7 +59,7 @@ fn guild_row(config: &AdminConfig, user_id: &str, guild: &GuildInfo) -> Markup {
                     @if is_owner {
                         span class="flex-shrink-0 rounded bg-yellow-100 px-1.5 py-0.5 \
                                     text-xs font-medium text-yellow-700" {
-                            "Owner"
+                            (crate::i18n::t("Owner"))
                         }
                     }
                 }

@@ -27,7 +27,7 @@ pub fn product_name(branding: Option<&PremiumBranding>) -> &str {
 }
 
 pub fn admin_title(branding: Option<&PremiumBranding>) -> String {
-    format!("{} Admin", product_name(branding))
+    crate::trf!("{} Admin", product_name(branding))
 }
 
 pub fn favicon_links(config: &AdminConfig, branding: Option<&PremiumBranding>) -> Markup {
@@ -105,14 +105,15 @@ pub fn admin_layout_ext(
 
     html! {
         (DOCTYPE)
-        html lang="en" data-base-path=(base) {
+        html lang=(crate::i18n::current_locale().html_lang()) data-base-path=(base) {
             head {
                 meta charset="UTF-8";
                 meta name="viewport" content="width=device-width, initial-scale=1.0";
                 @if options.auto_refresh {
                     meta http-equiv="refresh" content="3";
                 }
-                title { (title) " ~ " (admin_title(auth.branding.as_ref())) }
+                title { (crate::i18n::t(title)) " ~ " (admin_title(auth.branding.as_ref())) }
+                script { (PreEscaped(crate::i18n::js_runtime_script())) }
                 script { (PreEscaped(THEME_INIT_SCRIPT)) }
                 link rel="stylesheet" href={(base) "/static/fonts/" (crate::fonts::STYLESHEET_FILE_NAME)};
                 link rel="stylesheet" href=(cache_busted_asset(base, asset_version, "/static/app.css"));
@@ -120,7 +121,7 @@ pub fn admin_layout_ext(
                 script src=(cache_busted_asset(base, asset_version, "/static/htmx.min.js")) defer {}
             }
             body class="min-h-screen overflow-hidden bg-neutral-50" hx-boost="true" {
-                a href="#main-content" class="skip-link" { "Skip to main content" }
+                a href="#main-content" class="skip-link" { (crate::i18n::t("Skip to main content")) }
                 div class="flex h-[100dvh]" {
                     (render_sidebar(config, &admin_title(auth.branding.as_ref()), admin_acls, active_page, options.inspected_voice_region_id, auth.pending_registration_count, auth.discovery_enabled()))
                     div data-sidebar-overlay="" class="pointer-events-none fixed inset-0 z-30 bg-black/50 opacity-0 transition-opacity duration-200 ease-in-out lg:hidden" aria-hidden="true" {}
@@ -165,7 +166,7 @@ fn render_flash(flash: &crate::api::types::FlashMessage) -> Markup {
     };
     html! {
         div class={"rounded-lg border px-4 py-3 text-sm " (classes)} {
-            div { (flash.message) }
+            div { (crate::i18n::t(&flash.message)) }
         }
     }
 }

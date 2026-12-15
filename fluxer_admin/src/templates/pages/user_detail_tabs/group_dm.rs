@@ -15,7 +15,7 @@ pub fn group_dm_tab(config: &AdminConfig, user_id: &str, channels: &[DmChannel])
             html! {
                 @if channels.is_empty() {
                     p class="text-sm text-neutral-500" {
-                        "No group DM channels found."
+                        (crate::i18n::t("No group DM channels found."))
                     }
                 } @else {
                     div class="space-y-4" {
@@ -81,17 +81,17 @@ fn group_dm_card(base: &str, user_id: &str, channel: &DmChannel) -> Markup {
                             }
                             span class="rounded bg-purple-100 px-2 py-0.5 text-xs \
                                         uppercase text-purple-700" {
-                                "Group DM"
+                                (crate::i18n::t("Group DM"))
                             }
                         }
                         div class="space-y-1" {
                             p class="text-sm text-neutral-500" {
-                                (count_noun(channel.recipients.len() as u64, "recipient", "recipients")) " \u{00b7} Status: "
-                                @if channel.is_open { "Open" } @else { "Closed" }
+                                (count_noun(channel.recipients.len() as u64, "recipient", "recipients")) (crate::i18n::t(" \u{00b7} Status: "))
+                                @if channel.is_open { (crate::i18n::t("Open")) } @else { (crate::i18n::t("Closed")) }
                             }
                             @if let Some(o) = owner {
                                 p class="text-sm text-neutral-500" {
-                                    "Owner: "
+                                    (crate::i18n::t("Owner: "))
                                     a href={(base) "/users/" (o.id)}
                                         class="transition-colors hover:text-blue-600 \
                                                hover:underline" {
@@ -101,7 +101,7 @@ fn group_dm_card(base: &str, user_id: &str, channel: &DmChannel) -> Markup {
                             }
                             @if !channel.recipients.is_empty() {
                                 p class="text-sm text-neutral-600" {
-                                    "Recipients: "
+                                    (crate::i18n::t("Recipients: "))
                                     @for (i, r) in channel.recipients.iter().enumerate() {
                                         a href={(base) "/users/" (r.id)}
                                             class="transition-colors hover:text-blue-600 \
@@ -118,7 +118,7 @@ fn group_dm_card(base: &str, user_id: &str, channel: &DmChannel) -> Markup {
                         class="inline-flex items-center rounded-md bg-brand-primary px-4 \
                                py-2 text-sm font-medium text-white shadow-sm \
                                hover:bg-brand-primary-dark" {
-                        "View Messages"
+                        (crate::i18n::t("View Messages"))
                     }
                 }
             }

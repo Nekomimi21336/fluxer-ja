@@ -214,12 +214,12 @@ fn report_answers_section(report: &ReportEntry) -> Markup {
                 (answer_steps(flow))
                 div class="space-y-1 text-neutral-500 text-sm" {
                     @if let Some(ref locale) = flow.locale {
-                        p { "Shown to the reporter in " (locale) }
+                        p { (crate::i18n::t("Shown to the reporter in ")) (locale) }
                     }
-                    p { "Form revision " span class="font-mono" { (flow.revision_hash) } }
-                    p { "Surface: " (surface_label(&flow.surface)) }
+                    p { (crate::i18n::t("Form revision ")) span class="font-mono" { (flow.revision_hash) } }
+                    p { (crate::i18n::t("Surface: ")) (surface_label(&flow.surface)) }
                     @if report.reporter_good_faith_confirmed == Some(true) {
-                        p { "Good-faith statement: Confirmed" }
+                        p { (crate::i18n::t("Good-faith statement: Confirmed")) }
                     }
                 }
             }
@@ -244,7 +244,7 @@ fn answer_steps(flow: &ReportFlowAnswersEntry) -> Markup {
 
 fn snapshot_note() -> Markup {
     html! {
-        span class="text-neutral-500 text-xs italic" { "(at time of report)" }
+        span class="text-neutral-500 text-xs italic" { (crate::i18n::t("(at time of report)")) }
     }
 }
 
@@ -381,7 +381,7 @@ fn reported_webhook_fields(
         }
         @if let Some(ref avatar_url) = webhook.configured_avatar_url {
             (data_field("Configured Avatar", html! {
-                img src=(avatar_url) alt="Configured webhook avatar" data-report-webhook-configured-avatar
+                img src=(avatar_url) alt=(crate::i18n::t("Configured webhook avatar")) data-report-webhook-configured-avatar
                     class="h-8 w-8 rounded-full object-cover";
             }))
         }
@@ -452,7 +452,7 @@ fn reported_guild_field(config: &AdminConfig, report: &ReportEntry) -> Markup {
             div class="space-y-1" {
                 @if let Some(ref guild_id) = report.reported_guild_id {
                     div class="flex min-w-0 items-center justify-between gap-4 py-2 text-sm" {
-                        dt class="font-medium text-neutral-500" { "Guild" }
+                        dt class="font-medium text-neutral-500" { (crate::i18n::t("Guild")) }
                         dd class="min-w-0 text-right text-neutral-900" {
                             a href={(base) "/guilds/" (guild_id)}
                                 class="inline-flex min-w-0 items-center justify-end gap-2 text-blue-600 hover:underline" {
@@ -496,13 +496,13 @@ fn status_card(config: &AdminConfig, report: &ReportEntry) -> Markup {
             }
             @if let Some(ref resolved_at) = report.resolved_at {
                 p class="text-sm text-neutral-500" {
-                    span class="font-medium" { "Resolved at: " }
+                    span class="font-medium" { (crate::i18n::t("Resolved at: ")) }
                     (format_admin_timestamp(resolved_at))
                 }
             }
             @if let Some(ref resolved_by) = report.resolved_by_admin_id {
                 p class="text-sm text-neutral-500" {
-                    span class="font-medium" { "Resolved by: " }
+                    span class="font-medium" { (crate::i18n::t("Resolved by: ")) }
                     (resource_link(base, ResourceType::User, resolved_by, html! {
                         (resolved_by)
                     }))
@@ -510,7 +510,7 @@ fn status_card(config: &AdminConfig, report: &ReportEntry) -> Markup {
             }
             @if let Some(ref comment) = report.public_comment {
                 div class="mt-3 border-neutral-200 border-t pt-3" {
-                    p class="mb-1 font-medium text-neutral-700 text-sm" { "Public comment:" }
+                    p class="mb-1 font-medium text-neutral-700 text-sm" { (crate::i18n::t("Public comment:")) }
                     p class="whitespace-pre-wrap break-words text-neutral-600 text-sm" {
                         (comment)
                     }
@@ -643,7 +643,7 @@ fn clear_member_fields_card(
                             plain_note_help: "Staff only. Saved in the audit log.",
                             enforcement_extra: html! {
                                 p class=(FIELD_HELP_CLASS) {
-                                    "The current values are saved as evidence before they are cleared. The cleared fields are the facts, so evidence and a note to the user are optional."
+                                    (crate::i18n::t("The current values are saved as evidence before they are cleared. The cleared fields are the facts, so evidence and a note to the user are optional."))
                                 }
                             },
                         }))
@@ -718,7 +718,7 @@ fn resolve_report_form(base: &str, report_id: &str, csrf_token: &str) -> Markup 
                 class="inline-flex w-full items-center justify-center gap-2 \
                        font-medium rounded-lg bg-neutral-900 text-white \
                        px-4 py-2 text-sm" {
-                "Resolve report"
+                (crate::i18n::t("Resolve report"))
             }
         }
     }
@@ -727,11 +727,11 @@ fn resolve_report_form(base: &str, report_id: &str, csrf_token: &str) -> Markup 
 pub(crate) fn resolve_fields(id_prefix: &str) -> Markup {
     let id = |name: &str| format!("{id_prefix}{name}");
     html! {
-        label for=(id("resolution")) class=(FORM_LABEL_CLASS) { "Resolution" }
+        label for=(id("resolution")) class=(FORM_LABEL_CLASS) { (crate::i18n::t("Resolution")) }
         div class="relative" {
             select id=(id("resolution")) name="resolution" required
                 class={(FORM_CONTROL_CLASS) " h-8 appearance-none px-3 py-1.5 pr-10"} {
-                option value="" selected disabled { "Choose one" }
+                option value="" selected disabled { (crate::i18n::t("Choose one")) }
                 @for (resolution, label) in RESOLUTION_CHOICES {
                     option value=(resolution) { (label) }
                 }
@@ -739,39 +739,39 @@ pub(crate) fn resolve_fields(id_prefix: &str) -> Markup {
             (select_chevron())
         }
         fieldset class="flex flex-col gap-3" data-show-for-resolution="actioned" hidden disabled {
-            label for=(id("outcome")) class=(FORM_LABEL_CLASS) { "Outcome" }
+            label for=(id("outcome")) class=(FORM_LABEL_CLASS) { (crate::i18n::t("Outcome")) }
             div class="relative" {
                 select id=(id("outcome")) name="outcome" required
                     class={(FORM_CONTROL_CLASS) " h-8 appearance-none px-3 py-1.5 pr-10"} {
-                    option value="" selected disabled { "Choose one" }
-                    option value="removed" { "Content removed" }
-                    option value="warned" { "Warning given" }
-                    option value="restricted" { "Account restricted" }
-                    option value="action_taken" { "Other action taken" }
+                    option value="" selected disabled { (crate::i18n::t("Choose one")) }
+                    option value="removed" { (crate::i18n::t("Content removed")) }
+                    option value="warned" { (crate::i18n::t("Warning given")) }
+                    option value="restricted" { (crate::i18n::t("Account restricted")) }
+                    option value="action_taken" { (crate::i18n::t("Other action taken")) }
                 }
                 (select_chevron())
             }
             p class="text-neutral-500 text-xs" {
-                "What happened to the reported content or account. The reporter is told it. Warning given and other action taken tell them we acted but not how."
+                (crate::i18n::t("What happened to the reported content or account. The reporter is told it. Warning given and other action taken tell them we acted but not how."))
             }
         }
         fieldset class="flex flex-col gap-3" data-show-for-resolution="duplicate" hidden disabled {
-            label for=(id("duplicate_of")) class=(FORM_LABEL_CLASS) { "Duplicate of" }
+            label for=(id("duplicate_of")) class=(FORM_LABEL_CLASS) { (crate::i18n::t("Duplicate of")) }
             input type="text" id=(id("duplicate_of")) name="duplicate_of" required
-                placeholder="Report ID or link" class={(FORM_CONTROL_CLASS) " h-8 px-3 py-1.5"};
+                placeholder=(crate::i18n::t("Report ID or link")) class={(FORM_CONTROL_CLASS) " h-8 px-3 py-1.5"};
             p class="text-neutral-500 text-xs" {
-                "The report this one repeats, open or resolved. Paste its Report ID or its link. The reporter is told its outcome, or nothing while it is still open."
+                (crate::i18n::t("The report this one repeats, open or resolved. Paste its Report ID or its link. The reporter is told its outcome, or nothing while it is still open."))
             }
         }
         label for=(id("public_comment")) class=(FORM_LABEL_CLASS) {
-            "Public comment to the reporter (optional)"
+            (crate::i18n::t("Public comment to the reporter (optional)"))
         }
         textarea id=(id("public_comment")) name="public_comment" rows="3" maxlength="512"
             class={(FORM_CONTROL_CLASS) " px-3 py-2"} {}
         (opt_out_checkbox("notify_reporter", "Include the public comment in the reporter notice"))
         p class="text-neutral-500 text-xs" data-resolve-notice-help="" {
-            "The reporter is told the outcome, unless their account is gone or was barred from reporting when they filed it. \
-             When unticked, the comment is not sent or shown on the report. It is only kept in the audit log."
+            (crate::i18n::t("The reporter is told the outcome, unless their account is gone or was barred from reporting when they filed it. \
+             When unticked, the comment is not sent or shown on the report. It is only kept in the audit log."))
         }
     }
 }
@@ -839,7 +839,7 @@ fn snapshot_text(value: Option<&str>) -> Markup {
             p class="whitespace-pre-wrap break-words text-gray-900 text-sm" { (value) }
         },
         None => html! {
-            p class="text-neutral-500 text-sm italic" { "Not set" }
+            p class="text-neutral-500 text-sm italic" { (crate::i18n::t("Not set")) }
         },
     }
 }
@@ -861,7 +861,7 @@ fn snapshot_image(asset: Option<&ReportProfileSnapshotAsset>, alt: &str, wide: b
                 }
             } @else {
                 p class="text-amber-800 text-sm" data-snapshot-image-missing="" {
-                    "Not preserved in the report"
+                    (crate::i18n::t("Not preserved in the report"))
                 }
             }
             span class="break-all font-mono text-neutral-500 text-xs" { (asset.hash) }
@@ -1138,41 +1138,41 @@ fn legal_hold_card(
             div class="flex flex-col gap-3" data-report-legal-hold=(state) {
                 @if let Some(until) = held {
                     p class="text-neutral-700 text-sm" {
-                        span class="font-medium" { @if ended { "Hold ended: " } @else { "Held until: " } }
+                        span class="font-medium" { @if ended { (crate::i18n::t("Hold ended: ")) } @else { (crate::i18n::t("Held until: ")) } }
                         span data-report-legal-hold-until=(until) { (format_admin_timestamp(until)) }
                     }
                     @if ended {
                         p class="text-neutral-500 text-sm" {
-                            "The report is no longer held and is deleted when its retention period ends."
+                            (crate::i18n::t("The report is no longer held and is deleted when its retention period ends."))
                         }
                     }
                     @if let Some(reason) = non_empty(report.legal_hold_reason.as_deref()) {
                         p class="whitespace-pre-wrap break-words text-neutral-700 text-sm" data-report-legal-hold-reason="" {
-                            span class="font-medium" { "Reason: " }
+                            span class="font-medium" { (crate::i18n::t("Reason: ")) }
                             (reason)
                         }
                     }
                 } @else {
                     p class="text-neutral-500 text-sm" {
-                        "No hold. The report and its stored evidence are deleted when its retention period ends."
+                        (crate::i18n::t("No hold. The report and its stored evidence are deleted when its retention period ends."))
                     }
                 }
                 @if can_edit {
                     form method="post" action=(action) class="flex flex-col gap-3" data-legal-hold-form="set"
                         data-admin-refresh-on-success="#report-detail" {
                         (csrf_input(csrf_token))
-                        label for="legal_hold_until" class=(FORM_LABEL_CLASS) { "Hold until" }
+                        label for="legal_hold_until" class=(FORM_LABEL_CLASS) { (crate::i18n::t("Hold until")) }
                         input type="date" id="legal_hold_until" name="legal_hold_until" required
                             class={(FORM_CONTROL_CLASS) " h-8 px-3 py-1.5"};
-                        p class="text-neutral-500 text-xs" { "The hold ends at the end of that day, UTC." }
-                        label for="legal_hold_reason" class=(FORM_LABEL_CLASS) { "Hold reason" }
+                        p class="text-neutral-500 text-xs" { (crate::i18n::t("The hold ends at the end of that day, UTC.")) }
+                        label for="legal_hold_reason" class=(FORM_LABEL_CLASS) { (crate::i18n::t("Hold reason")) }
                         textarea id="legal_hold_reason" name="legal_hold_reason" rows="2" maxlength="512" required
                             class={(FORM_CONTROL_CLASS) " px-3 py-2"} {}
                         button type="submit"
                             class="inline-flex w-full items-center justify-center gap-2 \
                                    font-medium rounded-lg bg-neutral-900 text-white \
                                    px-4 py-2 text-sm" {
-                            @if state == "active" { "Update Hold" } @else { "Place Hold" }
+                            @if state == "active" { (crate::i18n::t("Update Hold")) } @else { (crate::i18n::t("Place Hold")) }
                         }
                     }
                     @if held.is_some() {
@@ -1185,7 +1185,7 @@ fn legal_hold_card(
                                        rounded-lg border border-neutral-300 bg-white \
                                        px-4 py-2 font-medium text-neutral-700 text-sm \
                                        hover:bg-neutral-50" {
-                                "Clear Hold"
+                                (crate::i18n::t("Clear Hold"))
                             }
                         }
                     }
@@ -1214,22 +1214,22 @@ fn delete_report_card(
         (section_card(Some("Delete Report"), None, None, html! {
             div class="flex flex-col gap-3" data-report-delete=(if held { "held" } else { "available" }) {
                 p class="text-neutral-500 text-sm" {
-                    "Deletes the report now, with its message context, profile snapshot, notes, stored evidence and search entry. \
-                     Evidence that another report uses is kept. This cannot be undone."
+                    (crate::i18n::t("Deletes the report now, with its message context, profile snapshot, notes, stored evidence and search entry. \
+                     Evidence that another report uses is kept. This cannot be undone."))
                 }
                 @if held {
                     p class="text-neutral-700 text-sm" {
-                        "The report is under a legal hold. Clear the hold to delete it."
+                        (crate::i18n::t("The report is under a legal hold. Clear the hold to delete it."))
                     }
                 } @else {
                     form method="post" action={(base) "/reports/" (report.report_id) "/delete"}
                         class="flex flex-col gap-3" data-report-delete-form="" {
                         (csrf_input(csrf_token))
                         label for="delete_audit_log_reason" class=(FORM_LABEL_CLASS) {
-                            "Audit log reason (optional)"
+                            (crate::i18n::t("Audit log reason (optional)"))
                         }
                         input type="text" id="delete_audit_log_reason" name="audit_log_reason" maxlength="512"
-                            placeholder="Why this report is being deleted"
+                            placeholder=(crate::i18n::t("Why this report is being deleted"))
                             class={(FORM_CONTROL_CLASS) " h-8 px-3 py-1.5"};
                         (Checkbox {
                             name: "confirm",
@@ -1312,9 +1312,9 @@ fn message_context_section(
     html! {
         div class="overflow-hidden rounded-lg border border-neutral-200 bg-white" {
             div class="px-4 pt-4 pb-2 sm:px-6 sm:pt-6" {
-                h2 class="font-semibold text-base text-neutral-900" { "Message Context" }
+                h2 class="font-semibold text-base text-neutral-900" { (crate::i18n::t("Message Context")) }
                 p class="mt-1 text-neutral-500 text-sm" {
-                    "Attachment links expire after 5 minutes. Reload the page for new ones."
+                    (crate::i18n::t("Attachment links expire after 5 minutes. Reload the page for new ones."))
                 }
             }
             div class="py-2" {
@@ -1383,7 +1383,7 @@ pub fn report_detail_fragment(config: &AdminConfig, report: &ReportEntry) -> Mar
                 class="inline-flex min-h-[44px] w-full items-center justify-center \
                        rounded-lg bg-neutral-900 px-4 py-2 font-medium text-sm \
                        text-white transition-colors hover:bg-neutral-800" {
-                "Open full report"
+                (crate::i18n::t("Open full report"))
             }
         }
     }

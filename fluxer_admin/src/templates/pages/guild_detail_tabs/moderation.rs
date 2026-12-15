@@ -37,7 +37,7 @@ pub fn moderation_tab(
             div class="space-y-6" {
                 div class="rounded-lg border border-neutral-200 bg-white p-8 text-center" {
                     p class="text-sm text-neutral-500" {
-                        "You don't have permission to perform moderation actions."
+                        (crate::i18n::t("You don't have permission to perform moderation actions."))
                     }
                 }
             }
@@ -62,7 +62,7 @@ pub fn moderation_tab(
                         (csrf_input(csrf_token))
                         div class="space-y-3" {
                             input type="text" name="name"
-                                placeholder="New guild name" required
+                                placeholder=(crate::i18n::t("New guild name")) required
                                 class=(TEXT_INPUT_CLS);
                             (form_actions(html! {
                                 (submit_button("Update Name"))
@@ -79,7 +79,7 @@ pub fn moderation_tab(
                         (csrf_input(csrf_token))
                         div class="space-y-3" {
                             input type="text" name="vanity_url_code"
-                                placeholder="vanity-code (leave empty to remove)"
+                                placeholder=(crate::i18n::t("vanity-code (leave empty to remove)"))
                                 class=(TEXT_INPUT_CLS);
                             (form_actions(html! {
                                 (submit_button("Update Vanity URL"))
@@ -96,7 +96,7 @@ pub fn moderation_tab(
                         (csrf_input(csrf_token))
                         div class="space-y-3" {
                             input type="text" name="new_owner_id"
-                                placeholder="New owner user ID" required
+                                placeholder=(crate::i18n::t("New owner user ID")) required
                                 class=(TEXT_INPUT_CLS);
                             (form_actions(html! {
                                 (danger_button("Transfer Ownership"))
@@ -113,7 +113,7 @@ pub fn moderation_tab(
                         (csrf_input(csrf_token))
                         div class="space-y-3" {
                             input type="text" name="user_id"
-                                placeholder="User ID to add" required
+                                placeholder=(crate::i18n::t("User ID to add")) required
                                 class=(TEXT_INPUT_CLS);
                             (form_actions(html! {
                                 (submit_button("Add User"))
@@ -151,7 +151,7 @@ pub fn moderation_tab(
                         (csrf_input(csrf_token))
                         div class="space-y-4" {
                             p class="text-sm text-neutral-500" {
-                                "Removes the community with its channels, messages and settings. It can't be undone. Child safety and violent extremism reasons can't be used, because the removal deletes the content."
+                                (crate::i18n::t("Removes the community with its channels, messages and settings. It can't be undone. Child safety and violent extremism reasons can't be used, because the removal deletes the content."))
                             }
                             (basis_fields(&BasisFields {
                                 decision: DecisionFields {

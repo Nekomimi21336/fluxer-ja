@@ -22,11 +22,11 @@ pub fn section_card(
                         @if let Some(title_text) = title {
                             div class="flex min-w-0 flex-col gap-1" {
                                 h2 class="text-gray-900 tracking-tight text-base" {
-                                    (title_text)
+                                    (crate::i18n::t(title_text))
                                 }
                                 @if let Some(desc) = description {
                                     p class="text-sm font-normal text-neutral-500" {
-                                        (desc)
+                                        (crate::i18n::t(desc))
                                     }
                                 }
                             }

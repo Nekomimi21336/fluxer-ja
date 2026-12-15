@@ -18,11 +18,11 @@ pub fn login_page(
     let base = &config.base_path;
     html! {
         (DOCTYPE)
-        html lang="en" {
+        html lang=(crate::i18n::current_locale().html_lang()) {
             head {
                 meta charset="UTF-8";
                 meta name="viewport" content="width=device-width, initial-scale=1.0";
-                title { "Login ~ " (admin_title(branding)) }
+                title { (crate::i18n::t("Login ~ ")) (admin_title(branding)) }
                 script { (PreEscaped(THEME_INIT_SCRIPT)) }
                 link rel="stylesheet" href={(base) "/static/fonts/" (crate::fonts::STYLESHEET_FILE_NAME)};
                 link rel="stylesheet" href={(base) "/static/app.css"};
@@ -38,6 +38,7 @@ pub fn login_page(
                                     h1 class="text-gray-900 tracking-tight text-xl" {
                                         (admin_title(branding))
                                     }
+                                    (crate::templates::layout_header::locale_switcher(base))
                                 }
                                 @if let Some(error) = error_message {
                                     div class="rounded-lg border p-4 bg-red-50 border-red-200 text-red-700" {
@@ -58,7 +59,7 @@ pub fn login_page(
                                                    px-4 py-2 text-base w-full sm:w-fit \
                                                    focus:ring-offset-white" {
                                             span {
-                                                "Sign in with "
+                                                (crate::i18n::t("Sign in with "))
                                                 (sso.display_name.as_deref().unwrap_or("single sign-on"))
                                             }
                                         }
@@ -84,7 +85,7 @@ fn fluxer_sign_in_button(base: &str, branding: Option<&PremiumBranding>) -> Mark
                    bg-neutral-900 text-white hover:bg-neutral-800 \
                    px-4 py-2 text-base w-full sm:w-fit \
                    focus:ring-offset-white" {
-            span { "Sign in with " (product_name(branding)) }
+            span { (crate::i18n::t("Sign in with ")) (product_name(branding)) }
         }
     }
 }

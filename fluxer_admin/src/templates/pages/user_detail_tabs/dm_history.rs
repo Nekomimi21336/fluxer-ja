@@ -24,12 +24,12 @@ pub fn dm_history_tab(
                 html! {
                     div class="space-y-4" {
                         p class="text-sm text-neutral-500" {
-                            "Historical one-to-one DMs for this user. Group DMs are not \
-                             included in this dataset."
+                            (crate::i18n::t("Historical one-to-one DMs for this user. Group DMs are not \
+                             included in this dataset."))
                         }
                         @if channels.is_empty() {
                             p class="text-sm text-neutral-500" {
-                                "No historical DM channels found."
+                                (crate::i18n::t("No historical DM channels found."))
                             }
                         } @else {
                             div class="space-y-4" {
@@ -96,15 +96,15 @@ fn dm_channel_card(base: &str, user_id: &str, channel: &DmChannel) -> Markup {
                         }
                         div class="space-y-1" {
                             p class="text-sm text-neutral-500" {
-                                "Status: " @if channel.is_open { "Open" } @else { "Closed" }
+                                (crate::i18n::t("Status: ")) @if channel.is_open { (crate::i18n::t("Open")) } @else { (crate::i18n::t("Closed")) }
                             }
                             p class="text-sm text-neutral-500" {
-                                "Last Message ID: "
+                                (crate::i18n::t("Last Message ID: "))
                                 (channel.last_message_id.as_deref().unwrap_or("None"))
                             }
                             @if !others.is_empty() {
                                 p class="text-sm text-neutral-600" {
-                                    "Counterparty: "
+                                    (crate::i18n::t("Counterparty: "))
                                     @for (i, r) in others.iter().enumerate() {
                                         a href={(base) "/users/" (r.id)}
                                             class="transition-colors hover:text-blue-600 \
@@ -121,7 +121,7 @@ fn dm_channel_card(base: &str, user_id: &str, channel: &DmChannel) -> Markup {
                         class="inline-flex items-center rounded-md bg-brand-primary px-4 py-2 \
                                text-sm font-medium text-white shadow-sm \
                                hover:bg-brand-primary-dark" {
-                        "View Channel"
+                        (crate::i18n::t("View Channel"))
                     }
                 }
             }

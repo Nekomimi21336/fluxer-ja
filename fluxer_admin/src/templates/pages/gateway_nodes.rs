@@ -54,7 +54,7 @@ pub(crate) fn node_stats_section(data: &serde_json::Value, expanded: bool, base:
         div class="rounded-lg border border-neutral-200 bg-white shadow-sm p-6" {
             div class="flex flex-col gap-4" {
                 div class="flex flex-wrap items-center justify-between gap-3" {
-                    h2 class="text-gray-900 tracking-tight text-base" { "Gateway Statistics" }
+                    h2 class="text-gray-900 tracking-tight text-base" { (crate::i18n::t("Gateway Statistics")) }
                     a href=(toggle_href)
                         class="inline-flex items-center justify-center gap-2 font-medium \
                                rounded-lg bg-neutral-50 text-neutral-700 border \
@@ -86,13 +86,13 @@ pub(crate) fn node_stats_table(nodes: &[serde_json::Value]) -> Markup {
             table class="w-full" {
                 thead class="border-neutral-200 border-b bg-neutral-50" {
                     tr {
-                        th class="px-6 py-3 text-left text-neutral-600 text-xs uppercase" { "Node" }
-                        th class="px-6 py-3 text-right text-neutral-600 text-xs uppercase" { "Sessions" }
-                        th class="px-6 py-3 text-right text-neutral-600 text-xs uppercase" { "Session Resumes" }
-                        th class="px-6 py-3 text-right text-neutral-600 text-xs uppercase" { "Guilds" }
-                        th class="px-6 py-3 text-right text-neutral-600 text-xs uppercase" { "Presences" }
-                        th class="px-6 py-3 text-right text-neutral-600 text-xs uppercase" { "Calls" }
-                        th class="px-6 py-3 text-right text-neutral-600 text-xs uppercase" { "Total RAM" }
+                        th class="px-6 py-3 text-left text-neutral-600 text-xs uppercase" { (crate::i18n::t("Node")) }
+                        th class="px-6 py-3 text-right text-neutral-600 text-xs uppercase" { (crate::i18n::t("Sessions")) }
+                        th class="px-6 py-3 text-right text-neutral-600 text-xs uppercase" { (crate::i18n::t("Session Resumes")) }
+                        th class="px-6 py-3 text-right text-neutral-600 text-xs uppercase" { (crate::i18n::t("Guilds")) }
+                        th class="px-6 py-3 text-right text-neutral-600 text-xs uppercase" { (crate::i18n::t("Presences")) }
+                        th class="px-6 py-3 text-right text-neutral-600 text-xs uppercase" { (crate::i18n::t("Calls")) }
+                        th class="px-6 py-3 text-right text-neutral-600 text-xs uppercase" { (crate::i18n::t("Total RAM")) }
                     }
                 }
                 tbody class="divide-y divide-neutral-200" {
@@ -174,7 +174,7 @@ pub(crate) fn voice_state_counts_section(data: &serde_json::Value) -> Markup {
     html! {
         div class="rounded-lg border border-neutral-200 bg-white shadow-sm p-6" {
             div class="flex flex-col gap-4" {
-                h2 class="text-gray-900 tracking-tight text-base" { "Voice state distribution" }
+                h2 class="text-gray-900 tracking-tight text-base" { (crate::i18n::t("Voice state distribution")) }
                 div class="grid grid-cols-1 gap-4 sm:grid-cols-3" {
                     (stat_card("Active Voice States", &total.to_string()))
                     (stat_card("Tracked Regions", &regions.len().to_string()))
@@ -215,7 +215,7 @@ pub(crate) fn voice_count_table(
                                     (entity_label)
                                 }
                                 th class="px-4 py-2 text-right text-neutral-600 text-xs uppercase" {
-                                    "Voice states"
+                                    (crate::i18n::t("Voice states"))
                                 }
                             }
                         }

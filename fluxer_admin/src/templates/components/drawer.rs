@@ -81,19 +81,19 @@ pub fn drawer(
                         h2 id=(title_id)
                            class="break-words font-semibold text-lg text-neutral-900"
                            data-drawer-title="true" {
-                            (title)
+                            (crate::i18n::t(title))
                         }
                         @if let Some(desc) = description {
                             p id=(desc_id)
                               class="mt-1 text-neutral-500 text-sm"
                               data-drawer-description="true" {
-                                (desc)
+                                (crate::i18n::t(desc))
                             }
                         }
                     }
                     button type="button" data-drawer-close=(id)
                            popovertarget=(id) popovertargetaction="hide"
-                           aria-label="Close drawer"
+                           aria-label=(crate::i18n::t("Close drawer"))
                            class="inline-flex h-11 w-11 flex-shrink-0 items-center \
                                   justify-center rounded-md text-neutral-500 \
                                   transition-colors hover:bg-neutral-100 \
@@ -130,7 +130,7 @@ pub fn drawer_loading_state() -> Markup {
             class="flex flex-col items-center justify-center gap-3 py-12 \
                    text-neutral-500" {
             (spinner_icon())
-            span class="text-sm" { "Loading\u{2026}" }
+            span class="text-sm" { (crate::i18n::t("Loading\u{2026}")) }
         }
     }
 }
@@ -161,12 +161,12 @@ const DRAWER_CONTROLLER_SCRIPT: &str = r#"
 	function setLoading(id) {
 		var target = body(id);
 		if (!target) return;
-		target.innerHTML = '<div role="status" aria-live="polite" class="flex flex-col items-center justify-center gap-3 py-12 text-neutral-500"><span class="text-sm">Loading...</span></div>';
+		target.innerHTML = '<div role="status" aria-live="polite" class="flex flex-col items-center justify-center gap-3 py-12 text-neutral-500"><span class="text-sm">' + window.__fluxerAdminT('Loading...') + '</span></div>';
 	}
 	function setError(id) {
 		var target = body(id);
 		if (!target) return;
-		target.innerHTML = '<div role="alert" class="rounded-lg border border-red-200 bg-red-50 p-4 text-red-800 text-sm">Failed to load drawer content.</div>';
+		target.innerHTML = '<div role="alert" class="rounded-lg border border-red-200 bg-red-50 p-4 text-red-800 text-sm">' + window.__fluxerAdminT('Failed to load drawer content.') + '</div>';
 	}
 	function openDrawer(id, trigger) {
 		var el = panel(id);

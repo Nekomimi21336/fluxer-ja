@@ -39,7 +39,7 @@ const SECONDARY_BUTTON_CLASS: &str = "bg-neutral-50 text-neutral-700 hover:text-
 fn button_markup(label: &str, button_type: &str, variant_class: &str) -> Markup {
     html! {
         button type=(button_type) class={(BUTTON_BASE_CLASS) " " (variant_class)} {
-            span { (label) }
+            span { (crate::i18n::t(label)) }
         }
     }
 }
@@ -48,10 +48,10 @@ pub fn text_input(name: &str, label: &str, value: &str, placeholder: &str) -> Ma
     html! {
         div class="flex flex-col gap-2" {
             label for=(name) class=(FORM_LABEL_CLASS) {
-                (label)
+                (crate::i18n::t(label))
             }
             input type="text" id=(name) name=(name) value=(value)
-                placeholder=(placeholder)
+                placeholder=(crate::i18n::t(placeholder))
                 class={(FORM_CONTROL_CLASS) " " (FORM_INPUT_SIZE_CLASS)};
         }
     }
@@ -80,7 +80,7 @@ pub fn search_input_ext(
             class="flex flex-col gap-3 sm:flex-row sm:items-center" {
             div class="flex flex-1 flex-col gap-2 sm:flex-row" {
                 div class="flex-1" {
-                    input type="search" name=(name) value=(value) placeholder=(placeholder)
+                    input type="search" name=(name) value=(value) placeholder=(crate::i18n::t(placeholder))
                         class={(FORM_CONTROL_CLASS) " " (FORM_SEARCH_INPUT_SIZE_CLASS)}
                         autocomplete="off"
                         hx-get=(action)
@@ -113,13 +113,13 @@ pub fn select_input(name: &str, label: &str, options: &[(&str, &str)], selected:
     html! {
         div class="flex flex-col gap-2" {
             label for=(name) class=(FORM_LABEL_CLASS) {
-                (label)
+                (crate::i18n::t(label))
             }
             div class="relative" {
                 select id=(name) name=(name) class={(FORM_CONTROL_CLASS) " " (FORM_SELECT_SIZE_CLASS)} {
                     @for (value, display) in options {
                         option value=(value) selected[*value == selected] {
-                            (display)
+                            (crate::i18n::t(display))
                         }
                     }
                 }
@@ -158,7 +158,7 @@ pub fn secondary_button(label: &str) -> Markup {
 fn subject_button_markup(label: &str, subject: &str, variant_class: &str) -> Markup {
     html! {
         button type="submit" class={(BUTTON_BASE_CLASS) " " (variant_class)} {
-            span { (label) span class="sr-only" { ", " (subject) } }
+            span { (crate::i18n::t(label)) span class="sr-only" { ", " (subject) } }
         }
     }
 }
@@ -182,17 +182,17 @@ pub fn form_field_group(
     html! {
         div class="flex flex-col gap-2" {
             label for=(name) class=(FORM_LABEL_CLASS) {
-                (label)
+                (crate::i18n::t(label))
                 @if required {
                     span class="text-red-500 ml-0.5" { "*" }
                 }
             }
             (content)
             @if let Some(helper_text) = helper {
-                p class="text-xs text-neutral-500" { (helper_text) }
+                p class="text-xs text-neutral-500" { (crate::i18n::t(helper_text)) }
             }
             @if let Some(err) = error {
-                p class="text-xs text-red-600" { (err) }
+                p class="text-xs text-red-600" { (crate::i18n::t(err)) }
             }
         }
     }
@@ -229,7 +229,7 @@ impl NumberField<'_> {
             helper,
             html! {
                 input type="number" id=(name) name=(name) step=(step)
-                    value=(value) placeholder=[placeholder]
+                    value=(value) placeholder=[placeholder.map(|value| crate::i18n::t(value))]
                     min=[min] max=[max] class=(FORM_INPUT_CLASS);
             },
         )
@@ -247,12 +247,12 @@ pub fn textarea_input(
     html! {
         div class="flex flex-col gap-2" {
             label for=(name) class=(FORM_LABEL_CLASS) {
-                (label)
+                (crate::i18n::t(label))
                 @if required {
                     span class="text-red-500 ml-0.5" { "*" }
                 }
             }
-            textarea id=(name) name=(name) placeholder=(placeholder) rows=(rows)
+            textarea id=(name) name=(name) placeholder=(crate::i18n::t(placeholder)) rows=(rows)
                 class={(FORM_CONTROL_CLASS) " " (FORM_TEXTAREA_SIZE_CLASS)}
                 required[required] {
                 (value)
@@ -292,7 +292,7 @@ impl Checkbox<'_> {
                 div class="checkbox-custom" {
                     (PreEscaped(CHECKMARK_SVG))
                 }
-                span class="min-w-0 [overflow-wrap:anywhere] text-sm leading-5 text-neutral-900" { (label) }
+                span class="min-w-0 [overflow-wrap:anywhere] text-sm leading-5 text-neutral-900" { (crate::i18n::t(label)) }
             }
         }
     }
@@ -315,7 +315,7 @@ pub fn secondary_button_link(label: &str, href: &str) -> Markup {
     html! {
         a href=(href) role="button"
             class={(BUTTON_BASE_CLASS) " " (SECONDARY_BUTTON_CLASS)} {
-            span { (label) }
+            span { (crate::i18n::t(label)) }
         }
     }
 }
@@ -332,10 +332,10 @@ pub(crate) fn form_field_with_id(
     html! {
         div class="space-y-1" {
             label for=(id) class="block text-sm font-medium text-neutral-700" {
-                (label)
+                (crate::i18n::t(label))
             }
             input type=(input_type) id=(id) name=(name) value=(value)
-                placeholder=(placeholder) required[required]
+                placeholder=(crate::i18n::t(placeholder)) required[required]
                 step=[if input_type == "number" { Some("any") } else { None }]
                 class="block w-full rounded-md border border-neutral-300 \
                        px-3 py-2 text-sm shadow-sm \

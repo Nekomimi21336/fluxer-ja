@@ -162,7 +162,7 @@ const TAB_ACTIVE_CLASS: &str = "rounded-lg bg-neutral-900 px-3 py-2 font-medium 
 
 fn type_tabs(config: &AdminConfig, state: &BadgePageState) -> Markup {
     html! {
-        nav class="mb-4 flex flex-wrap gap-2" aria-label="Badge type" {
+        nav class="mb-4 flex flex-wrap gap-2" aria-label=(crate::i18n::t("Badge type")) {
             @for badge_type in [CustomBadgeType::User, CustomBadgeType::Guild] {
                 a href={(config.base_path) "/badges" (BadgePageState::type_query(badge_type))}
                     class=(if badge_type == state.badge_type { TAB_ACTIVE_CLASS } else { TAB_CLASS })
@@ -179,14 +179,14 @@ fn search_form(config: &AdminConfig, state: &BadgePageState) -> Markup {
         form method="get" action={(config.base_path) "/badges"} class="mb-4 flex flex-wrap items-end gap-2" {
             input type="hidden" name="type" value=(state.badge_type.as_str());
             label class="flex min-w-0 flex-1 flex-col gap-1" for="badge-search" {
-                span class=(FORM_LABEL_CLASS) { "Search" }
+                span class=(FORM_LABEL_CLASS) { (crate::i18n::t("Search")) }
                 input type="search" id="badge-search" name="q" value=(state.query.as_deref().unwrap_or(""))
-                    maxlength="64" placeholder="Name or ID" class=(FORM_INPUT_CLASS);
+                    maxlength="64" placeholder=(crate::i18n::t("Name or ID")) class=(FORM_INPUT_CLASS);
             }
             (secondary_button("Search"))
             @if state.query.is_some() {
                 a href={(config.base_path) "/badges" (BadgePageState::type_query(state.badge_type))}
-                    class=(BADGE_ACTION_BUTTON_CLASS) { "Clear" }
+                    class=(BADGE_ACTION_BUTTON_CLASS) { (crate::i18n::t("Clear")) }
             }
         }
     }
@@ -196,15 +196,15 @@ fn pagination(config: &AdminConfig, list: &AdminCustomBadgeList, state: &BadgePa
     let previous = state.previous_query();
     html! {
         @if previous.is_some() || list.next.is_some() || state.after.is_some() {
-            nav class="mt-4 flex flex-wrap gap-2" aria-label="Pages" {
+            nav class="mt-4 flex flex-wrap gap-2" aria-label=(crate::i18n::t("Pages")) {
                 @if state.after.is_some() {
-                    a href={(config.base_path) "/badges" (state.encode(None, &[]))} class=(BADGE_ACTION_BUTTON_CLASS) { "First page" }
+                    a href={(config.base_path) "/badges" (state.encode(None, &[]))} class=(BADGE_ACTION_BUTTON_CLASS) { (crate::i18n::t("First page")) }
                 }
                 @if let Some(previous) = previous {
-                    a href={(config.base_path) "/badges" (previous)} class=(BADGE_ACTION_BUTTON_CLASS) { "Previous" }
+                    a href={(config.base_path) "/badges" (previous)} class=(BADGE_ACTION_BUTTON_CLASS) { (crate::i18n::t("Previous")) }
                 }
                 @if let Some(next) = &list.next {
-                    a href={(config.base_path) "/badges" (state.next_query(next))} class=(BADGE_ACTION_BUTTON_CLASS) { "Next" }
+                    a href={(config.base_path) "/badges" (state.next_query(next))} class=(BADGE_ACTION_BUTTON_CLASS) { (crate::i18n::t("Next")) }
                 }
             }
         }
@@ -223,31 +223,31 @@ fn limits_card(
         "Limits",
         html! {
             p class="mb-4 text-sm text-neutral-600" {
-                "How many badges one user or one guild can be given. Lowering a limit keeps badges already given. A user or guild over the limit can lose badges but cannot get new ones."
+                (crate::i18n::t("How many badges one user or one guild can be given. Lowering a limit keeps badges already given. A user or guild over the limit can lose badges but cannot get new ones."))
             }
             p class="mb-4 text-sm text-neutral-600" {
-                "Profiles and guild data list every badge given, and older app versions show them all in one row. High limits make that data larger."
+                (crate::i18n::t("Profiles and guild data list every badge given, and older app versions show them all in one row. High limits make that data larger."))
             }
             @if permissions.update {
                 form method="post" action={(config.base_path) "/badges/settings" (state.current_query())} class="flex flex-col gap-3" {
                     (csrf_input(csrf_token))
                     label class="flex flex-col gap-1" for="badge-limit-user" {
-                        span class=(FORM_LABEL_CLASS) { "Badges per user" }
+                        span class=(FORM_LABEL_CLASS) { (crate::i18n::t("Badges per user")) }
                         input type="number" id="badge-limit-user" name="max_per_user" required
                             min="1" max=(BADGES_PER_USER_CEILING) value=(settings.max_per_user) class=(FORM_INPUT_CLASS);
-                        span class="text-neutral-500 text-xs" { "From 1 to " (BADGES_PER_USER_CEILING) "." }
+                        span class="text-neutral-500 text-xs" { (crate::i18n::t("From 1 to ")) (BADGES_PER_USER_CEILING) "." }
                     }
                     label class="flex flex-col gap-1" for="badge-limit-guild" {
-                        span class=(FORM_LABEL_CLASS) { "Badges per guild" }
+                        span class=(FORM_LABEL_CLASS) { (crate::i18n::t("Badges per guild")) }
                         input type="number" id="badge-limit-guild" name="max_per_guild" required
                             min="1" max=(BADGES_PER_GUILD_CEILING) value=(settings.max_per_guild) class=(FORM_INPUT_CLASS);
-                        span class="text-neutral-500 text-xs" { "From 1 to " (BADGES_PER_GUILD_CEILING) "." }
+                        span class="text-neutral-500 text-xs" { (crate::i18n::t("From 1 to ")) (BADGES_PER_GUILD_CEILING) "." }
                     }
                     div { (submit_button("Save limits")) }
                 }
             } @else {
                 p class="text-sm text-neutral-800" {
-                    "Users can have up to " (settings.max_per_user) " badges and guilds up to " (settings.max_per_guild) "."
+                    (crate::i18n::t("Users can have up to ")) (settings.max_per_user) (crate::i18n::t(" badges and guilds up to ")) (settings.max_per_guild) "."
                 }
             }
         },
@@ -389,11 +389,11 @@ fn built_in_row(
                     span class="font-medium text-neutral-900" { (badge.label()) }
                     span class="text-sm text-neutral-600" {
                         @if badge.hidden {
-                            "Hidden"
+                            (crate::i18n::t("Hidden"))
                         } @else if badge.asset_url.is_some() {
-                            "Shows your image"
+                            (crate::i18n::t("Shows your image"))
                         } @else {
-                            "Shows the built-in image"
+                            (crate::i18n::t("Shows the built-in image"))
                         }
                     }
                 }
@@ -402,7 +402,7 @@ fn built_in_row(
                 div class="flex flex-wrap items-start gap-2" {
                     details class="rounded-lg border border-neutral-200 open:basis-full" {
                         summary class="cursor-pointer rounded-lg px-3 py-2 font-medium text-sm" {
-                            "Replace image" span class="sr-only" { ", " (badge.label()) }
+                            (crate::i18n::t("Replace image")) span class="sr-only" { ", " (badge.label()) }
                         }
                         form method="post" enctype="multipart/form-data"
                             action={(base) "/badges/built-in/" (badge.kind) (state.current_query()) "&_csrf=" (csrf_token)}
@@ -415,7 +415,7 @@ fn built_in_row(
                         form method="post" action={(base) "/badges/built-in/" (badge.kind) "/reset" (state.current_query())} {
                             (csrf_input(csrf_token))
                             button type="submit" class=(BADGE_ACTION_BUTTON_CLASS) {
-                                "Use the built-in image" span class="sr-only" { ", " (badge.label()) }
+                                (crate::i18n::t("Use the built-in image")) span class="sr-only" { ", " (badge.label()) }
                             }
                         }
                     }
@@ -487,7 +487,7 @@ fn badge_row(
                     @if permissions.update {
                         details class="rounded-lg border border-neutral-200 open:basis-full" {
                             summary class="cursor-pointer rounded-lg px-3 py-2 font-medium text-sm" {
-                                "Edit" span class="sr-only" { ", " (badge.name) }
+                                (crate::i18n::t("Edit")) span class="sr-only" { ", " (badge.name) }
                             }
                             form method="post" enctype="multipart/form-data"
                                 action={(base) "/badges/" (badge.id) (state.current_query()) "&_csrf=" (csrf_token)}
@@ -508,7 +508,7 @@ fn badge_row(
                     }
                     @if permissions.delete {
                         form method="post" action={(base) "/badges/" (badge.id) "/delete" (state.current_query())}
-                            onsubmit="return confirm('Delete this badge? Everyone it was given to stops showing it.')" {
+                            onsubmit=(crate::i18n::t("return confirm('Delete this badge? Everyone it was given to stops showing it.')")) {
                             (csrf_input(csrf_token))
                             (danger_button_for("Delete badge", &badge.name))
                         }
@@ -527,24 +527,24 @@ fn badge_fields(prefix: &str, badge: Option<&AdminCustomBadge>) -> Markup {
     let href = badge.and_then(|badge| badge.href.as_deref()).unwrap_or("");
     html! {
         label class="flex flex-col gap-1" for={"badge-" (prefix) "-name"} {
-            span class=(FORM_LABEL_CLASS) { "Name" }
+            span class=(FORM_LABEL_CLASS) { (crate::i18n::t("Name")) }
             input type="text" id={"badge-" (prefix) "-name"} name="name" value=(name)
                 required maxlength="64" class=(FORM_INPUT_CLASS);
         }
         label class="flex flex-col gap-1" for={"badge-" (prefix) "-description"} {
-            span class=(FORM_LABEL_CLASS) { "Description" }
+            span class=(FORM_LABEL_CLASS) { (crate::i18n::t("Description")) }
             input type="text" id={"badge-" (prefix) "-description"} name="description"
                 value=(description) maxlength="256" class=(FORM_INPUT_CLASS);
             span class="text-neutral-500 text-xs" {
-                "Shown under the name when someone hovers over the badge."
+                (crate::i18n::t("Shown under the name when someone hovers over the badge."))
             }
         }
         label class="flex flex-col gap-1" for={"badge-" (prefix) "-href"} {
-            span class=(FORM_LABEL_CLASS) { "Link" }
+            span class=(FORM_LABEL_CLASS) { (crate::i18n::t("Link")) }
             input type="url" id={"badge-" (prefix) "-href"} name="href" value=(href)
-                placeholder="https://" class=(FORM_INPUT_CLASS);
+                placeholder=(crate::i18n::t("https://")) class=(FORM_INPUT_CLASS);
             span class="text-neutral-500 text-xs" {
-                "Opens when someone clicks the badge. It must start with https://."
+                (crate::i18n::t("Opens when someone clicks the badge. It must start with https://."))
             }
         }
     }
@@ -558,7 +558,7 @@ fn image_field(prefix: &str, required: bool) -> Markup {
                 required[required] class="text-sm"
                 onchange=(format!("this.setCustomValidity(this.files[0] && this.files[0].size > {BADGE_IMAGE_MAX_BYTES} ? 'The image must be under 10 MB' : '')"));
             span class="text-neutral-500 text-xs" {
-                "Use a square PNG, JPEG, GIF, WebP or SVG image of at least 128 by 128 pixels, under 10 MB. A GIF plays as an animation."
+                (crate::i18n::t("Use a square PNG, JPEG, GIF, WebP or SVG image of at least 128 by 128 pixels, under 10 MB. A GIF plays as an animation."))
             }
         }
     }
@@ -572,10 +572,10 @@ fn create_form(config: &AdminConfig, state: &BadgePageState, csrf_token: &str) -
                 action={(config.base_path) "/badges" (state.current_query()) "&_csrf=" (csrf_token)}
                 class="flex flex-col gap-3" {
                 label class="flex flex-col gap-1" for="badge-new-type" {
-                    span class=(FORM_LABEL_CLASS) { "Given to" }
+                    span class=(FORM_LABEL_CLASS) { (crate::i18n::t("Given to")) }
                     select id="badge-new-type" name="type" class=(FORM_SELECT_CLASS) {
-                        option value=(CustomBadgeType::User.as_str()) { "Users" }
-                        option value=(CustomBadgeType::Guild.as_str()) { "Guilds" }
+                        option value=(CustomBadgeType::User.as_str()) { (crate::i18n::t("Users")) }
+                        option value=(CustomBadgeType::Guild.as_str()) { (crate::i18n::t("Guilds")) }
                     }
                 }
                 (badge_fields("new", None))
@@ -604,12 +604,12 @@ pub fn custom_badge_assignment(
     let over_limit = usize::try_from(assignment.limit).is_ok_and(|limit| held > limit);
     html! {
         p class="mb-3 text-sm text-neutral-600" {
-            (held) " of up to " (assignment.limit) " " (targets.noun) " given. "
-            a href={(config.base_path) "/badges?type=" (targets.badge_type.as_str())} class="text-blue-600 underline" { "Open badges" }
+            (held) (crate::i18n::t(" of up to ")) (assignment.limit) " " (targets.noun) (crate::i18n::t(" given. "))
+            a href={(config.base_path) "/badges?type=" (targets.badge_type.as_str())} class="text-blue-600 underline" { (crate::i18n::t("Open badges")) }
         }
         @if over_limit {
             p class="mb-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800" {
-                "This is more than the limit of " (assignment.limit) ". Removing badges works, but new ones cannot be added until it is under the limit."
+                (crate::i18n::t("This is more than the limit of ")) (assignment.limit) (crate::i18n::t(". Removing badges works, but new ones cannot be added until it is under the limit."))
             }
         }
         @if can_edit {
@@ -618,10 +618,10 @@ pub fn custom_badge_assignment(
                 input type="hidden" name="tab" value=(targets.tab);
                 input type="hidden" name="badge_pick" value=(picked_ids);
                 label class="flex min-w-0 flex-1 flex-col gap-1" for={"badge-assign-search-" (targets.tab)} {
-                    span class=(FORM_LABEL_CLASS) { "Find badges to add" }
+                    span class=(FORM_LABEL_CLASS) { (crate::i18n::t("Find badges to add")) }
                     input type="search" id={"badge-assign-search-" (targets.tab)} name="badge_q"
                         value=(assignment.query.as_deref().unwrap_or("")) maxlength="64"
-                        placeholder="Name or ID" class=(FORM_INPUT_CLASS);
+                        placeholder=(crate::i18n::t("Name or ID")) class=(FORM_INPUT_CLASS);
                 }
                 (secondary_button("Search"))
             }
@@ -629,16 +629,16 @@ pub fn custom_badge_assignment(
                 (csrf_input(csrf_token))
                 div class="space-y-4" {
                     @if assignment.assigned.is_empty() {
-                        p class="text-sm text-neutral-500" { "No badges given." }
+                        p class="text-sm text-neutral-500" { (crate::i18n::t("No badges given.")) }
                     } @else {
                         fieldset class="space-y-2" {
-                            legend class=(FORM_LABEL_CLASS) { "Given" }
+                            legend class=(FORM_LABEL_CLASS) { (crate::i18n::t("Given")) }
                             (badge_checkboxes(&assignment.assigned, true, false))
                         }
                     }
                     @if !assignment.picked.is_empty() {
                         fieldset class="space-y-2" {
-                            legend class=(FORM_LABEL_CLASS) { "Selected to add" }
+                            legend class=(FORM_LABEL_CLASS) { (crate::i18n::t("Selected to add")) }
                             (badge_checkboxes(&assignment.picked, true, true))
                         }
                     }
@@ -649,13 +649,13 @@ pub fn custom_badge_assignment(
                             }
                             (badge_checkboxes(&assignment.candidates, false, true))
                             @if assignment.more_candidates {
-                                p class="text-neutral-500 text-xs" { "More badges match. Search to narrow the list." }
+                                p class="text-neutral-500 text-xs" { (crate::i18n::t("More badges match. Search to narrow the list.")) }
                             }
                         }
                     } @else if assignment.query.is_some() && assignment.search_incomplete {
-                        p class="text-sm text-neutral-500" { "No match among the badges checked so far. More badges may match. Search for a longer part of the name or for the badge ID." }
+                        p class="text-sm text-neutral-500" { (crate::i18n::t("No match among the badges checked so far. More badges may match. Search for a longer part of the name or for the badge ID.")) }
                     } @else if assignment.query.is_some() {
-                        p class="text-sm text-neutral-500" { "No other badges match the search." }
+                        p class="text-sm text-neutral-500" { (crate::i18n::t("No other badges match the search.")) }
                     }
                     (form_actions(html! { (submit_button("Save badges")) }))
                 }
@@ -700,7 +700,7 @@ fn badge_checkboxes(badges: &[AdminCustomBadge], checked: bool, candidate: bool)
 fn custom_badge_list(badges: &[AdminCustomBadge]) -> Markup {
     html! {
         @if badges.is_empty() {
-            p class="text-sm text-neutral-500" { "No badges given." }
+            p class="text-sm text-neutral-500" { (crate::i18n::t("No badges given.")) }
         } @else {
             div class="flex flex-wrap gap-3" {
                 @for badge in badges {

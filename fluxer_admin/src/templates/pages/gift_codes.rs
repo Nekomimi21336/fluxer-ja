@@ -49,7 +49,7 @@ fn optional_text(value: Option<&str>) -> Markup {
     html! {
         @match value {
             Some(value) => span class="font-mono" { (value) },
-            None => span class="text-neutral-400" { "None" },
+            None => span class="text-neutral-400" { (crate::i18n::t("None")) },
         }
     }
 }
@@ -78,7 +78,7 @@ fn gift_code_detail(base: &str, csrf_token: &str, gift: &AdminGiftCodeResponse) 
     let duration = format!("{} {}", gift.duration_quantity, gift.duration_type);
     html! {
         div class="flex flex-col gap-4" {
-            h2 class="text-xl font-semibold text-neutral-900" { "Gift code" }
+            h2 class="text-xl font-semibold text-neutral-900" { (crate::i18n::t("Gift code")) }
             dl class="divide-y divide-neutral-100" {
                 (detail_row("Code", html! { span class="font-mono" { (gift.code) } }))
                 (detail_row("State", html! { (gift_state_label(gift)) }))
@@ -111,8 +111,8 @@ fn gift_code_detail(base: &str, csrf_token: &str, gift: &AdminGiftCodeResponse) 
                     (csrf_input(csrf_token))
                     input type="hidden" name="code" value=(gift.code);
                     p class="mb-3 text-sm text-neutral-600" {
-                        "Stopping the link makes the gift ready to send again. Nobody but the owner can \
-                         claim it until the owner makes a new link."
+                        (crate::i18n::t("Stopping the link makes the gift ready to send again. Nobody but the owner can \
+                         claim it until the owner makes a new link."))
                     }
                     (form_actions(html! { (danger_button("Stop link")) }))
                 }
@@ -142,16 +142,16 @@ pub fn gift_codes_page(
         @if premium.needs_mirror_mode {
             (card(html! {
                 p class="text-sm text-amber-700" {
-                    "The premium model is Everyone, so every member already has " (premium.name)
-                    " and gift codes cannot be generated or redeemed. Switch the premium model to \
-                     Mirror in Instance Config to use gift codes."
+                    (crate::i18n::t("The premium model is Everyone, so every member already has ")) (premium.name)
+                    (crate::i18n::t(" and gift codes cannot be generated or redeemed. Switch the premium model to \
+                     Mirror in Instance Config to use gift codes."))
                 }
             }))
         }
 
         (card(html! {
             form class="flex flex-col gap-4" method="get" action={(base) "/gift-codes"} {
-                h2 class="text-xl font-semibold text-neutral-900" { "Look up a gift code" }
+                h2 class="text-xl font-semibold text-neutral-900" { (crate::i18n::t("Look up a gift code")) }
                 (form_field_group(
                     "Gift code or link", "gift-lookup", false, None,
                     Some("Paste the gift code, a gift link or the code at the end of a link."),
@@ -172,10 +172,10 @@ pub fn gift_codes_page(
         @match lookup {
             GiftCodeLookup::Found(gift) => (card(gift_code_detail(base, csrf_token, gift))),
             GiftCodeLookup::NotFound(code) => (card(html! {
-                p class="text-sm text-neutral-700" { "No gift code or link matches " span class="font-mono" { (code) } "." }
+                p class="text-sm text-neutral-700" { (crate::i18n::t("No gift code or link matches ")) span class="font-mono" { (code) } "." }
             })),
             GiftCodeLookup::Failed(_) => (card(html! {
-                p class="text-sm text-red-700" { "The gift code couldn't be loaded. Try again." }
+                p class="text-sm text-red-700" { (crate::i18n::t("The gift code couldn't be loaded. Try again.")) }
             })),
             GiftCodeLookup::None => {},
         }
@@ -183,7 +183,7 @@ pub fn gift_codes_page(
         (card(html! {
             div class="flex flex-col gap-4" {
                 h2 class="text-xl font-semibold text-neutral-900" {
-                    "Generate Gift Codes"
+                    (crate::i18n::t("Generate Gift Codes"))
                 }
                 form id="gift-form" method="post" action={(base) "/gift-codes"} {
                     (csrf_input(csrf_token))
@@ -219,11 +219,11 @@ pub fn gift_codes_page(
                                 html! {
                                     select id="gift-duration-type" name="duration_type"
                                         required class=(FORM_SELECT_CLASS) {
-                                        option value="days" { "Days" }
-                                        option value="weeks" { "Weeks" }
-                                        option value="months" selected { "Months" }
-                                        option value="years" { "Years" }
-                                        option value="lifetime" { "Lifetime" }
+                                        option value="days" { (crate::i18n::t("Days")) }
+                                        option value="weeks" { (crate::i18n::t("Weeks")) }
+                                        option value="months" selected { (crate::i18n::t("Months")) }
+                                        option value="years" { (crate::i18n::t("Years")) }
+                                        option value="lifetime" { (crate::i18n::t("Lifetime")) }
                                     }
                                 },
                             ))
@@ -240,7 +240,7 @@ pub fn gift_codes_page(
                             html! {
                                 textarea id="gift-generated-urls" name="generated_urls"
                                     readonly rows="10"
-                                    placeholder="Generated gift URLs will appear here."
+                                    placeholder=(crate::i18n::t("Generated gift URLs will appear here."))
                                     class=(FORM_TEXTAREA_CLASS) {
                                     (codes_value)
                                 }

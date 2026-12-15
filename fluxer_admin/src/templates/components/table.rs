@@ -6,7 +6,7 @@ pub fn table_container(content: Markup) -> Markup {
     html! {
         div class="-mx-3 sm:mx-0" {
             div class="table-scroll relative overflow-x-auto rounded-none border-neutral-200 border-y bg-white sm:rounded-lg sm:border"
-                role="region" aria-label="Scrollable table" {
+                role="region" aria-label=(crate::i18n::t("Scrollable table")) {
                 (content)
             }
         }
@@ -36,7 +36,7 @@ pub fn table_row(content: Markup) -> Markup {
 pub fn table_header_cell(label: &str) -> Markup {
     html! {
         th class="whitespace-nowrap px-3 py-3 text-left text-neutral-600 text-xs uppercase tracking-wider sm:px-6" {
-            (label)
+            (crate::i18n::t(label))
         }
     }
 }
@@ -72,7 +72,7 @@ pub fn empty_state(message: &str) -> Markup {
     html! {
         div class="rounded-lg bg-white transition-all border border-neutral-200 p-12 text-center" {
             div class="flex flex-col items-center gap-4" {
-                p class="text-neutral-600 text-sm" { (message) }
+                p class="text-neutral-600 text-sm" { (crate::i18n::t(message)) }
             }
         }
     }

@@ -146,7 +146,7 @@ pub fn edit_server_form(
                            rounded-lg transition-all duration-150 focus:outline-none \
                            focus:ring-2 focus:ring-offset-2 bg-green-600 text-white \
                            hover:bg-green-700 px-4 py-2 text-base focus:ring-offset-white" {
-                    span { "Update Server" }
+                    span { (crate::i18n::t("Update Server")) }
                 }
             }
         }
@@ -156,7 +156,7 @@ pub fn edit_server_form(
 pub fn create_server_form(config: &AdminConfig, region_id: &str, csrf_token: &str) -> Markup {
     let base = &config.base_path;
     card(html! {
-        h2 class="mb-4 font-semibold text-base text-neutral-900" { "Add Voice Server" }
+        h2 class="mb-4 font-semibold text-base text-neutral-900" { (crate::i18n::t("Add Voice Server")) }
         form method="post" action={(base) "/voice-servers?action=create"} class="space-y-4" {
             (csrf_input(csrf_token))
             input type="hidden" name="region_id" value=(region_id);
@@ -165,7 +165,7 @@ pub fn create_server_form(config: &AdminConfig, region_id: &str, csrf_token: &st
                 (form_field_with_id("Endpoint", "new-server-endpoint", "endpoint", "url", "", "wss://livekit.example.com", true))
                 div class="space-y-1" {
                     (form_field_with_id("API Key", "new-server-api-key", "api_key", "text", "", "LiveKit API key", true))
-                    p class="text-xs text-neutral-500" { "Each server needs its own key." }
+                    p class="text-xs text-neutral-500" { (crate::i18n::t("Each server needs its own key.")) }
                 }
                 (form_field_with_id("API Secret", "new-server-api-secret", "api_secret", "password", "", "LiveKit API secret", true))
                 (form_field_with_id("Latitude (optional)", "new-server-latitude", "latitude", "number", "", "40.7128", false))
@@ -223,7 +223,7 @@ pub fn create_server_form(config: &AdminConfig, region_id: &str, csrf_token: &st
                        rounded-lg transition-all duration-150 focus:outline-none \
                        focus:ring-2 focus:ring-offset-2 bg-neutral-900 text-white \
                        hover:bg-neutral-800 px-4 py-2 text-base focus:ring-offset-white" {
-                span { "Add Server" }
+                span { (crate::i18n::t("Add Server")) }
             }
         }
     })
@@ -263,17 +263,17 @@ fn notes_field(id: &str, value: &str) -> Markup {
     html! {
         div class="space-y-1" {
             label for=(id) class="block text-sm font-medium text-neutral-700" {
-                "Notes (optional)"
+                (crate::i18n::t("Notes (optional)"))
             }
             textarea id=(id) name="notes" rows="3" maxlength="2000"
-                placeholder="Anything worth remembering about this server"
+                placeholder=(crate::i18n::t("Anything worth remembering about this server"))
                 class="block w-full rounded-md border border-neutral-300 \
                        px-3 py-2 text-sm shadow-sm \
                        focus:border-brand-primary focus:outline-none \
                        focus:ring-1 focus:ring-brand-primary" {
                 (value)
             }
-            p class="text-xs text-neutral-500" { "Only admins see this" }
+            p class="text-xs text-neutral-500" { (crate::i18n::t("Only admins see this")) }
         }
     }
 }

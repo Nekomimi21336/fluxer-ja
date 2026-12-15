@@ -383,7 +383,7 @@ pub const HTMX_FLASH_SCRIPT: &str = r#"
 
 	function showToast(level, message, options) {
 		options = options || {};
-		if (!message) message = level === 'error' ? 'Action failed.' : level === 'success' ? 'Done.' : 'Working...';
+		if (!message) message = level === 'error' ? window.__fluxerAdminT('Action failed.') : level === 'success' ? window.__fluxerAdminT('Done.') : window.__fluxerAdminT('Working...');
 		if (hideTimer) {
 			window.clearTimeout(hideTimer);
 			hideTimer = 0;
@@ -541,7 +541,7 @@ pub const HTMX_FLASH_SCRIPT: &str = r#"
 		if (status >= 400) level = 'error';
 		return {
 			level: level,
-			message: text || (level === 'error' ? 'Action failed.' : 'Done.')
+			message: text || (level === 'error' ? window.__fluxerAdminT('Action failed.') : window.__fluxerAdminT('Done.'))
 		};
 	}
 
@@ -627,7 +627,7 @@ pub const HTMX_FLASH_SCRIPT: &str = r#"
 		if (!isMutation(event.detail)) return;
 		clearFlashBanner();
 		clearFieldErrors(event.detail);
-		showToast('info', 'Working...', {persist: true});
+		showToast('info', window.__fluxerAdminT('Working...'), {persist: true});
 	}, true);
 
 	document.addEventListener('htmx:beforeSend', function (event) {
@@ -638,7 +638,7 @@ pub const HTMX_FLASH_SCRIPT: &str = r#"
 		if (!isMutation(event.detail) || !targetIsFlashContainer(event.detail)) return;
 		var xhr = event.detail.xhr;
 		var parsed = isLoginResponse(xhr)
-			? {level: 'error', message: 'Session expired. Sign in again.'}
+			? {level: 'error', message: window.__fluxerAdminT('Session expired. Sign in again.')}
 			: parseAdminToastHeader(xhr) || parseFlashResponse(xhr ? xhr.responseText : '', xhr ? xhr.status : 200);
 		event.detail.shouldSwap = false;
 		event.detail.isError = false;
@@ -659,7 +659,7 @@ pub const HTMX_FLASH_SCRIPT: &str = r#"
 			return;
 		}
 		var failed = !event.detail.successful || (xhr && xhr.status >= 400) || isLoginResponse(xhr);
-		showToast(failed ? 'error' : 'success', isLoginResponse(xhr) ? 'Session expired. Sign in again.' : failed ? 'Action failed.' : 'Done.');
+		showToast(failed ? 'error' : 'success', isLoginResponse(xhr) ? window.__fluxerAdminT('Session expired. Sign in again.') : failed ? window.__fluxerAdminT('Action failed.') : window.__fluxerAdminT('Done.'));
 		markToastHandled(event.detail);
 	}, true);
 
@@ -676,7 +676,7 @@ window.__adminCopyToClipboard = function (text, btn, successLabel) {
 	if (!navigator.clipboard || !btn) return;
 	navigator.clipboard.writeText(text).then(function () {
 		var original = btn.textContent;
-		btn.textContent = successLabel || 'Copied!';
+		btn.textContent = successLabel || window.__fluxerAdminT('Copied!');
 		setTimeout(function () { btn.textContent = original; }, 1500);
 	});
 };

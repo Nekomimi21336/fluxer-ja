@@ -56,7 +56,7 @@ fn render_image_attachments(msg: &Message, include_delete: bool) -> Markup {
                                            text-red-600 text-xs shadow-sm ring-1 ring-neutral-200 \
                                            transition-colors hover:bg-red-50 hover:text-red-700"
                                     data-channel-id=(msg.channel_id)
-                                    data-message-id=(msg.id) { "Delete" }
+                                    data-message-id=(msg.id) { (crate::i18n::t("Delete")) }
                             }
                         }
                     }
@@ -151,7 +151,7 @@ fn render_content(content: &str) -> Markup {
                 ContentPart::Text(text) => (text),
                 ContentPart::MaskedLink { label, url, in_spoiler } => {
                     @if in_spoiler {
-                        span class="text-neutral-500 text-xs" data-masked-link-spoiler="" { "spoiler " }
+                        span class="text-neutral-500 text-xs" data-masked-link-spoiler="" { (crate::i18n::t("spoiler ")) }
                     }
                     a href=(url) target="_blank" rel="noopener noreferrer" title=(url)
                         class="text-blue-600 hover:underline" data-masked-link="" { (label) }
@@ -271,9 +271,9 @@ fn render_missing_attachments(msg: &Message) -> Markup {
                     (paperclip_icon("text-amber-500"))
                     span class="break-words" {
                         @if att.filename.is_empty() {
-                            "An attachment was not preserved in the report snapshot"
+                            (crate::i18n::t("An attachment was not preserved in the report snapshot"))
                         } @else {
-                            (att.filename) " was not preserved in the report snapshot"
+                            (att.filename) (crate::i18n::t(" was not preserved in the report snapshot"))
                         }
                     }
                 }
@@ -327,25 +327,25 @@ fn render_poll(poll: &Poll) -> Markup {
                     p class="text-sm w-full" { (text) }
                     @if !counts_hidden {
                         p class="text-xs whitespace-nowrap" {
-                            (count) @if *count == 1 { " vote" } @else { " votes" }
+                            (count) @if *count == 1 { (crate::i18n::t(" vote")) } @else { (crate::i18n::t(" votes")) }
                         }
                     }
                 }
             }
             p class="text-xs text-neutral-600" {
-                @if finalized { "Ended " } @else { "Ends " }
+                @if finalized { (crate::i18n::t("Ended ")) } @else { (crate::i18n::t("Ends ")) }
                 (poll.expiry.as_deref().unwrap_or(""))
                 " \u{00b7} "
-                @if poll.allow_multiselect.unwrap_or_default() { "Multiple answers" } @else { "One answer" }
-                @if poll.anonymous_voting.unwrap_or_default() { " \u{00b7} Anonymous" }
+                @if poll.allow_multiselect.unwrap_or_default() { (crate::i18n::t("Multiple answers")) } @else { (crate::i18n::t("One answer")) }
+                @if poll.anonymous_voting.unwrap_or_default() { (crate::i18n::t(" \u{00b7} Anonymous")) }
             }
             @if poll.anonymous_voting.unwrap_or_default() && poll.moderators_see_votes.unwrap_or_default() {
-                p class="text-xs text-neutral-600" { "Moderators can see votes" }
+                p class="text-xs text-neutral-600" { (crate::i18n::t("Moderators can see votes")) }
             }
             p class="text-xs text-neutral-600" {
-                (results_label)
+                (crate::i18n::t(results_label))
                 @if counts_hidden {
-                    ", " (total_votes) @if total_votes == 1 { " vote so far" } @else { " votes so far" }
+                    ", " (total_votes) @if total_votes == 1 { (crate::i18n::t(" vote so far")) } @else { (crate::i18n::t(" votes so far")) }
                 }
             }
         }
@@ -357,8 +357,8 @@ fn copy_button(value: &str, label: &str) -> Markup {
         button type="button"
             class="cursor-pointer text-blue-600 hover:underline"
             data-copy-value=(value)
-            onclick="window.__adminCopyToClipboard && window.__adminCopyToClipboard(this.dataset.copyValue, this, 'Copied')" {
-            (label)
+            onclick=(crate::trf!("window.__adminCopyToClipboard && window.__adminCopyToClipboard(this.dataset.copyValue, this, '{}')", crate::i18n::t("Copied"))) {
+            (crate::i18n::t(label))
         }
     }
 }
@@ -368,7 +368,7 @@ fn message_meta(msg: &Message, jump_link: Option<&str>, take_action: Option<&str
         div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-neutral-400 text-xs" {
             span class="select-all" { (msg.id) }
             @if let Some(href) = take_action {
-                a href=(href) class="text-blue-600 hover:underline" { "Take action" }
+                a href=(href) class="text-blue-600 hover:underline" { (crate::i18n::t("Take action")) }
             }
             @if let Some(link) = jump_link {
                 (copy_button(link, "Copy link"))
@@ -447,7 +447,7 @@ fn message_row(
                                        text-red-600 text-xs shadow-sm ring-1 ring-neutral-200 \
                                        transition-colors hover:bg-red-50 hover:text-red-700"
                                 data-channel-id=(msg.channel_id)
-                                data-message-id=(msg.id) { "Delete" }
+                                data-message-id=(msg.id) { (crate::i18n::t("Delete")) }
                         }
                     }
                 }
@@ -533,7 +533,7 @@ fn message_row(
                                text-red-600 text-xs shadow-sm ring-1 ring-neutral-200 \
                                transition-colors hover:bg-red-50 hover:text-red-700"
                         data-channel-id=(msg.channel_id)
-                        data-message-id=(msg.id) { "Delete" }
+                        data-message-id=(msg.id) { (crate::i18n::t("Delete")) }
                 }
             }
         }

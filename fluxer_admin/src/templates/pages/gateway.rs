@@ -37,14 +37,14 @@ pub fn gateway_page(config: &AdminConfig, auth: &AuthContext, p: &GatewayPagePar
                     button type="submit"
                         class="inline-flex items-center justify-center gap-2 font-medium \
                                rounded-lg bg-neutral-900 text-white px-4 py-2 text-sm" {
-                        "Reload All Guilds"
+                        (crate::i18n::t("Reload All Guilds"))
                     }
                 }
             },
         ))
         @if let Some(count) = p.reload_result {
             div class="rounded-lg border p-4 bg-green-50 border-green-200 text-green-700" {
-                "Successfully reloaded " (count_noun(count, "guild", "guilds")) "!"
+                (crate::i18n::t("Successfully reloaded ")) (count_noun(count, "guild", "guilds")) "!"
             }
         }
         div class="space-y-6" {

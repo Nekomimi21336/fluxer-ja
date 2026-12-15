@@ -43,7 +43,7 @@ impl BadgeSize {
 
 fn badge_title(badge: &AdminProfileBadge) -> String {
     if badge.suppressed {
-        format!("{} (hidden from public)", badge.label)
+        crate::trf!("{} (hidden from public)", badge.label)
     } else {
         badge.label.clone()
     }
@@ -81,7 +81,7 @@ pub fn user_profile_badges(
                 }
             }
             @if hidden > 0 {
-                @let more = format!("{hidden} more badges");
+                @let more = crate::trf!("{} more badges", hidden);
                 span title=(more)
                     class={(size.caption_class()) " rounded bg-neutral-200 px-1.5 font-semibold tabular-nums text-neutral-700"} {
                     span aria-hidden="true" { "+" (hidden) }

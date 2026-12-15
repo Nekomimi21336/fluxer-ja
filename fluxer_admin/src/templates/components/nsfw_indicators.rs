@@ -12,7 +12,7 @@ pub fn adult_content_badge(is_adult: bool, label: Option<&str>) -> Markup {
     }
     let display = label.unwrap_or("18+");
     html! {
-        span class="self-start" title="Adult content (18+)" {
+        span class="self-start" title=(crate::i18n::t("Adult content (18+)")) {
             (badge(display, BadgeVariant::Danger))
         }
     }
@@ -32,14 +32,14 @@ pub fn content_warning_badge(level: Option<i32>, text: Option<&str>, inline_text
     if level != Some(CONTENT_WARNING_LEVEL) {
         return html! {};
     }
-    let default_text = "This contains sensitive content.";
+    let default_text = crate::i18n::t("This contains sensitive content.");
     let tooltip = text
         .filter(|t| !t.trim().is_empty())
         .unwrap_or(default_text);
     let inline = if inline_text {
         truncate(tooltip, 60)
     } else {
-        "Content warning".to_owned()
+        crate::i18n::t("Content warning").to_owned()
     };
     html! {
         span class="self-start" title=(tooltip) {
@@ -115,7 +115,7 @@ pub fn channel_nsfw_state_badge(
             }
             @if is_nsfw && has_context && !hide_source {
                 span class="text-neutral-500 text-xs" {
-                    (source_label(source, explicit))
+                    (crate::i18n::t(source_label(source, explicit)))
                 }
             }
         }

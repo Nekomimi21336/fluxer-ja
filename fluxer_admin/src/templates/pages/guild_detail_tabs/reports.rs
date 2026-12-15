@@ -31,17 +31,17 @@ pub fn reports_tab(
         div class="space-y-4" {
             div class="flex items-center justify-between" {
                 h3 class="text-base font-medium text-neutral-900" {
-                    "Reports Against Guild"
+                    (crate::i18n::t("Reports Against Guild"))
                 }
                 p class="text-sm text-neutral-500" {
-                    (total) " total"
+                    (total) (crate::i18n::t(" total"))
                 }
             }
 
             @if reports.is_empty() {
                 (card_with_header("Reports", html! {
                     p class="text-sm text-neutral-500" {
-                        "No reports filed against this guild."
+                        (crate::i18n::t("No reports filed against this guild."))
                     }
                 }))
             } @else {
@@ -62,7 +62,7 @@ pub fn reports_tab(
                             class="inline-flex items-center rounded-md border border-neutral-300 \
                                    bg-white px-3 py-2 text-sm font-medium text-neutral-700 \
                                    hover:bg-neutral-50" {
-                            "\u{2190} Newer"
+                            (crate::i18n::t("\u{2190} Newer"))
                         }
                     }
                     @if let Some(next_page) = next_page {
@@ -70,7 +70,7 @@ pub fn reports_tab(
                             class="inline-flex items-center rounded-md border border-neutral-300 \
                                    bg-white px-3 py-2 text-sm font-medium text-neutral-700 \
                                    hover:bg-neutral-50" {
-                            "Older \u{2192}"
+                            (crate::i18n::t("Older \u{2192}"))
                         }
                     }
                 }
@@ -105,7 +105,7 @@ fn report_row(base: &str, report: &ReportEntry) -> Markup {
                     class="inline-flex items-center rounded-md border border-neutral-300 \
                            bg-white px-3 py-1.5 text-sm font-medium text-neutral-700 \
                            hover:bg-neutral-50" {
-                    "View"
+                    (crate::i18n::t("View"))
                 }
             }
         }

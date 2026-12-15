@@ -65,7 +65,7 @@ fn provider_card(index: usize, provider: Option<&ConnectionProviderResponse>) ->
             h3 class="text-sm font-semibold text-neutral-900" {
                 @match provider {
                     Some(provider) => (provider.name),
-                    None => "Add provider",
+                    None => (crate::i18n::t("Add provider")),
                 }
             }
             div class="grid grid-cols-1 gap-4 sm:grid-cols-2" {
@@ -147,17 +147,17 @@ fn provider_card(index: usize, provider: Option<&ConnectionProviderResponse>) ->
             }
             @if let Some(provider) = provider {
                 div class="flex flex-col gap-2" {
-                    span class="text-sm font-medium text-neutral-700" { "Callback URL" }
+                    span class="text-sm font-medium text-neutral-700" { (crate::i18n::t("Callback URL")) }
                     div class="flex items-center gap-2" {
                         input type="url" readonly value=(provider.callback_url)
-                            aria-label="Callback URL"
+                            aria-label=(crate::i18n::t("Callback URL"))
                             class="h-8 min-w-0 flex-1 rounded-lg border border-neutral-300 bg-neutral-50 px-3 py-1.5 text-xs text-neutral-800";
                         (compact_copy_button(&provider.callback_url, "Copy"))
                     }
-                    p class="text-xs text-neutral-500" { "Register this URL as the redirect URL at the provider." }
+                    p class="text-xs text-neutral-500" { (crate::i18n::t("Register this URL as the redirect URL at the provider.")) }
                 }
             } @else {
-                p class="text-xs text-neutral-500" { "The callback URL to register at the provider shows here after you save." }
+                p class="text-xs text-neutral-500" { (crate::i18n::t("The callback URL to register at the provider shows here after you save.")) }
             }
             (Checkbox {
                 name: &field("enabled"),

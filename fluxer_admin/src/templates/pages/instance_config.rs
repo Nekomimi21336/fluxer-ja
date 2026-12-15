@@ -107,9 +107,9 @@ fn format_decimal(value: f64) -> String {
 fn entry_count_hint(count: usize, cap: usize) -> Markup {
     html! {
         p class="text-xs text-neutral-500" {
-            (count) " of " (cap) " stored"
+            (count) (crate::i18n::t(" of ")) (cap) (crate::i18n::t(" stored"))
             @if count >= cap {
-                " (at the cap; remove an entry before adding another)"
+                (crate::i18n::t(" (at the cap; remove an entry before adding another)"))
             }
         }
     }
@@ -121,11 +121,11 @@ fn experiment_rollout_country_codes_field(name: &str, country_codes: &[String]) 
             (text_input(name, "Rollout Countries", &country_codes.join(", "), "SE, NO, FI"))
             (entry_count_hint(country_codes.len(), EXPERIMENT_MAX_ROLLOUT_COUNTRY_CODES))
             p class="text-xs text-neutral-500" {
-                "Two-letter ISO 3166-1 country codes, separated by commas or spaces. When set, \
+                (crate::i18n::t("Two-letter ISO 3166-1 country codes, separated by commas or spaces. When set, \
                  the user rollout percentage only applies to requests from these countries, and \
                  a request with an unknown country is left out. Leave empty to apply the \
                  percentage everywhere. The always-on lists, the premium switch and the \
-                 never-on list ignore the country. Invalid entries prevent the save."
+                 never-on list ignore the country. Invalid entries prevent the save."))
             }
         }
     }
@@ -307,20 +307,20 @@ pub fn instance_config_page(
                             (limit_config_section(base, limit_config))
                         } @else {
                             (section_card_simple("Limit Configuration", html! {
-                                p class="text-sm text-red-600" { "Failed to load limit configuration." }
+                                p class="text-sm text-red-600" { (crate::i18n::t("Failed to load limit configuration.")) }
                             }))
                         }
                     },
                 ))
             } @else {
                 (section_card_simple("Instance Configuration", html! {
-                    p class="text-sm text-red-600" { "Failed to load instance configuration." }
+                    p class="text-sm text-red-600" { (crate::i18n::t("Failed to load instance configuration.")) }
                 }))
                 @if let Some(limit_config) = limit_config {
                     (limit_config_section(base, limit_config))
                 } @else {
                     (section_card_simple("Limit Configuration", html! {
-                        p class="text-sm text-red-600" { "Failed to load limit configuration." }
+                        p class="text-sm text-red-600" { (crate::i18n::t("Failed to load limit configuration.")) }
                     }))
                 }
             }
@@ -426,7 +426,7 @@ fn app_public_config_section(
             div class="space-y-8" {
                 (branding_section(config, config_form, app_public, &host))
                 div class="space-y-4 border-t border-neutral-200 pt-6" {
-                    h3 class="text-sm font-semibold text-neutral-900" { "Legal Documents" }
+                    h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Legal Documents")) }
                     form method="post" action={(base) "/instance-config?action=update_app_legal"} {
                         (config_form.fields())
                         div class="space-y-4" {
@@ -451,10 +451,10 @@ fn app_public_config_section(
                                 ))
                             }
                             p class="text-xs text-neutral-500" {
-                                "Registration asks for agreement only to the terms and privacy documents configured here. Leave both blank to hide legal consent on self-hosted registration."
+                                (crate::i18n::t("Registration asks for agreement only to the terms and privacy documents configured here. Leave both blank to hide legal consent on self-hosted registration."))
                             }
                             p class="text-xs text-neutral-500" {
-                                "The community guidelines URL is linked from the app, the report flow and enforcement emails. Use an absolute http or https URL. Leave it blank to hide those links."
+                                (crate::i18n::t("The community guidelines URL is linked from the app, the report flow and enforcement emails. Use an absolute http or https URL. Leave it blank to hide those links."))
                             }
                             (form_actions(html! {
                                 (submit_button("Save Legal Documents"))
@@ -491,7 +491,7 @@ fn gateway_rollout_section(
             form method="post" action={(base) "/instance-config?action=update_gateway_rollout"} {
                 (config_form.fields())
                 div class="space-y-6" {
-                    h3 class="text-sm font-semibold text-neutral-900" { "Rollout" }
+                    h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Rollout")) }
                     div class="grid grid-cols-1 gap-4 sm:grid-cols-2" {
                         (NumberField {
                             name: "gateway_rollout_session_rollout_percentage",
@@ -519,7 +519,7 @@ fn gateway_rollout_section(
                         placeholder: None,
                     }.render())
 
-                    h3 class="text-sm font-semibold text-neutral-900" { "RPC and Concurrency" }
+                    h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("RPC and Concurrency")) }
                     div class="grid grid-cols-1 gap-4 sm:grid-cols-3" {
                         (NumberField {
                             name: "gateway_rollout_rpc_request_timeout_ms",
@@ -553,7 +553,7 @@ fn gateway_rollout_section(
                         }.render())
                     }
 
-                    h3 class="text-sm font-semibold text-neutral-900" { "Voice E2EE" }
+                    h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Voice E2EE")) }
                     (select_input("gateway_rollout_voice_e2ee_scope", "Enforcement scope", &[
                         ("guild_feature_only", "Guild feature only (require VOICE_E2EE on the guild; DMs/GDMs never E2EE)"),
                         ("platform_wide", "Platform-wide (every guild voice channel, DM, and GDM)"),
@@ -593,7 +593,7 @@ fn push_relay_section(
                 (config_form.fields())
                 div class="space-y-6" {
                     div class="flex flex-wrap items-center gap-2" {
-                        h3 class="text-sm font-semibold text-neutral-900" { "Relay consent" }
+                        h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Relay consent")) }
                         (badge(status.0, status.1))
                     }
                     (Checkbox {
@@ -604,12 +604,12 @@ fn push_relay_section(
                         enabled: true,
                     }.render())
                     p class="text-xs text-neutral-500" {
-                        "Until this is accepted official mobile app notifications are dropped. \
+                        (crate::i18n::t("Until this is accepted official mobile app notifications are dropped. \
                          Self-hosted UnifiedPush and ntfy endpoints never reach the relay and are \
-                         unaffected. "
+                         unaffected. "))
                         a href="https://fluxer.com/push-relay" target="_blank" rel="noreferrer"
                             class="text-neutral-900 underline decoration-neutral-300 hover:text-neutral-600 hover:decoration-neutral-500" {
-                            "Read the notice"
+                            (crate::i18n::t("Read the notice"))
                         }
                     }
                     div class="grid grid-cols-1 gap-4 sm:grid-cols-2" {
@@ -983,9 +983,9 @@ fn polls_section(base: &str, config_form: ConfigForm<'_>, polls: &PollsConfigRes
                             EXPERIMENT_MAX_TARGETED_USERS,
                         ))
                         p class="text-xs text-neutral-500" {
-                            "Every member of a listed community can create polls anywhere, unless \
+                            (crate::i18n::t("Every member of a listed community can create polls anywhere, unless \
                              they are in the never-on list. Bots still need the always-on list or \
-                             a full rollout."
+                             a full rollout."))
                         }
                     }
                     div class="flex flex-col gap-2" {
@@ -1070,8 +1070,8 @@ pub(super) fn allowed_domains_input(name: &str, value: &str, hint: &str) -> Mark
     html! {
         div class="space-y-2" {
             div class="flex flex-col gap-2" {
-                label for=(name) class=(FORM_LABEL_CLASS) { "Allowed Email Domains" }
-                textarea id=(name) name=(name) placeholder="example.com\nexample.org" rows="3"
+                label for=(name) class=(FORM_LABEL_CLASS) { (crate::i18n::t("Allowed Email Domains")) }
+                textarea id=(name) name=(name) placeholder=(crate::i18n::t("example.com\nexample.org")) rows="3"
                     aria-describedby={(error_id) " " (hint_id)}
                     class=(FORM_TEXTAREA_CLASS) {
                     (value)

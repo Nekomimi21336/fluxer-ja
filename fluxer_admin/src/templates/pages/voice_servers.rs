@@ -80,7 +80,7 @@ pub fn voice_servers_page(
                                        focus:ring-2 focus:ring-offset-2 bg-neutral-900 text-white \
                                        hover:bg-neutral-800 w-fit px-4 py-2 text-base \
                                        focus:ring-offset-white" {
-                                span { "Add a voice server" }
+                                span { (crate::i18n::t("Add a voice server")) }
                             }
                         }
                         a href="#create" {
@@ -90,7 +90,7 @@ pub fn voice_servers_page(
                                        focus:ring-2 focus:ring-offset-2 bg-neutral-900 text-white \
                                        hover:bg-neutral-800 w-fit px-4 py-2 text-base \
                                        focus:ring-offset-white" {
-                                span { "Add Server" }
+                                span { (crate::i18n::t("Add Server")) }
                             }
                         }
                     }),
@@ -139,7 +139,7 @@ fn no_region_view(config: &AdminConfig) -> Markup {
                        focus:ring-2 focus:ring-offset-2 bg-neutral-900 text-white \
                        hover:bg-neutral-800 w-fit px-4 py-2 text-base \
                        focus:ring-offset-white" {
-                span { "Go to Voice Regions" }
+                span { (crate::i18n::t("Go to Voice Regions")) }
             }
         }
     }
@@ -260,12 +260,12 @@ fn server_card(
         }
         @if server.duplicate_api_key {
             p class="mb-4 text-sm text-red-700" {
-                "Another server uses the same API key. Fluxer checks webhooks from only one of them. Give each server its own key."
+                (crate::i18n::t("Another server uses the same API key. Fluxer checks webhooks from only one of them. Give each server its own key."))
             }
         }
         @if let Some(notes) = server.notes.as_deref() {
             div class="mb-4" {
-                p class="mb-1 font-medium text-neutral-500 text-xs uppercase tracking-wide" { "Notes" }
+                p class="mb-1 font-medium text-neutral-500 text-xs uppercase tracking-wide" { (crate::i18n::t("Notes")) }
                 p class="whitespace-pre-wrap break-words text-neutral-900 text-sm" { (notes) }
             }
         }
@@ -285,7 +285,7 @@ fn server_card(
                                rounded-lg transition-all duration-150 focus:outline-none \
                                focus:ring-2 focus:ring-offset-2 bg-red-600 text-white \
                                hover:bg-red-700 px-3 py-1.5 text-sm focus:ring-offset-white" {
-                        "Deactivate"
+                        (crate::i18n::t("Deactivate"))
                     }
                 } @else {
                     button type="submit"
@@ -293,7 +293,7 @@ fn server_card(
                                rounded-lg transition-all duration-150 focus:outline-none \
                                focus:ring-2 focus:ring-offset-2 bg-green-600 text-white \
                                hover:bg-green-700 px-3 py-1.5 text-sm focus:ring-offset-white" {
-                        "Activate"
+                        (crate::i18n::t("Activate"))
                     }
                 }
             }
@@ -306,13 +306,13 @@ fn server_card(
                            rounded-lg transition-all duration-150 focus:outline-none \
                            focus:ring-2 focus:ring-offset-2 bg-red-600 text-white \
                            hover:bg-red-700 px-3 py-1.5 text-sm focus:ring-offset-white" {
-                    "Delete"
+                    (crate::i18n::t("Delete"))
                 }
             }
         }
         details class="mt-6" {
             summary class="cursor-pointer rounded bg-blue-50 px-4 py-2 font-medium text-blue-700 text-sm transition-colors hover:bg-blue-100" {
-                "Edit Server"
+                (crate::i18n::t("Edit Server"))
             }
             div class="mt-3 border-neutral-200 border-t pt-3" {
                 (edit_server_form(config, region_id, server, csrf_token))
@@ -331,24 +331,24 @@ fn join_token_form(
 ) -> Markup {
     let base = &config.base_path;
     card(html! {
-        h2 class="mb-1 font-semibold text-base text-neutral-900" { "Add a voice server" }
+        h2 class="mb-1 font-semibold text-base text-neutral-900" { (crate::i18n::t("Add a voice server")) }
         p class="mb-4 text-sm text-neutral-600" {
-            "Create a join token, then run the command it shows on the voice machine. rexctl installs LiveKit there, gets a certificate and registers the server here."
+            (crate::i18n::t("Create a join token, then run the command it shows on the voice machine. rexctl installs LiveKit there, gets a certificate and registers the server here."))
         }
         form method="post" action={(base) "/voice-servers?action=join_token"} class="space-y-4" {
             (csrf_input(csrf_token))
             input type="hidden" name="region_id" value=(region_id);
             div class="space-y-1" {
-                label for="join-region" class="block text-sm font-medium text-neutral-700" { "Region" }
+                label for="join-region" class="block text-sm font-medium text-neutral-700" { (crate::i18n::t("Region")) }
                 select id="join-region" name="region_choice"
                     class="block w-full rounded-md border border-neutral-300 px-3 py-2 text-sm shadow-sm" {
-                    option value="auto" { "Automatic, the nearest existing region" }
+                    option value="auto" { (crate::i18n::t("Automatic, the nearest existing region")) }
                     @for region in regions {
                         option value=(region.id) selected[region.id == region_id] {
                             (region.name.as_deref().unwrap_or(&region.id))
                         }
                     }
-                    option value="new" { "A new region" }
+                    option value="new" { (crate::i18n::t("A new region")) }
                 }
             }
             div class="grid grid-cols-1 gap-4 md:grid-cols-3" {
@@ -369,7 +369,7 @@ fn join_token_form(
                        rounded-lg transition-all duration-150 focus:outline-none \
                        focus:ring-2 focus:ring-offset-2 bg-neutral-900 text-white \
                        hover:bg-neutral-800 px-4 py-2 text-base focus:ring-offset-white" {
-                span { "Create join token" }
+                span { (crate::i18n::t("Create join token")) }
             }
         }
     })
@@ -383,9 +383,9 @@ fn join_tokens_table(
 ) -> Markup {
     let base = &config.base_path;
     card(html! {
-        h2 class="mb-4 font-semibold text-base text-neutral-900" { "Join tokens" }
+        h2 class="mb-4 font-semibold text-base text-neutral-900" { (crate::i18n::t("Join tokens")) }
         @if tokens.is_empty() {
-            p class="text-sm text-neutral-600" { "No join tokens from the last 7 days." }
+            p class="text-sm text-neutral-600" { (crate::i18n::t("No join tokens from the last 7 days.")) }
         } @else {
             (data_table(&["Token", "Status", "Region", "Server", "Expires", ""], html! {
                 @for token in tokens {
@@ -412,7 +412,7 @@ fn join_tokens_table(
                                     (csrf_input(csrf_token))
                                     input type="hidden" name="region_id" value=(region_id);
                                     input type="hidden" name="token_id" value=(token.token_id);
-                                    button type="submit" class="text-red-600 hover:underline" { "Revoke" }
+                                    button type="submit" class="text-red-600 hover:underline" { (crate::i18n::t("Revoke")) }
                                 }
                             }
                         }
@@ -441,7 +441,7 @@ pub fn join_token_created_page(
         (page_header_full("Join token created", None, None, Some(&back), Some("Back to servers"), html! {}))
         (card(html! {
             p class="mb-3 text-sm text-neutral-700" {
-                "Run this on the voice machine. This page shows the token once."
+                (crate::i18n::t("Run this on the voice machine. This page shows the token once."))
             }
             pre class="mb-3 overflow-x-auto whitespace-pre-wrap break-all rounded bg-neutral-900 p-3 text-sm text-white" {
                 code { (created.command) }
@@ -449,11 +449,11 @@ pub fn join_token_created_page(
             button type="button"
                 class="mb-4 cursor-pointer text-blue-600 hover:underline"
                 data-copy-value=(created.command)
-                onclick="window.__adminCopyToClipboard && window.__adminCopyToClipboard(this.dataset.copyValue, this, 'Copied')" {
-                "Copy command"
+                onclick=(crate::trf!("window.__adminCopyToClipboard && window.__adminCopyToClipboard(this.dataset.copyValue, this, '{}')", crate::i18n::t("Copied"))) {
+                (crate::i18n::t("Copy command"))
             }
             p class="text-sm text-neutral-700" {
-                "The token works once and expires at " (created.expires_at) "."
+                (crate::i18n::t("The token works once and expires at ")) (created.expires_at) "."
             }
             p class="mt-2 text-sm text-neutral-600" { (TRUST_NOTE) }
         }))

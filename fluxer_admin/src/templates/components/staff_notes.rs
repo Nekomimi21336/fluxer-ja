@@ -32,14 +32,14 @@ pub fn staff_notes_section(notes: &[StaffNote], form: Option<StaffNoteForm>) -> 
         (section_card_simple("Notes", html! {
             div class="space-y-4" {
                 @if notes.is_empty() {
-                    p class="text-sm text-neutral-500" { "No notes." }
+                    p class="text-sm text-neutral-500" { (crate::i18n::t("No notes.")) }
                 } @else {
                     ol class="space-y-3" {
                         @for note in notes {
                             li class="space-y-1" data-note=(note.note_id) {
                                 p class="text-xs text-neutral-500" {
                                     (note.author)
-                                    " on " (format_admin_timestamp(note.created_at))
+                                    (crate::i18n::t(" on ")) (format_admin_timestamp(note.created_at))
                                 }
                                 p class="whitespace-pre-wrap break-words text-sm text-neutral-900" { (note.body) }
                             }
@@ -55,7 +55,7 @@ pub fn staff_notes_section(notes: &[StaffNote], form: Option<StaffNoteForm>) -> 
                                 (field_label(&form.field_id, "Add a note"))
                                 textarea id=(form.field_id) name="body" rows="2" required maxlength=(NOTE_MAX_CHARS)
                                     class=(FIELD_INPUT_CLASS) {}
-                                p class=(FIELD_HELP_CLASS) { (form.help) }
+                                p class=(FIELD_HELP_CLASS) { (crate::i18n::t(form.help)) }
                             }
                             (form_actions(submit_button("Add note")))
                         }

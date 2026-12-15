@@ -106,7 +106,7 @@ pub(super) fn integrations_config_section(
                 div class="space-y-8" {
                     div class="space-y-4" {
                         div class="flex flex-wrap items-center gap-2" {
-                            h3 class="text-sm font-semibold text-neutral-900" { "GIF provider" }
+                            h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("GIF provider")) }
                             (secret_badge("KLIPY key", integrations.gif.klipy_api_key_set))
                         }
                         div class="grid grid-cols-1 gap-4" {
@@ -116,31 +116,31 @@ pub(super) fn integrations_config_section(
 
                     div class="space-y-4 border-t border-neutral-200 pt-6" {
                         div class="flex flex-wrap items-center gap-2" {
-                            h3 class="text-sm font-semibold text-neutral-900" { "YouTube Data API" }
+                            h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("YouTube Data API")) }
                             (secret_badge("API key", integrations.youtube.api_key_set))
                         }
                         (password_input("integration_youtube_api_key", "YouTube API key", Some("Leave blank to keep the current key.")))
                         p class="text-xs text-neutral-500" {
-                            "The key needs YouTube Data API v3 enabled and a daily quota above 0. \
-                             Restrict it by IP address or not at all. Website restrictions block it."
+                            (crate::i18n::t("The key needs YouTube Data API v3 enabled and a daily quota above 0. \
+                             Restrict it by IP address or not at all. Website restrictions block it."))
                         }
                     }
 
                     @if account_identity.is_username() {
                         div class="space-y-4 border-t border-neutral-200 pt-6" {
                             div class="flex flex-wrap items-center gap-2" {
-                                h3 class="text-sm font-semibold text-neutral-900" { "Email delivery" }
+                                h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Email delivery")) }
                                 (email_delivery_state_badge(integrations.email.delivery_state))
                             }
                             p class="text-xs text-neutral-500" {
-                                "People sign in with a username, so the instance never sends email \
-                                 and email delivery cannot be turned on."
+                                (crate::i18n::t("People sign in with a username, so the instance never sends email \
+                                 and email delivery cannot be turned on."))
                             }
                         }
                     } @else {
                         div class="space-y-4 border-t border-neutral-200 pt-6" {
                             div class="flex flex-wrap items-center gap-2" {
-                                h3 class="text-sm font-semibold text-neutral-900" { "Email delivery" }
+                                h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Email delivery")) }
                                 (email_delivery_state_badge(integrations.email.delivery_state))
                                 @if integrations.email.effective_disable_new_ip_authorization {
                                     (badge("IP auth disabled", BadgeVariant::Warning))
@@ -194,15 +194,15 @@ pub(super) fn integrations_config_section(
                                 ("none", "None"),
                             ], integrations.email.smtp.tls_mode.as_deref().unwrap_or("")))
                             p class="text-xs text-neutral-500" {
-                                "Automatic follows FLUXER_EMAIL_SMTP_TLS_MODE when it is set, then the older FLUXER_EMAIL_SMTP_SECURE, where true means implicit TLS on port 465 and required STARTTLS on every other port. With neither set it uses implicit TLS on port 465 and requires STARTTLS on every other port."
+                                (crate::i18n::t("Automatic follows FLUXER_EMAIL_SMTP_TLS_MODE when it is set, then the older FLUXER_EMAIL_SMTP_SECURE, where true means implicit TLS on port 465 and required STARTTLS on every other port. With neither set it uses implicit TLS on port 465 and requires STARTTLS on every other port."))
                             }
                             p class="text-xs text-neutral-500" {
-                                "Leave the username and password empty for a relay that accepts mail without signing in."
+                                (crate::i18n::t("Leave the username and password empty for a relay that accepts mail without signing in."))
                             }
                             @if let Some(mode) = integrations.email.smtp.effective_tls_mode.as_deref() {
                                 p class="text-xs text-neutral-500" {
-                                    "Outgoing email currently uses " (smtp_tls_mode_summary(mode))
-                                    @if let Some(port) = integrations.email.smtp.port { " on port " (port) }
+                                    (crate::i18n::t("Outgoing email currently uses ")) (smtp_tls_mode_summary(mode))
+                                    @if let Some(port) = integrations.email.smtp.port { (crate::i18n::t(" on port ")) (port) }
                                     "."
                                 }
                             }
@@ -223,18 +223,18 @@ pub(super) fn integrations_config_section(
                                 button type="submit"
                                     formaction={(base) "/instance-config?action=test_smtp"}
                                     class="inline-flex w-fit items-center justify-center gap-2 rounded-lg border border-neutral-300 bg-neutral-50 px-4 py-2 font-medium text-base text-neutral-700 transition-all duration-150 hover:border-neutral-400 hover:text-neutral-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white" {
-                                    span { "Save and test SMTP" }
+                                    span { (crate::i18n::t("Save and test SMTP")) }
                                 }
                             }
                             p class="text-xs text-neutral-500" {
-                                "The test saves this form first, then connects with the saved settings, the same ones outgoing email uses. With an address above it also sends a short message from the from address and shows what the server answered."
+                                (crate::i18n::t("The test saves this form first, then connects with the saved settings, the same ones outgoing email uses. With an address above it also sends a short message from the from address and shows what the server answered."))
                             }
                         }
                     }
 
                     div class="space-y-4 border-t border-neutral-200 pt-6" {
                         div class="flex flex-wrap items-center gap-2" {
-                            h3 class="text-sm font-semibold text-neutral-900" { "Bluesky OAuth" }
+                            h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Bluesky OAuth")) }
                             @if integrations.bluesky.effective_enabled {
                                 (badge("Effective: enabled", BadgeVariant::Success))
                             } @else {

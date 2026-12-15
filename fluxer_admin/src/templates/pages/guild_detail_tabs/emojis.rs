@@ -87,11 +87,11 @@ fn asset_card(
                         }
                     }
                     p class="break-words text-xs text-neutral-500" {
-                        "ID: " (item.id)
+                        (crate::i18n::t("ID: ")) (item.id)
                     }
                     a href={(base) "/users/" (item.creator_id)}
                         class="text-xs text-blue-600 hover:underline" {
-                        "Uploader: " (item.creator_id)
+                        (crate::i18n::t("Uploader: ")) (item.creator_id)
                     }
                     form method="post"
                         action={(base) "/guilds/" (guild_id) (query)} class=[sticker.then_some("mt-4")] {

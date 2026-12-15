@@ -51,10 +51,10 @@ pub(super) fn captcha_section(
                             &captcha.provider,
                         ))
                         p class="text-xs text-neutral-500" {
-                            "On by default. Turning it off removes the check from every request."
+                            (crate::i18n::t("On by default. Turning it off removes the check from every request."))
                             @if instant_accounts_enabled {
-                                " It cannot be turned off while people can start with just a \
-                                 display name. Turn that off first under Sign-in & new accounts."
+                                (crate::i18n::t(" It cannot be turned off while people can start with just a \
+                                 display name. Turn that off first under Sign-in & new accounts."))
                             }
                         }
                         (NumberField {

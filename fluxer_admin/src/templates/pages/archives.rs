@@ -62,7 +62,7 @@ fn archive_table(archives: &[Archive], base: &str) -> Markup {
                                 (archive.subject_type) " " (archive.subject_id)
                             }
                             span class="text-xs text-neutral-500" {
-                                "Archive ID: " (archive.archive_id)
+                                (crate::i18n::t("Archive ID: ")) (archive.archive_id)
                             }
                         }
                     }))
@@ -98,10 +98,10 @@ fn archive_table(archives: &[Archive], base: &str) -> Markup {
                             class="inline-flex items-center justify-center gap-2 \
                                    font-medium rounded-lg bg-neutral-900 text-white \
                                    hover:bg-neutral-800 px-3 py-1.5 text-sm" {
-                                "Download"
+                                (crate::i18n::t("Download"))
                             }
                         } @else {
-                            span class="text-sm text-neutral-500" { "Not ready" }
+                            span class="text-sm text-neutral-500" { (crate::i18n::t("Not ready")) }
                         }
                     }))
                 }))
@@ -139,7 +139,7 @@ pub fn archives_page(
                     input type="hidden" name="subject_type" value=(subject_type);
                     input type="text" name="subject_id"
                         value=[subject_id]
-                        placeholder="Subject ID (user or guild)"
+                        placeholder=(crate::i18n::t("Subject ID (user or guild)"))
                         class="flex-1 rounded-lg border border-neutral-300 bg-white \
                                text-neutral-900 text-sm px-3 py-2 \
                                focus:border-brand-primary focus:outline-none \

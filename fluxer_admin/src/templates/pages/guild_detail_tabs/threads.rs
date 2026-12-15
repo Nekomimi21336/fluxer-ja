@@ -36,7 +36,7 @@ pub fn threads_tab(
             &format!("Threads ({})", threads.len()),
             html! {
                 @if threads.is_empty() {
-                    p class="text-sm text-neutral-500" { "No threads found for this guild." }
+                    p class="text-sm text-neutral-500" { (crate::i18n::t("No threads found for this guild.")) }
                 } @else {
                     (data_table(
                         &["Thread", "Parent", "State", "Members", "Messages", ""],
@@ -83,7 +83,7 @@ fn thread_row(
     table_row(html! {
         (table_cell(false, html! {
             div class="font-medium" { (thread.name.as_deref().unwrap_or("")) }
-            div class="text-xs text-neutral-500" { "ID: " (thread.id) }
+            div class="text-xs text-neutral-500" { (crate::i18n::t("ID: ")) (thread.id) }
         }))
         (table_cell(true, html! { (thread.parent_id.as_deref().unwrap_or("")) }))
         (table_cell(false, thread_state(thread)))

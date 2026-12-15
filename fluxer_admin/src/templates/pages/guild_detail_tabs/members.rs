@@ -37,25 +37,25 @@ pub fn members_tab(
         div class="space-y-4" {
             div class="flex items-center justify-between" {
                 h3 class="text-base font-medium text-neutral-900" {
-                    "Guild Members (" (total) ")"
+                    (crate::i18n::t("Guild Members (")) (total) ")"
                 }
                 p class="text-sm text-neutral-500" {
                     @if response.members.is_empty() {
-                        "Showing 0 of " (total)
+                        (crate::i18n::t("Showing 0 of ")) (total)
                     } @else {
                         @let start = u128::from(response.offset) + 1;
                         @let end = std::cmp::min(
                             u128::from(response.offset) + response.members.len() as u128,
                             u128::from(total),
                         );
-                        "Showing " (start) "-" (end) " of " (total)
+                        (crate::i18n::t("Showing ")) (start) "-" (end) (crate::i18n::t(" of ")) (total)
                     }
                 }
             }
 
             @if response.members.is_empty() {
                 (card_with_header("Members", html! {
-                    p class="text-sm text-neutral-500" { "No members found." }
+                    p class="text-sm text-neutral-500" { (crate::i18n::t("No members found.")) }
                 }))
             } @else {
                 div class="space-y-2" {
@@ -119,10 +119,10 @@ fn member_card(
                     }
                     div class="space-y-0.5" {
                         p class="text-sm text-neutral-500" {
-                            "ID: " (member.user.id)
+                            (crate::i18n::t("ID: ")) (member.user.id)
                         }
                         p class="text-sm text-neutral-500" {
-                            "Joined: " (format_admin_timestamp(&member.joined_at))
+                            (crate::i18n::t("Joined: ")) (format_admin_timestamp(&member.joined_at))
                         }
                         @if !member.roles.is_empty() {
                             p class="text-sm text-neutral-500" {
@@ -146,7 +146,7 @@ fn member_card(
                             class="inline-flex items-center rounded-md border border-neutral-300 \
                                    bg-white px-3 py-1.5 text-sm font-medium text-neutral-700 \
                                    hover:bg-neutral-50" {
-                            "Kick"
+                            (crate::i18n::t("Kick"))
                         }
                     }
                 }

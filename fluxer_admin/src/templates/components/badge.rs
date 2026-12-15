@@ -25,7 +25,7 @@ pub fn badge(label: &str, variant: BadgeVariant) -> Markup {
     let classes = format!("{BADGE_BASE_CLASS}{variant_class}");
     html! {
         span class=(classes) {
-            (label)
+            (crate::i18n::t(label))
         }
     }
 }

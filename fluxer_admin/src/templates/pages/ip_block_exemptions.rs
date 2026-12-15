@@ -36,7 +36,7 @@ pub const EXEMPTION_DURATIONS: &[(u32, &str)] = &[
 pub fn duration_select(id: &str) -> Markup {
     html! {
         div class="space-y-1" {
-            label for=(id) class="block text-sm font-medium text-neutral-700" { "Expires after" }
+            label for=(id) class="block text-sm font-medium text-neutral-700" { (crate::i18n::t("Expires after")) }
             select id=(id) name="duration_hours"
                 class="block w-full rounded-md border border-neutral-300 px-3 py-2 text-sm \
                        shadow-sm focus:border-brand-primary focus:outline-none focus:ring-1 \
@@ -104,12 +104,12 @@ fn entries_card(base: &str, csrf_token: &str, entries: Option<&BlocklistEntryPag
     html! {
         div class="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm sm:p-6" {
             div class="mb-4 flex items-center justify-between gap-4" {
-                h3 class="text-base font-medium text-neutral-900" { "Exempt email addresses" }
-                a href={(base) (ROUTE)} class="text-sm text-brand-primary hover:underline" { "Refresh" }
+                h3 class="text-base font-medium text-neutral-900" { (crate::i18n::t("Exempt email addresses")) }
+                a href={(base) (ROUTE)} class="text-sm text-brand-primary hover:underline" { (crate::i18n::t("Refresh")) }
             }
             @match entries {
                 None => {
-                    p class="text-sm text-red-700" { "Failed to load the exempt email addresses" }
+                    p class="text-sm text-red-700" { (crate::i18n::t("Failed to load the exempt email addresses")) }
                 }
                 Some(page) => {
                     (entries_table(base, csrf_token, page))
@@ -137,7 +137,7 @@ fn entries_table(base: &str, csrf_token: &str, page: &BlocklistEntryPage) -> Mar
             div class="mt-4" {
                 a href={(base) (ROUTE) "?after=" (urlencoding::encode(next))}
                     class="text-sm text-brand-primary hover:underline" {
-                    "Next page"
+                    (crate::i18n::t("Next page"))
                 }
             }
         }
@@ -155,7 +155,7 @@ fn entry_row(base: &str, csrf_token: &str, entry: &BlocklistEntry) -> Markup {
                 (csrf_input(csrf_token))
                 input type="hidden" name="email" value=(entry.value);
                 button type="submit" class="text-sm font-medium text-red-600 hover:text-red-700" {
-                    "Remove"
+                    (crate::i18n::t("Remove"))
                 }
             }
         }))

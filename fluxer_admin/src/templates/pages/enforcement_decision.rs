@@ -192,18 +192,18 @@ pub fn end_decision_form(form: &EndDecisionForm<'_>) -> Markup {
             (csrf_input(form.csrf_token))
             div class="space-y-4" {
                 fieldset class="space-y-1" {
-                    legend class=(FIELD_LABEL_CLASS) { "Outcome" }
+                    legend class=(FIELD_LABEL_CLASS) { (crate::i18n::t("Outcome")) }
                     @if form.can_lift {
                         div class="flex items-center gap-2" {
                             input type="radio" id=(lifted_id) name="outcome" value="lifted" required
                                 class="h-4 w-4 accent-neutral-900";
-                            label for=(lifted_id) class="text-sm text-neutral-900" { "Lifted" }
+                            label for=(lifted_id) class="text-sm text-neutral-900" { (crate::i18n::t("Lifted")) }
                         }
                     }
                     div class="flex flex-wrap items-center gap-2" {
                         input type="radio" id=(reversed_id) name="outcome" value="reversed" required
                             class="peer h-4 w-4 accent-neutral-900";
-                        label for=(reversed_id) class="text-sm text-neutral-900" { "Reversed" }
+                        label for=(reversed_id) class="text-sm text-neutral-900" { (crate::i18n::t("Reversed")) }
                         @if restricted {
                             p class="hidden w-full text-sm text-amber-800 peer-checked:block" data-correction-line="" {
                                 (CORRECTION_LINE)
@@ -211,8 +211,8 @@ pub fn end_decision_form(form: &EndDecisionForm<'_>) -> Markup {
                         }
                     }
                     p class=(FIELD_HELP_CLASS) {
-                        @if form.can_lift { "Lifted ends a correct decision early. " }
-                        "Reversed says the decision was wrong."
+                        @if form.can_lift { (crate::i18n::t("Lifted ends a correct decision early. ")) }
+                        (crate::i18n::t("Reversed says the decision was wrong."))
                     }
                 }
                 (statement_field(&prefix, "Shown to the user in the email. Never name or describe other people."))
@@ -232,7 +232,7 @@ fn supersede_form(base: &str, decision: &EnforcementDecisionResponse, csrf_token
             (csrf_input(csrf_token))
             div class="space-y-4" {
                 p class=(FIELD_HELP_CLASS) {
-                    "Records a new decision with this reason and ends this one as superseded. The restriction and its end stay as they are. The user gets one notice with the new reason, not a reversal."
+                    (crate::i18n::t("Records a new decision with this reason and ends this one as superseded. The restriction and its end stay as they are. The user gets one notice with the new reason, not a reversal."))
                 }
                 (enforcement_fields(&DecisionFields {
                     id_prefix: &format!("supersede-{decision_id}"),
@@ -326,7 +326,7 @@ fn summary_section(
                     (field("Profile fields", html! { (decision.profile_fields.join(", ")) }))
                 }
                 @if decision.removed_all_messages {
-                    (field("Removed messages", html! { "All messages" }))
+                    (field("Removed messages", html! { (crate::i18n::t("All messages")) }))
                 } @else if let Some(count) = &decision.removed_message_count {
                     (field("Removed messages", html! { (**count) }))
                 }
@@ -343,7 +343,7 @@ fn summary_section(
                     (field("Ended", html! {
                         (format_admin_timestamp(at))
                         @if let Some(by) = &decision.ended_by {
-                            " by " (user_link(base, users, by))
+                            (crate::i18n::t(" by ")) (user_link(base, users, by))
                         }
                     }))
                 }
@@ -374,7 +374,7 @@ fn current_notice(notice: &EnforcementDecisionResponseNotice) -> Markup {
             p class="font-medium" { (notice.summary) }
             (text_list(&notice.effects))
             @if let Some(rule) = &notice.rule {
-                p { "Rule: " (rule.title) }
+                p { (crate::i18n::t("Rule: ")) (rule.title) }
             }
             (text_list(&notice.facts))
             @if let Some(statement) = &notice.statement {
@@ -383,9 +383,9 @@ fn current_notice(notice: &EnforcementDecisionResponseNotice) -> Markup {
             (text_list(&notice.how_we_decided))
             @if let Some(appeal) = &notice.appeal {
                 p {
-                    "Appeals: " (appeal.email)
+                    (crate::i18n::t("Appeals: ")) (appeal.email)
                     @if let Some(deadline) = &appeal.deadline {
-                        " by " (deadline)
+                        (crate::i18n::t(" by ")) (deadline)
                     }
                 }
             }
@@ -406,7 +406,7 @@ fn notice_section(decision: &EnforcementDecisionResponse) -> Markup {
                 dl class="grid grid-cols-1 gap-4 sm:grid-cols-2" {
                     (field("Status", html! { (notice_status_label(&decision.notice_status.to_string())) }))
                     (field("Channels", html! {
-                        @if channels.is_empty() { "None" } @else { (channels.join(", ")) }
+                        @if channels.is_empty() { (crate::i18n::t("None")) } @else { (channels.join(", ")) }
                     }))
                     @if let Some(locale) = &decision.notice_locale {
                         (field("Locale", html! { (locale) }))
@@ -416,15 +416,15 @@ fn notice_section(decision: &EnforcementDecisionResponse) -> Markup {
                     }
                 }
                 div class="space-y-1" {
-                    p class=(FIELD_LABEL_CLASS) { "Text as sent" }
+                    p class=(FIELD_LABEL_CLASS) { (crate::i18n::t("Text as sent")) }
                     @if let Some(text) = &decision.notice_text {
                         pre class="whitespace-pre-wrap break-words rounded-lg bg-neutral-50 p-4 font-sans text-sm text-neutral-800" data-notice-text="" { (text) }
                     } @else {
-                        p class="text-sm text-neutral-500" { "Nothing was sent yet." }
+                        p class="text-sm text-neutral-500" { (crate::i18n::t("Nothing was sent yet.")) }
                     }
                 }
                 div class="space-y-1" {
-                    p class=(FIELD_LABEL_CLASS) { "What the user sees now" }
+                    p class=(FIELD_LABEL_CLASS) { (crate::i18n::t("What the user sees now")) }
                     (current_notice(&decision.notice))
                 }
             }
@@ -441,25 +441,25 @@ fn evidence_row(
         li class="space-y-1 py-3" data-evidence-message=(item.message_id.as_str()) {
             div class="flex flex-wrap items-baseline gap-x-3 text-xs text-neutral-500" {
                 span { (format_admin_timestamp(&item.timestamp)) }
-                span { "Message " (item.message_id.as_str()) }
+                span { (crate::i18n::t("Message ")) (item.message_id.as_str()) }
                 @if let Some(channel_id) = &item.channel_id {
                     a href={(base) "/messages?channel_id=" (channel_id.as_str()) "&message_id=" (item.message_id.as_str()) "&context_limit=50"}
-                        class="text-blue-600 hover:underline" { "Open in message tools" }
+                        class="text-blue-600 hover:underline" { (crate::i18n::t("Open in message tools")) }
                 }
             }
             @if let Some(content) = &item.content {
                 p class="whitespace-pre-wrap break-words text-sm text-neutral-900" { (content) }
             } @else if restricted {
-                p class="text-sm text-neutral-500" { "Content is not stored for this reason." }
+                p class="text-sm text-neutral-500" { (crate::i18n::t("Content is not stored for this reason.")) }
             } @else {
-                p class="text-sm text-neutral-500" { "Content is hidden. Needs the message:lookup permission." }
+                p class="text-sm text-neutral-500" { (crate::i18n::t("Content is hidden. Needs the message:lookup permission.")) }
             }
             @if let Some(attachments) = &item.attachments {
                 @for attachment in attachments {
-                    p class="text-xs text-neutral-600" { "Attachment: " (attachment.filename) }
+                    p class="text-xs text-neutral-600" { (crate::i18n::t("Attachment: ")) (attachment.filename) }
                 }
             } @else if *item.attachment_count > 0 {
-                p class="text-xs text-neutral-600" { "Attachments: " (*item.attachment_count) }
+                p class="text-xs text-neutral-600" { (crate::i18n::t("Attachments: ")) (*item.attachment_count) }
             }
         }
     }
@@ -470,7 +470,7 @@ fn evidence_section(base: &str, decision: &EnforcementDecisionResponse) -> Marku
     html! {
         (section_card_simple("Evidence", html! {
             @if decision.evidence.is_empty() {
-                p class="text-sm text-neutral-500" { "No messages were recorded." }
+                p class="text-sm text-neutral-500" { (crate::i18n::t("No messages were recorded.")) }
             } @else {
                 ul class="divide-y divide-neutral-100" {
                     @for item in &decision.evidence {
@@ -518,13 +518,13 @@ fn network_blocks_section(decision: &EnforcementDecisionResponse) -> Markup {
                         li {
                             span class="font-mono" { (block.ip) }
                             @if let Some(expires_at) = &block.expires_at {
-                                span class="text-neutral-500" { ", until " (format_admin_timestamp(expires_at)) }
+                                span class="text-neutral-500" { (crate::i18n::t(", until ")) (format_admin_timestamp(expires_at)) }
                             }
                         }
                     }
                 }
                 p class="mt-2 text-xs text-neutral-500" {
-                    "Ending the decision removes these blocks. Deleting the account removes them too."
+                    (crate::i18n::t("Ending the decision removes these blocks. Deleting the account removes them too."))
                 }
             }))
         }
@@ -656,7 +656,7 @@ pub fn enforcement_decision_page(
             Some(decision) => { (decision_detail(config, admin_acls, decision, users, csrf_token)) }
             None => {
                 (section_card_simple("Decision", html! {
-                    p class="text-sm text-neutral-500" { "This decision was not found or could not be loaded." }
+                    p class="text-sm text-neutral-500" { (crate::i18n::t("This decision was not found or could not be loaded.")) }
                 }))
             }
         }
@@ -683,7 +683,7 @@ pub fn decisions_page(
                     (field_label("decision-lookup", "Decision ID"))
                     input type="text" id="decision-lookup" name="id" required inputmode="numeric"
                         class=(FIELD_INPUT_CLASS);
-                    p class=(FIELD_HELP_CLASS) { "The ID from the notice or the appeal email." }
+                    p class=(FIELD_HELP_CLASS) { (crate::i18n::t("The ID from the notice or the appeal email.")) }
                     @if let Some(error) = lookup_error {
                         p class="text-sm text-red-700" { (error) }
                     }
@@ -694,11 +694,11 @@ pub fn decisions_page(
         @if let Some(queue) = review_queue {
             (section_card_simple("Review queue", html! {
                 p class=(FIELD_HELP_CLASS) {
-                    "Automated limits waiting for a person, such as purchase limits after a chargeback. End the limit, or record a warning, suspension or closure on the account, to take it out of the queue."
+                    (crate::i18n::t("Automated limits waiting for a person, such as purchase limits after a chargeback. End the limit, or record a warning, suspension or closure on the account, to take it out of the queue."))
                 }
                 @match queue {
                     Ok(response) => { (review_queue_table(base, &response.decisions)) }
-                    Err(_) => { p class="text-sm text-red-700" { "Failed to load the review queue." } }
+                    Err(_) => { p class="text-sm text-red-700" { (crate::i18n::t("Failed to load the review queue.")) } }
                 }
             }))
         }
@@ -712,7 +712,7 @@ fn review_queue_table(
 ) -> Markup {
     html! {
         @if decisions.is_empty() {
-            p class="text-sm text-neutral-500" { "Nothing is waiting for review." }
+            p class="text-sm text-neutral-500" { (crate::i18n::t("Nothing is waiting for review.")) }
         } @else {
             div class="overflow-x-auto" {
                 table class="min-w-full divide-y divide-neutral-200 text-sm" data-review-queue="" {
@@ -756,7 +756,7 @@ pub fn decisions_table(
 ) -> Markup {
     html! {
         @if decisions.is_empty() {
-            p class="text-sm text-neutral-500" { "No decisions." }
+            p class="text-sm text-neutral-500" { (crate::i18n::t("No decisions.")) }
         } @else {
             div class="overflow-x-auto" {
                 table class="min-w-full divide-y divide-neutral-200 text-sm" data-decisions-table="" {

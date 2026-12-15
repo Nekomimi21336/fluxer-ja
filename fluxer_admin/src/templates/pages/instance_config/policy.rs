@@ -57,18 +57,18 @@ fn single_community_form(
     html! {
         div class="space-y-4" {
             div class="flex flex-wrap items-center gap-2" {
-                h3 class="text-sm font-semibold text-neutral-900" { "Single community" }
+                h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Single community")) }
                 (badge(status.0, status.1))
             }
             @if let Some(guild_id) = policy.single_community_guild_id.as_deref() {
-                p class="break-all text-xs text-neutral-500" { "Community guild ID: " (guild_id) }
+                p class="break-all text-xs text-neutral-500" { (crate::i18n::t("Community guild ID: ")) (guild_id) }
             }
             @if policy.single_community_enabled {
                 p class="text-sm text-neutral-500" {
-                    "This instance funnels every member into a single community. New accounts join \
+                    (crate::i18n::t("This instance funnels every member into a single community. New accounts join \
                      it when they sign up. You can point the mode at another community, add the \
                      accounts that existed before, or turn it off. The community itself is kept \
-                     either way."
+                     either way."))
                 }
                 form method="post" action={(base) "/instance-config?action=update_single_community"} {
                     (config_form.fields())
@@ -93,11 +93,11 @@ fn single_community_form(
                 }
             } @else {
                 p class="text-sm text-neutral-500" {
-                    "Single-community mode is off. To turn it on, enter the ID of an existing community. "
+                    (crate::i18n::t("Single-community mode is off. To turn it on, enter the ID of an existing community. "))
                     @if policy.single_community_guild_id.is_some() {
-                        "Leave the ID blank to reuse the community above."
+                        (crate::i18n::t("Leave the ID blank to reuse the community above."))
                     } @else {
-                        "Before setup is finished, a blank ID creates a new community."
+                        (crate::i18n::t("Before setup is finished, a blank ID creates a new community."))
                     }
                 }
                 form method="post" action={(base) "/instance-config?action=enable_single_community"} {
@@ -124,7 +124,7 @@ fn direct_messages_form(
     let personal_notes_options: &[(&str, &str)] = &[("true", "Enabled"), ("false", "Disabled")];
     html! {
         div class="space-y-4 border-t border-neutral-200 pt-6" {
-            h3 class="text-sm font-semibold text-neutral-900" { "Direct messages, friends and personal notes" }
+            h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Direct messages, friends and personal notes")) }
             form method="post" action={(base) "/instance-config?action=update_policy"} {
                 (config_form.fields())
                 @if policy.direct_messages_locked && !policy.direct_messages_disabled {
@@ -152,19 +152,19 @@ fn direct_messages_form(
                         ))
                     }
                     p class="text-xs text-neutral-500" {
-                        "With direct messages off, people can still be friends and talk in communities. \
+                        (crate::i18n::t("With direct messages off, people can still be friends and talk in communities. \
                          With friend requests off, nobody can send or accept new requests, and \
-                         existing friends stay listed."
+                         existing friends stay listed."))
                     }
                     p class="text-xs text-neutral-500" {
-                        "Personal notes are a private channel where each person can write messages to \
+                        (crate::i18n::t("Personal notes are a private channel where each person can write messages to \
                          themselves. With personal notes off, nobody can open or write in them. Existing \
-                         notes are kept and come back when you turn personal notes on again."
+                         notes are kept and come back when you turn personal notes on again."))
                     }
                     @if policy.direct_messages_locked {
                         p class="text-xs text-neutral-500" {
-                            "Direct messages were turned off before and then back on. Turning them off \
-                             again hides existing conversations until they are turned back on."
+                            (crate::i18n::t("Direct messages were turned off before and then back on. Turning them off \
+                             again hides existing conversations until they are turned back on."))
                         }
                     }
                     (form_actions(html! {
@@ -187,7 +187,7 @@ fn premium_mode_form(
     let everyone_label = format!("Everyone (every member gets {premium_name} limits)");
     html! {
         div class="space-y-4 border-t border-neutral-200 pt-6" {
-            h3 class="text-sm font-semibold text-neutral-900" { "Premium model" }
+            h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Premium model")) }
             form method="post" action={(base) "/instance-config?action=update_policy"} {
                 (config_form.fields())
                 div class="space-y-4" {
@@ -196,13 +196,13 @@ fn premium_mode_form(
                         ("everyone", everyone_label.as_str()),
                     ], policy.premium_mode.as_str()))
                     p class="text-xs text-neutral-500" {
-                        "Limits you have not edited follow the model. Limits you changed under Limit \
-                         Config keep your values in both models."
+                        (crate::i18n::t("Limits you have not edited follow the model. Limits you changed under Limit \
+                         Config keep your values in both models."))
                     }
                     @if billing_enabled && matches!(policy.premium_mode, PremiumMode::Mirror) {
                         p class="text-sm text-amber-700" {
-                            "Billing is enabled. Disable it under Premium & billing before switching \
-                             the premium model to Everyone."
+                            (crate::i18n::t("Billing is enabled. Disable it under Premium & billing before switching \
+                             the premium model to Everyone."))
                         }
                     }
                     (form_actions(html! {
@@ -221,7 +221,7 @@ fn community_creation_form(
 ) -> Markup {
     html! {
         div id="community-creation" class="space-y-4 border-t border-neutral-200 pt-6" {
-            h3 class="text-sm font-semibold text-neutral-900" { "Community creation" }
+            h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Community creation")) }
             form method="post" action={(base) "/instance-config?action=update_policy"} {
                 (config_form.fields())
                 div class="space-y-4" {
@@ -230,11 +230,11 @@ fn community_creation_form(
                         ("false", "Restricted"),
                     ], if policy.guild_create_access { "true" } else { "false" }))
                     p class="text-xs text-neutral-500" {
-                        "When restricted, only admins with the wildcard ACL and users matched by a "
+                        (crate::i18n::t("When restricted, only admins with the wildcard ACL and users matched by a "))
                         a href={(base) "/limit-config"} class="text-blue-600 hover:underline" {
-                            "limit rule"
+                            (crate::i18n::t("limit rule"))
                         }
-                        " that grants Community Creation Access can create communities."
+                        (crate::i18n::t(" that grants Community Creation Access can create communities."))
                     }
                     (form_actions(html! {
                         (submit_button("Save community creation policy"))
@@ -268,19 +268,19 @@ fn services_form(
     if !available.gif && !available.youtube && !available.bluesky {
         return html! {
             div class="space-y-4 border-t border-neutral-200 pt-6" {
-                h3 class="text-sm font-semibold text-neutral-900" { "Optional services" }
+                h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Optional services")) }
                 p class="text-sm text-neutral-500" {
-                    "No optional embed services are available in this environment."
+                    (crate::i18n::t("No optional embed services are available in this environment."))
                 }
             }
         };
     }
     html! {
         div class="space-y-4 border-t border-neutral-200 pt-6" {
-            h3 class="text-sm font-semibold text-neutral-900" { "Optional services" }
+            h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Optional services")) }
             p class="text-sm text-neutral-500" {
-                "Override the environment default for each optional embed service. \
-                 \"Inherit env default\" keeps the value configured for this deployment."
+                (crate::i18n::t("Override the environment default for each optional embed service. \
+                 \"Inherit env default\" keeps the value configured for this deployment."))
             }
             form method="post" action={(base) "/instance-config?action=update_policy"} {
                 (config_form.fields())

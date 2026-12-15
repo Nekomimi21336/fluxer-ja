@@ -100,7 +100,10 @@ async fn login_page(
             &clear_cookie_values(RETURN_TO_COOKIE_NAME, config),
         );
     }
-    let error_msg = query.error.as_deref().map(login_error_message);
+    let error_msg = query
+        .error
+        .as_deref()
+        .map(|code| crate::i18n::t(login_error_message(code)));
     let branding = state.self_hosted_branding().await;
     Html(login::login_page(config, branding.as_ref(), error_msg).into_string()).into_response()
 }

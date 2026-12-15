@@ -19,7 +19,7 @@ pub fn archives_tab(
         div class="space-y-6" {
             div class="flex flex-wrap items-center justify-between gap-3" {
                 h2 class="text-xl font-semibold text-neutral-900" {
-                    (title)
+                    (crate::i18n::t(title))
                 }
                 form method="post"
                     action=(action)
@@ -38,7 +38,7 @@ pub fn archives_tab(
             @if archives.is_empty() {
                 div class="flex flex-col items-center justify-center py-12 text-center" {
                     p class="text-sm font-medium text-neutral-900" {
-                        (empty_message)
+                        (crate::i18n::t(empty_message))
                     }
                 }
             } @else {
@@ -65,13 +65,13 @@ fn archives_table(base: &str, archives: &[Archive]) -> Markup {
                 thead class="bg-neutral-50" {
                     tr {
                         th class="whitespace-nowrap px-4 py-2 text-left text-xs font-medium uppercase tracking-wider text-neutral-700" {
-                            "Requested At"
+                            (crate::i18n::t("Requested At"))
                         }
                         th class="whitespace-nowrap px-4 py-2 text-left text-xs font-medium uppercase tracking-wider text-neutral-700" {
-                            "Status"
+                            (crate::i18n::t("Status"))
                         }
                         th class="whitespace-nowrap px-4 py-2 text-left text-xs font-medium uppercase tracking-wider text-neutral-700" {
-                            "Actions"
+                            (crate::i18n::t("Actions"))
                         }
                     }
                 }
@@ -82,18 +82,18 @@ fn archives_table(base: &str, archives: &[Archive]) -> Markup {
                                 (format_admin_timestamp(&archive.requested_at))
                             }
                             td class="px-4 py-3 text-sm text-neutral-900" {
-                                (status_text(archive))
+                                (crate::i18n::t(status_text(archive)))
                                 " (" (archive.progress_percent) "%)"
                             }
                             td class="px-4 py-3 text-sm" {
                                 @if archive.completed_at.is_some() {
                                     a href={(base) "/archives/download?subject_type=" (archive.subject_type) "&subject_id=" (archive.subject_id) "&archive_id=" (archive.archive_id)}
                                         class="inline-flex items-center rounded-md bg-brand-primary px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-primary-dark" {
-                                        "Download"
+                                        (crate::i18n::t("Download"))
                                     }
                                 } @else {
                                     span class="text-sm text-neutral-500" {
-                                        "Pending"
+                                        (crate::i18n::t("Pending"))
                                     }
                                 }
                             }

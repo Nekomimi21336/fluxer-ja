@@ -87,12 +87,12 @@ fn billing_status(billing: &InstanceBillingResponse, premium_mode: PremiumMode) 
             }
             @if !blockers.is_empty() {
                 p class="text-sm text-neutral-600" {
-                    "Purchases are unavailable because " (blockers.join("; ")) "."
+                    (crate::i18n::t("Purchases are unavailable because ")) (blockers.join("; ")) "."
                 }
             }
             @if billing.billing_active && !billing.stripe_webhook_secret_set {
                 p class="text-sm text-amber-700" {
-                    "Without a webhook secret, Stripe events are rejected, so subscriptions never reach accounts."
+                    (crate::i18n::t("Without a webhook secret, Stripe events are rejected, so subscriptions never reach accounts."))
                 }
             }
         }
@@ -219,7 +219,7 @@ fn checkout_options(billing: &InstanceBillingResponse) -> Markup {
     );
     html! {
         div class="space-y-4" {
-            h4 class="text-sm font-medium text-neutral-900" { "Checkout options" }
+            h4 class="text-sm font-medium text-neutral-900" { (crate::i18n::t("Checkout options")) }
             div class="grid grid-cols-1 gap-4 sm:grid-cols-2" {
                 (tri_state_select(
                     "billing_automatic_tax",
@@ -279,15 +279,15 @@ fn checkout_options(billing: &InstanceBillingResponse) -> Markup {
                 ))
             }
             p class="text-xs text-neutral-500" {
-                "Billing emails and the purchase screen show it. Leave blank to use the environment setting"
+                (crate::i18n::t("Billing emails and the purchase screen show it. Leave blank to use the environment setting"))
                 @if let Some(line) = &billing.effective_seller_line {
-                    ", now \"" (line) "\""
+                    (crate::i18n::t(", now \"")) (line) "\""
                 }
                 "."
             }
             p class="text-xs text-neutral-500" {
-                "Members manage and cancel subscriptions in the Stripe customer portal. It only opens after you save its \
-                 settings once in the Stripe dashboard under Settings, Billing, Customer portal."
+                (crate::i18n::t("Members manage and cancel subscriptions in the Stripe customer portal. It only opens after you save its \
+                 settings once in the Stripe dashboard under Settings, Billing, Customer portal."))
             }
         }
     }
@@ -297,7 +297,7 @@ fn price_cell(name: &str, label: &str, value: Option<&str>) -> Markup {
     html! {
         td class="px-2 py-2" {
             input type="text" name=(name) value=(value.unwrap_or(""))
-                placeholder="price_..." aria-label=(label)
+                placeholder=(crate::i18n::t("price_...")) aria-label=(label)
                 autocomplete="off" spellcheck="false"
                 class=(FORM_INPUT_CLASS);
         }
@@ -316,7 +316,7 @@ fn price_row(currency: &str, set: &BillingPriceSet) -> Markup {
         tr {
             td class="px-2 py-2" {
                 input type="text" name="billing_price_currency" value=(currency)
-                    placeholder="GBP" maxlength="3" aria-label="Currency"
+                    placeholder=(crate::i18n::t("GBP")) maxlength="3" aria-label=(crate::i18n::t("Currency"))
                     autocomplete="off" spellcheck="false"
                     class={(FORM_INPUT_CLASS) " w-24 uppercase"};
             }
@@ -331,17 +331,17 @@ fn price_table(billing: &InstanceBillingResponse) -> Markup {
     let empty = BillingPriceSet::default();
     html! {
         div class="space-y-2" {
-            h4 class="text-sm font-medium text-neutral-900" { "Prices" }
+            h4 class="text-sm font-medium text-neutral-900" { (crate::i18n::t("Prices")) }
             p class="text-xs text-neutral-500" {
-                "One row per currency, using Stripe price IDs from your own account. Monthly and yearly are the \
+                (crate::i18n::t("One row per currency, using Stripe price IDs from your own account. Monthly and yearly are the \
                  subscription prices; the gift prices are one-time prices for buying gifts. Clear a currency to \
-                 remove its row. Leave the table empty to use FLUXER_STRIPE_PRICES."
+                 remove its row. Leave the table empty to use FLUXER_STRIPE_PRICES."))
             }
             div class="overflow-x-auto" {
                 table class="min-w-full text-sm" {
                     thead {
                         tr class="text-left text-xs text-neutral-500" {
-                            th class="px-2 py-1 font-medium" { "Currency" }
+                            th class="px-2 py-1 font-medium" { (crate::i18n::t("Currency")) }
                             @for (_, label) in PRICE_COLUMNS {
                                 th class="px-2 py-1 font-medium" { (label) }
                             }
@@ -422,7 +422,7 @@ pub(crate) fn premium_billing_section(
                 (config_form.fields())
                 div class="space-y-8" {
                     div class="space-y-4" {
-                        h3 class="text-sm font-semibold text-neutral-900" { "Premium tier" }
+                        h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Premium tier")) }
                         div class="grid grid-cols-1 gap-4 sm:grid-cols-2" {
                             (text_input(
                                 "billing_premium_product_name",
@@ -438,20 +438,20 @@ pub(crate) fn premium_billing_section(
                             ))
                         }
                         p class="text-xs text-neutral-500" {
-                            "Clients show this name wherever the premium tier is mentioned. Clear it to use the default. \
+                            (crate::i18n::t("Clients show this name wherever the premium tier is mentioned. Clear it to use the default. \
                              The info URL is an optional page about the tier. The premium page and the premium badge on \
-                             profiles link to it. The comparison chart on the premium page comes from your limit settings."
+                             profiles link to it. The comparison chart on the premium page comes from your limit settings."))
                         }
                         @if matches!(premium_mode, PremiumMode::Everyone) {
                             p class="text-sm text-amber-700" {
-                                "The premium model is Everyone, so every member already has premium limits and clients hide \
-                                 premium. Switch the premium model to Mirror to sell subscriptions or redeem gift codes."
+                                (crate::i18n::t("The premium model is Everyone, so every member already has premium limits and clients hide \
+                                 premium. Switch the premium model to Mirror to sell subscriptions or redeem gift codes."))
                             }
                         }
                     }
 
                     div class="space-y-4 border-t border-neutral-200 pt-6" {
-                        h3 class="text-sm font-semibold text-neutral-900" { "Stripe" }
+                        h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Stripe")) }
                         (billing_status(billing, premium_mode))
                         div class="grid grid-cols-1 gap-4 sm:grid-cols-2" {
                             (tri_state_select(
@@ -497,7 +497,7 @@ pub(crate) fn premium_billing_section(
                     }
 
                     div class="space-y-4 border-t border-neutral-200 pt-6" {
-                        h3 class="text-sm font-semibold text-neutral-900" { "Catalog" }
+                        h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Catalog")) }
                         div class="grid grid-cols-1 gap-4 sm:grid-cols-2" {
                             (text_input(
                                 "billing_default_currency",
@@ -507,11 +507,11 @@ pub(crate) fn premium_billing_section(
                             ))
                         }
                         p class="text-xs text-neutral-500" {
-                            "Used when a buyer's country has no mapping below. Leave blank to use the environment setting"
+                            (crate::i18n::t("Used when a buyer's country has no mapping below. Leave blank to use the environment setting"))
                             @if let Some(currency) = &billing.effective_default_currency {
-                                ", now " (currency)
+                                (crate::i18n::t(", now ")) (currency)
                             }
-                            ", or the first currency in the table."
+                            (crate::i18n::t(", or the first currency in the table."))
                         }
                         div class="grid grid-cols-1 gap-4 sm:grid-cols-2" {
                             (text_input(
@@ -522,8 +522,8 @@ pub(crate) fn premium_billing_section(
                             ))
                         }
                         p class="text-xs text-neutral-500" {
-                            "How many gifts of one length a buyer can get in one checkout, from 1 to 99. \
-                             1 hides the quantity choice. Leave blank to use the environment setting, now "
+                            (crate::i18n::t("How many gifts of one length a buyer can get in one checkout, from 1 to 99. \
+                             1 hides the quantity choice. Leave blank to use the environment setting, now "))
                             (billing.effective_gift_max_quantity) "."
                         }
                         (price_table(billing))
@@ -538,7 +538,7 @@ pub(crate) fn premium_billing_section(
                                     false,
                                 ))
                                 p class="text-xs text-neutral-500" {
-                                    "One COUNTRY=CURRENCY per line, using 2-letter country codes. Each currency needs a row in the table."
+                                    (crate::i18n::t("One COUNTRY=CURRENCY per line, using 2-letter country codes. Each currency needs a row in the table."))
                                 }
                             }
                             div class="space-y-2" {
@@ -551,8 +551,8 @@ pub(crate) fn premium_billing_section(
                                     false,
                                 ))
                                 p class="text-xs text-neutral-500" {
-                                    "Older price IDs that existing subscribers may still be on, one SLOT_CURRENCY=price ID per line. \
-                                     Repeat a slot for several IDs. Slots are monthly, yearly, gift_1_month, gift_6_month and gift_1_year."
+                                    (crate::i18n::t("Older price IDs that existing subscribers may still be on, one SLOT_CURRENCY=price ID per line. \
+                                     Repeat a slot for several IDs. Slots are monthly, yearly, gift_1_month, gift_6_month and gift_1_year."))
                                 }
                             }
                         }
@@ -569,8 +569,8 @@ pub(crate) fn premium_billing_section(
                                 false,
                             ))
                             p class="text-xs text-neutral-500" {
-                                "Stripe payment method types for subscription checkout, one CURRENCY=type,type per line. \
-                                 Currencies without a line use the methods Stripe picks."
+                                (crate::i18n::t("Stripe payment method types for subscription checkout, one CURRENCY=type,type per line. \
+                                 Currencies without a line use the methods Stripe picks."))
                             }
                         }
                         div class="space-y-2" {
@@ -583,8 +583,8 @@ pub(crate) fn premium_billing_section(
                                 false,
                             ))
                             p class="text-xs text-neutral-500" {
-                                "Short text above the pay button, one KEY=text per line. A key is a 2-letter country code \
-                                 or * for every country. Add .subscription or .payment to show it only for one kind of purchase."
+                                (crate::i18n::t("Short text above the pay button, one KEY=text per line. A key is a 2-letter country code \
+                                 or * for every country. Add .subscription or .payment to show it only for one kind of purchase."))
                             }
                         }
                     }

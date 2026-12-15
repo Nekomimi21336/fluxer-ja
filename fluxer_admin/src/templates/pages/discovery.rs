@@ -31,14 +31,14 @@ fn tabs_bar(base: &str, tab: &str, pending_count: usize, listed_count: usize) ->
             div class="flex gap-2" {
                 a href={(base) "/discovery?tab=pending"}
                     class={(base_class) " " (if tab == "pending" { active } else { inactive })} {
-                    "Pending Applications"
+                    (crate::i18n::t("Pending Applications"))
                     @if tab == "pending" {
                         " (" (pending_count) ")"
                     }
                 }
                 a href={(base) "/discovery?tab=listed"}
                     class={(base_class) " " (if tab == "listed" { active } else { inactive })} {
-                    "Listed Guilds"
+                    (crate::i18n::t("Listed Guilds"))
                     @if tab == "listed" {
                         " (" (listed_count) ")"
                     }
@@ -94,7 +94,7 @@ fn nsfw_badge(level: Option<i32>) -> Markup {
 fn tag_list(tags: &[String]) -> Markup {
     html! {
         @if tags.is_empty() {
-            p class="text-sm text-neutral-500" { "No tags" }
+            p class="text-sm text-neutral-500" { (crate::i18n::t("No tags")) }
         } @else {
             div class="flex flex-wrap gap-1.5" {
                 @for tag in tags {
@@ -141,21 +141,21 @@ fn guild_card(config: &AdminConfig, base: &str, guild: &DiscoveryGuild, actions:
                         }
                         @if guild.guild_nsfw && !config.self_hosted {
                             p class="text-sm text-amber-700" {
-                                "Not shown in Explore, because \"Mature content\" is on."
+                                (crate::i18n::t("Not shown in Explore, because \"Mature content\" is on."))
                             }
                         }
                         p class="text-sm text-neutral-500 break-all" {
-                            "ID: "
+                            (crate::i18n::t("ID: "))
                             a href={(base) "/guilds/" (guild.guild_id)}
                                 class="hover:text-blue-600 hover:underline" {
                                 (guild.guild_id)
                             }
                         }
                         p class="text-sm text-neutral-500" {
-                            "Members: " (guild.guild_member_count)
+                            (crate::i18n::t("Members: ")) (guild.guild_member_count)
                         }
                         p class="text-sm text-neutral-500" {
-                            "Owner: "
+                            (crate::i18n::t("Owner: "))
                             a href={(base) "/users/" (guild.guild_owner_id)}
                                 class="hover:text-blue-600 hover:underline" {
                                 (owner)
@@ -165,30 +165,30 @@ fn guild_card(config: &AdminConfig, base: &str, guild: &DiscoveryGuild, actions:
                 }
                 div class="grid grid-cols-1 gap-4 sm:grid-cols-2" {
                     div class="sm:col-span-2" {
-                        p class="text-xs text-neutral-500 mb-1 uppercase" { "Description" }
+                        p class="text-xs text-neutral-500 mb-1 uppercase" { (crate::i18n::t("Description")) }
                         p class="whitespace-pre-wrap break-words text-neutral-900 text-sm" {
                             (guild.description)
                         }
                     }
                     div {
-                        p class="text-xs text-neutral-500 mb-1 uppercase" { "Category" }
+                        p class="text-xs text-neutral-500 mb-1 uppercase" { (crate::i18n::t("Category")) }
                         p class="text-sm" { (category_label(guild.category_type)) }
                     }
                     div {
-                        p class="text-xs text-neutral-500 mb-1 uppercase" { "Primary Language" }
+                        p class="text-xs text-neutral-500 mb-1 uppercase" { (crate::i18n::t("Primary Language")) }
                         p class="text-sm" { (guild.primary_language.as_deref().unwrap_or("Unspecified")) }
                     }
                     div class="sm:col-span-2" {
-                        p class="text-xs text-neutral-500 mb-1 uppercase" { "Tags" }
+                        p class="text-xs text-neutral-500 mb-1 uppercase" { (crate::i18n::t("Tags")) }
                         (tag_list(&guild.custom_tags))
                     }
                     div {
-                        p class="text-xs text-neutral-500 mb-1 uppercase" { "Applied" }
+                        p class="text-xs text-neutral-500 mb-1 uppercase" { (crate::i18n::t("Applied")) }
                         p class="text-sm" { (format_admin_timestamp(&guild.applied_at)) }
                     }
                     @if let Some(approved_at) = &guild.approved_at {
                         div {
-                            p class="text-xs text-neutral-500 mb-1 uppercase" { "Approved" }
+                            p class="text-xs text-neutral-500 mb-1 uppercase" { (crate::i18n::t("Approved")) }
                             p class="text-sm" { (format_admin_timestamp(approved_at)) }
                         }
                     }
@@ -221,7 +221,7 @@ fn pending_card(
                         button type="submit"
                             class="inline-flex items-center justify-center gap-2 font-medium \
                                    rounded-lg bg-neutral-900 text-white px-3 py-1.5 text-sm" {
-                            "Approve"
+                            (crate::i18n::t("Approve"))
                         }
                     }
                     form method="post" action={(base) "/discovery/reject"}
@@ -229,13 +229,13 @@ fn pending_card(
                         (csrf_input(csrf_token))
                         input type="hidden" name="guild_id" value=(&app.guild_id);
                         input type="text" name="reason" required minlength="1" maxlength="500"
-                            placeholder="Rejection reason (required)"
+                            placeholder=(crate::i18n::t("Rejection reason (required)"))
                             class="flex-1 rounded-md border border-neutral-300 px-3 py-1.5 \
                                    text-sm focus:border-neutral-500 focus:outline-none";
                         button type="submit"
                             class="inline-flex items-center justify-center gap-2 font-medium \
                                    rounded-lg bg-red-600 text-white px-3 py-1.5 text-sm" {
-                            "Reject"
+                            (crate::i18n::t("Reject"))
                         }
                     }
                 }
@@ -262,13 +262,13 @@ fn listed_card(
                     (csrf_input(csrf_token))
                     input type="hidden" name="guild_id" value=(&guild.guild_id);
                     input type="text" name="reason" required minlength="1" maxlength="500"
-                        placeholder="Removal reason (required)"
+                        placeholder=(crate::i18n::t("Removal reason (required)"))
                         class="flex-1 rounded-md border border-neutral-300 px-3 py-1.5 \
                                text-sm focus:border-neutral-500 focus:outline-none";
                     button type="submit"
                         class="inline-flex items-center justify-center gap-2 font-medium \
                                rounded-lg bg-red-600 text-white px-3 py-1.5 text-sm" {
-                        "Remove from Explore"
+                        (crate::i18n::t("Remove from Explore"))
                     }
                 }
             }
@@ -280,8 +280,8 @@ fn discovery_disabled_page(config: &AdminConfig, auth: &AuthContext) -> Markup {
     let content = html! {
         (page_header("Explore", None))
         div class="rounded-lg border border-neutral-200 bg-white p-6 text-sm text-neutral-500" {
-            "Explore is turned off on this instance. Set FLUXER_DISCOVERY_ENABLED to true to \
-             review applications."
+            (crate::i18n::t("Explore is turned off on this instance. Set FLUXER_DISCOVERY_ENABLED to true to \
+             review applications."))
         }
     };
     admin_layout(config, auth, "Explore", "discovery", None, content)
@@ -319,12 +319,12 @@ pub fn discovery_page(
 
         @if tab == "pending" && !can_review {
             div class="rounded-lg border border-neutral-200 bg-white p-6 text-sm text-neutral-500" {
-                "You do not have permission to review applications to Explore."
+                (crate::i18n::t("You do not have permission to review applications to Explore."))
             }
         } @else if load_error.is_some() {
         } @else if tab == "listed" && !can_remove {
             div class="rounded-lg border border-neutral-200 bg-white p-6 text-sm text-neutral-500" {
-                "You do not have permission to manage guilds listed in Explore."
+                (crate::i18n::t("You do not have permission to manage guilds listed in Explore."))
             }
         } @else if tab == "pending" {
             @if let Some(apps) = pending {

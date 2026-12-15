@@ -58,15 +58,15 @@ pub fn relationships_tab(
             (card_with_header("Relationships", html! {
                 div class="space-y-2" {
                     p class="text-sm text-neutral-500" {
-                        (total) " total \u{2014} "
-                        (data.friends.len()) " friend(s), "
-                        (data.incoming_requests.len()) " incoming, "
-                        (data.outgoing_requests.len()) " outgoing, "
-                        (data.blocked.len()) " blocked."
+                        (total) (crate::i18n::t(" total \u{2014} "))
+                        (data.friends.len()) (crate::i18n::t(" friend(s), "))
+                        (data.incoming_requests.len()) (crate::i18n::t(" incoming, "))
+                        (data.outgoing_requests.len()) (crate::i18n::t(" outgoing, "))
+                        (data.blocked.len()) (crate::i18n::t(" blocked."))
                     }
                     @if !can_mutate {
                         p class="text-sm italic text-neutral-500" {
-                            "Read-only \u{2014} USER_REMOVE_RELATIONSHIP permission required."
+                            (crate::i18n::t("Read-only \u{2014} USER_REMOVE_RELATIONSHIP permission required."))
                         }
                     }
                 }
@@ -110,13 +110,13 @@ fn category_section(
                                 button type="submit"
                                     class="inline-flex items-center rounded-md bg-red-600 px-3 \
                                            py-1.5 text-sm font-medium text-white hover:bg-red-700" {
-                                    "Remove all " (entries.len())
+                                    (crate::i18n::t("Remove all ")) (entries.len())
                                 }
                             }
                         }
                     }
                     @if entries.is_empty() {
-                        p class="text-sm text-neutral-500" { "None" }
+                        p class="text-sm text-neutral-500" { (crate::i18n::t("None")) }
                     } @else {
                         div class="space-y-2" {
                             @for entry in entries {
@@ -172,12 +172,12 @@ fn relationship_row(
                     }
                     @if let Some(ref nick) = entry.nickname {
                         p class="truncate text-xs text-neutral-500" {
-                            "Nickname: " (nick)
+                            (crate::i18n::t("Nickname: ")) (nick)
                         }
                     }
                     @if let Some(ref since) = entry.since {
                         p class="text-xs text-neutral-500" {
-                            "Since: " (format_admin_timestamp(since))
+                            (crate::i18n::t("Since: ")) (format_admin_timestamp(since))
                         }
                     }
                 }

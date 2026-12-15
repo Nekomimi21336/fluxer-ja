@@ -52,10 +52,10 @@ pub(super) fn domain_migration_section(
                 (config_form.fields())
                 div class="space-y-6" {
                     div class="flex flex-wrap items-center gap-2" {
-                        h3 class="text-sm font-semibold text-neutral-900" { "Master switch" }
+                        h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Master switch")) }
                         (badge(status.0, status.1))
                         span class="text-xs text-neutral-500" {
-                            "Config version " (domain_migration.config_version)
+                            (crate::i18n::t("Config version ")) (domain_migration.config_version)
                         }
                     }
                     (Checkbox {
@@ -66,12 +66,12 @@ pub(super) fn domain_migration_section(
                         enabled: true,
                     }.render())
                     p class="text-xs text-neutral-500" {
-                        "Off is the safe state and the kill switch. With this unchecked no client \
+                        (crate::i18n::t("Off is the safe state and the kill switch. With this unchecked no client \
                          starts a migration and clients that already migrated stop forwarding the \
-                         legacy origin, so the rollout and targeting fields below have no effect at all."
+                         legacy origin, so the rollout and targeting fields below have no effect at all."))
                     }
 
-                    h3 class="text-sm font-semibold text-neutral-900" { "Installed apps" }
+                    h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Installed apps")) }
                     (Checkbox {
                         name: "domain_migration_standalone_forwarding",
                         value: "true",
@@ -80,13 +80,13 @@ pub(super) fn domain_migration_section(
                         enabled: true,
                     }.render())
                     p class="text-xs text-neutral-500" {
-                        "Leave this off until the manifest scope extension and the association file \
+                        (crate::i18n::t("Leave this off until the manifest scope extension and the association file \
                          are live and verified. While it is off, installed Chromium desktop apps copy \
                          their data across but stay on the legacy origin and offer to install the new \
-                         app. Installed mobile and Safari apps never forward either way."
+                         app. Installed mobile and Safari apps never forward either way."))
                     }
 
-                    h3 class="text-sm font-semibold text-neutral-900" { "Rollout" }
+                    h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Rollout")) }
                     (NumberField {
                         name: "domain_migration_rollout_basis_points",
                         label: "Rollout (basis points)",
@@ -119,9 +119,9 @@ pub(super) fn domain_migration_section(
                             DOMAIN_MIGRATION_DEFAULT_SALT,
                         ))
                         p class="text-xs text-neutral-500" {
-                            "Seeds the bucketing hash for users and devices. Changing it reshuffles \
+                            (crate::i18n::t("Seeds the bucketing hash for users and devices. Changing it reshuffles \
                              which users and devices fall inside the percentages above. Leave it \
-                             alone to keep the current cohort stable."
+                             alone to keep the current cohort stable."))
                         }
                     }
                     (targeted_ids_field(
@@ -148,8 +148,8 @@ pub(super) fn domain_migration_section(
                             enabled: true,
                         }.render())
                         p class="text-xs text-neutral-500" {
-                            "Includes every account with active premium perks, regardless of the \
-                             percentage above. The never-on list still wins."
+                            (crate::i18n::t("Includes every account with active premium perks, regardless of the \
+                             percentage above. The never-on list still wins."))
                         }
                     }
                     (targeted_ids_field(
@@ -212,10 +212,10 @@ pub(super) fn voice_p2p_section(
                 (config_form.fields())
                 div class="space-y-6" {
                     div class="flex flex-wrap items-center gap-2" {
-                        h3 class="text-sm font-semibold text-neutral-900" { "Master switch" }
+                        h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Master switch")) }
                         (badge(status.0, status.1))
                         span class="text-xs text-neutral-500" {
-                            "Config version " (voice_p2p.config_version)
+                            (crate::i18n::t("Config version ")) (voice_p2p.config_version)
                         }
                     }
                     (Checkbox {
@@ -226,15 +226,15 @@ pub(super) fn voice_p2p_section(
                         enabled: true,
                     }.render())
                     p class="text-xs text-neutral-500" {
-                        "Off is the safe state and the kill switch. With this unchecked every new \
+                        (crate::i18n::t("Off is the safe state and the kill switch. With this unchecked every new \
                          call uses the voice servers and a running peer-to-peer call accepts no \
                          new joins, so the rollout and targeting fields below have no effect at \
                          all. While it is on, the fields below select who can start a \
                          peer-to-peer call, and anyone who agrees to a direct connection can \
-                         join one."
+                         join one."))
                     }
 
-                    h3 class="text-sm font-semibold text-neutral-900" { "Call size" }
+                    h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Call size")) }
                     (NumberField {
                         name: "voice_p2p_max_participants",
                         label: "Maximum participants",
@@ -246,7 +246,7 @@ pub(super) fn voice_p2p_section(
                         placeholder: None,
                     }.render())
 
-                    h3 class="text-sm font-semibold text-neutral-900" { "Rollout" }
+                    h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Rollout")) }
                     (NumberField {
                         name: "voice_p2p_rollout_basis_points",
                         label: "Rollout (basis points)",
@@ -269,9 +269,9 @@ pub(super) fn voice_p2p_section(
                             VOICE_P2P_DEFAULT_SALT,
                         ))
                         p class="text-xs text-neutral-500" {
-                            "Seeds the bucketing hash. Changing it reshuffles which users fall \
+                            (crate::i18n::t("Seeds the bucketing hash. Changing it reshuffles which users fall \
                              inside the percentage above. Leave it alone to keep the current \
-                             cohort stable."
+                             cohort stable."))
                         }
                     }
                     (targeted_ids_field(
@@ -298,8 +298,8 @@ pub(super) fn voice_p2p_section(
                             enabled: true,
                         }.render())
                         p class="text-xs text-neutral-500" {
-                            "Includes every account with active premium perks, regardless of the \
-                             percentage above. The never-on list still wins."
+                            (crate::i18n::t("Includes every account with active premium perks, regardless of the \
+                             percentage above. The never-on list still wins."))
                         }
                     }
                     (targeted_ids_field(

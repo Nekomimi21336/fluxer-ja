@@ -27,7 +27,7 @@ fn reindex_button(base: &str, csrf_token: &str, title: &str, index_type: &str) -
                        bg-neutral-50 text-neutral-700 hover:text-neutral-900 \
                        border border-neutral-300 hover:border-neutral-400 \
                        px-4 py-2 text-sm" {
-                "Reindex " (title)
+                (crate::i18n::t("Reindex ")) (title)
             }
         }
     }
@@ -40,7 +40,7 @@ fn disabled_reindex_button(title: &str) -> Markup {
                    font-medium rounded-lg bg-neutral-50 text-neutral-400 \
                    border border-neutral-200 px-4 py-2 text-sm \
                    cursor-not-allowed opacity-50" {
-            "Reindex " (title)
+            (crate::i18n::t("Reindex ")) (title)
         }
     }
 }
@@ -50,12 +50,12 @@ fn reindex_everything(base: &str, csrf_token: &str) -> Markup {
         "Reindex everything",
         html! {
             p class="text-sm text-neutral-500 mb-3" {
-                "Rebuilds every index on this page, the members and threads of every guild, \
+                (crate::i18n::t("Rebuilds every index on this page, the members and threads of every guild, \
                  and the messages in every channel and DM, one at a time. Search shows \
-                 partial results until it finishes, which can take hours on a large instance."
+                 partial results until it finishes, which can take hours on a large instance."))
             }
             form method="post" action={(base) "/search-index?action=reindex"} class="w-fit"
-                onsubmit="return confirm('Rebuild every search index? Search shows partial results until it finishes.')" {
+                onsubmit=(crate::i18n::t("return confirm('Rebuild every search index? Search shows partial results until it finishes.')")) {
                 (csrf_input(csrf_token))
                 input type="hidden" name="index_type" value="all";
                 (submit_button("Reindex everything"))
@@ -75,21 +75,21 @@ fn reindex_controls(base: &str, csrf_token: &str) -> Markup {
                 (reindex_button(base, csrf_token, "Audit Logs", "audit_logs"))
 
                 h3 class="text-sm font-semibold text-neutral-900 mt-6" {
-                    "Explore index"
+                    (crate::i18n::t("Explore index"))
                 }
                 p class="text-sm text-neutral-500 mb-3" {
-                    "Rebuilds the Explore search index for all guilds listed in Explore. \
+                    (crate::i18n::t("Rebuilds the Explore search index for all guilds listed in Explore. \
                      This syncs guild metadata, descriptions, categories, \
-                     and online counts."
+                     and online counts."))
                 }
                 (reindex_button(base, csrf_token, "Explore index", "discovery"))
 
                 h3 class="text-sm font-semibold text-neutral-900 mt-6" {
-                    "Guild-specific Search Indexes"
+                    (crate::i18n::t("Guild-specific Search Indexes"))
                 }
                 p class="text-sm text-neutral-500 mb-3" {
-                    "These indexes require a guild ID and can only be triggered from \
-                     the guild detail page."
+                    (crate::i18n::t("These indexes require a guild ID and can only be triggered from \
+                     the guild detail page."))
                 }
                 (disabled_reindex_button("Channel Messages"))
             }
@@ -143,17 +143,17 @@ fn status_section(base: &str, rs: &RefreshStatus) -> Markup {
             div class="space-y-3" {
                 div class="flex items-center justify-between" {
                     p class="text-sm text-neutral-700" {
-                        "Status: " (format_status_label(status_str))
+                        (crate::i18n::t("Status: ")) (format_status_label(status_str))
                     }
                     a href={(base) "/search-index"}
                         class="text-brand-primary text-sm hover:underline" {
-                        "Clear"
+                        (crate::i18n::t("Clear"))
                     }
                 }
 
                 @if status_str == "not_found" {
                     p class="text-sm text-neutral-700" {
-                        "Preparing job... check back in a moment."
+                        (crate::i18n::t("Preparing job... check back in a moment."))
                     }
                 }
 
@@ -180,19 +180,19 @@ fn status_section(base: &str, rs: &RefreshStatus) -> Markup {
                 @if status_str == "completed" {
                     @if let (Some(idx), Some(tot)) = (rs.indexed, rs.total) {
                         p class="text-sm text-neutral-700" {
-                            "Indexed " (idx) " / " (tot) " " (noun_for(tot, "item", "items"))
+                            (crate::i18n::t("Indexed ")) (idx) " / " (tot) " " (noun_for(tot, "item", "items"))
                         }
                     }
                 }
 
                 @if let Some(sa) = rs.started_at {
                     p class="text-xs text-neutral-500" {
-                        "Started " (sa)
+                        (crate::i18n::t("Started ")) (sa)
                     }
                 }
                 @if let Some(ca) = rs.completed_at {
                     p class="text-xs text-neutral-500" {
-                        "Completed " (ca)
+                        (crate::i18n::t("Completed ")) (ca)
                     }
                 }
                 @if let Some(err) = rs.error {
@@ -201,7 +201,7 @@ fn status_section(base: &str, rs: &RefreshStatus) -> Markup {
 
                 a href={(base) "/search-index"}
                     class="text-sm text-blue-600 hover:underline" {
-                    "View job " (rs.job_id)
+                    (crate::i18n::t("View job ")) (rs.job_id)
                 }
             }
         },

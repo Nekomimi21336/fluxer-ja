@@ -6,6 +6,7 @@ pub mod admin_hints;
 pub mod api;
 pub mod config;
 pub mod fonts;
+pub mod i18n;
 pub mod middleware;
 pub mod oauth2;
 pub mod routes;

@@ -83,7 +83,7 @@ const MESSAGE_BROWSE_SCRIPT: &str = r#"
     var statusEl = root.querySelector('[data-browse-status]');
     var anchorEl = root.querySelector('[data-message-anchor-status]');
     if (anchorEl instanceof HTMLElement && focusMessageId) {
-      anchorEl.textContent = 'Jump to anchor ' + focusMessageId;
+      anchorEl.textContent = window.__fluxerAdminT('Jump to anchor ') + focusMessageId;
       anchorEl.classList.remove('text-neutral-400');
       anchorEl.classList.add('cursor-pointer', 'text-blue-600', 'hover:underline');
       anchorEl.setAttribute('role', 'button');
@@ -108,7 +108,7 @@ const MESSAGE_BROWSE_SCRIPT: &str = r#"
         if (loadingNewer || !hasNewer || !newestMessageId || Date.now() < newerCooldownUntil) return;
         loadingNewer = true;
       }
-      setStatus(statusEl, older ? 'Loading older messages...' : 'Loading newer messages...', false);
+      setStatus(statusEl, older ? window.__fluxerAdminT('Loading older messages...') : window.__fluxerAdminT('Loading newer messages...'), false);
       var prevScrollHeight = scrollContainer.scrollHeight;
       var prevScrollTop = scrollContainer.scrollTop;
       try {
@@ -154,7 +154,7 @@ const MESSAGE_BROWSE_SCRIPT: &str = r#"
         });
       } catch (err) {
         console.error('[messages] browse fragment failed:', err);
-        setStatus(statusEl, older ? 'Could not load older messages. Retrying shortly...' : 'Could not load newer messages. Retrying shortly...', true);
+        setStatus(statusEl, older ? window.__fluxerAdminT('Could not load older messages. Retrying shortly...') : window.__fluxerAdminT('Could not load newer messages. Retrying shortly...'), true);
         if (older) {
           cooldownUntil = Date.now() + RETRY_BACKOFF_MS;
           loading = false;
@@ -335,13 +335,13 @@ fn browse_result_card(
                         "Search messages", "browse-search-query", false, None, None,
                         html! {
                             input type="text" id="browse-search-query" name="search"
-                                placeholder="Search message content..."
+                                placeholder=(crate::i18n::t("Search message content..."))
                                 class=(FORM_INPUT_CLASS);
                         },
                     ))
                 }
                 button type="submit" class="inline-flex h-8 items-center justify-center rounded-md border border-neutral-300 bg-white px-3 font-medium text-neutral-700 text-sm hover:bg-neutral-50" {
-                    "Search"
+                    (crate::i18n::t("Search"))
                 }
             }
         }
@@ -378,12 +378,12 @@ fn search_result_card(
     card(html! {
         (result_heading(config, result, channel_id, &title))
         p class="mb-4 text-neutral-500 text-sm" {
-            (total) " result" @if total != 1 { "s" }
+            (total) (crate::i18n::t(" result")) @if total != 1 { (crate::i18n::t("s")) }
         }
         div class="mb-4" {
             a href={(config.base_path) "/messages?channel_id=" (channel_id)}
                 class="inline-flex h-8 items-center rounded-md border border-neutral-300 bg-white px-3 font-medium text-neutral-700 text-sm hover:bg-neutral-50" {
-                "Back to Browse"
+                (crate::i18n::t("Back to Browse"))
             }
         }
         @if messages.is_empty() {
@@ -415,7 +415,7 @@ fn lookup_result_card(
     let message_id = result.get("message_id").and_then(Value::as_str);
     card(html! {
         @if channel_id.is_empty() {
-            h3 class="mb-4 text-base font-semibold text-neutral-900" { "Lookup Result" }
+            h3 class="mb-4 text-base font-semibold text-neutral-900" { (crate::i18n::t("Lookup Result")) }
         } @else {
             (result_heading(config, result, channel_id, "Lookup Result: "))
         }
@@ -514,7 +514,7 @@ fn result_heading(config: &AdminConfig, result: &Value, channel_id: &str, prefix
             }
             @if let (Some(gid), Some(gname)) = (guild_id, guild_name) {
                 " "
-                span class="text-neutral-400" { "in" }
+                span class="text-neutral-400" { (crate::i18n::t("in")) }
                 " "
                 a href={(config.base_path) "/guilds/" (gid)}
                     class="text-blue-600 hover:underline" { (gname) }
@@ -546,7 +546,7 @@ fn browse_channel_form(config: &AdminConfig, csrf_token: &str, prefill: Option<&
     let base = &config.base_path;
     card(html! {
         h3 class="mb-4 text-base font-semibold text-neutral-900" {
-            "Browse Channel"
+            (crate::i18n::t("Browse Channel"))
         }
         form method="post" action={(base) "/messages?action=browse"} {
             (csrf_input(csrf_token))
@@ -572,7 +572,7 @@ fn lookup_message_form(config: &AdminConfig, csrf_token: &str, prefill: Option<&
     let base = &config.base_path;
     card(html! {
         h3 class="mb-4 text-base font-semibold text-neutral-900" {
-            "Lookup Message"
+            (crate::i18n::t("Lookup Message"))
         }
         form method="post" action={(base) "/messages?action=lookup"} {
             (csrf_input(csrf_token))
@@ -615,7 +615,7 @@ fn lookup_by_attachment_form(config: &AdminConfig, csrf_token: &str) -> Markup {
     let base = &config.base_path;
     card(html! {
         h3 class="mb-4 text-base font-semibold text-neutral-900" {
-            "Lookup Message by Attachment"
+            (crate::i18n::t("Lookup Message by Attachment"))
         }
         form method="post" action={(base) "/messages?action=lookup-by-attachment"} {
             (csrf_input(csrf_token))
@@ -641,7 +641,7 @@ fn lookup_by_attachment_form(config: &AdminConfig, csrf_token: &str) -> Markup {
                     "Filename", "lookup-by-attachment-filename", true, None, None,
                     html! {
                         input type="text" id="lookup-by-attachment-filename"
-                            name="filename" placeholder="image.png" required
+                            name="filename" placeholder=(crate::i18n::t("image.png")) required
                             class=(FORM_INPUT_CLASS);
                     },
                 ))
@@ -665,12 +665,12 @@ fn lookup_by_attachment_form(config: &AdminConfig, csrf_token: &str) -> Markup {
 fn delete_message_form(config: &AdminConfig, csrf_token: &str) -> Markup {
     let base = &config.base_path;
     card(html! {
-        h3 class="mb-4 text-base font-semibold text-neutral-900" { "Delete message" }
+        h3 class="mb-4 text-base font-semibold text-neutral-900" { (crate::i18n::t("Delete message")) }
         form id="delete-message-form" method="post" action={(base) "/messages?action=delete"} {
             (csrf_input(csrf_token))
             div class="flex flex-col gap-4" {
                 p class="text-neutral-600 text-sm" {
-                    "For a message that broke a rule, use Take action instead, so a decision records the removal and the user is told."
+                    (crate::i18n::t("For a message that broke a rule, use Take action instead, so a decision records the removal and the user is told."))
                 }
                 (form_field_group(
                     "Channel ID", "delete-message-channel-id", true, None, None,
@@ -692,9 +692,9 @@ fn delete_message_form(config: &AdminConfig, csrf_token: &str) -> Markup {
                     "Basis", "delete-message-basis", true, None, None,
                     html! {
                         select id="delete-message-basis" name="basis" required class=(FORM_INPUT_CLASS) {
-                            option value="" disabled selected { "Choose a basis" }
-                            option value="holder_request" { "The account holder asked" }
-                            option value="housekeeping" { "Housekeeping" }
+                            option value="" disabled selected { (crate::i18n::t("Choose a basis")) }
+                            option value="holder_request" { (crate::i18n::t("The account holder asked")) }
+                            option value="housekeeping" { (crate::i18n::t("Housekeeping")) }
                         }
                     },
                 ))

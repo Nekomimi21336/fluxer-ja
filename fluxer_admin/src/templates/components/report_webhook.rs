@@ -58,7 +58,7 @@ pub fn reported_webhook<'a>(
 ) -> Option<ReportedWebhook<'a>> {
     let id = report.reported_webhook_id.as_deref()?;
     let name = non_blank(report.reported_webhook_name.as_deref())
-        .map_or_else(|| format!("Webhook {id}"), str::to_owned);
+        .map_or_else(|| crate::trf!("Webhook {}", id), str::to_owned);
     let configured_name = non_blank(report.reported_webhook_default_name.as_deref())
         .filter(|configured| *configured != name);
     let channel_id = non_blank(report.reported_webhook_channel_id.as_deref());
@@ -133,7 +133,7 @@ fn webhook_creator<'a>(
         (Some(display), Some(tag)) => format!("{display} ({tag})"),
         (_, Some(tag)) => tag,
         (Some(display), None) => display.to_owned(),
-        (None, None) => format!("User {id}"),
+        (None, None) => crate::trf!("User {}", id),
     };
     Some(WebhookCreator {
         id,
@@ -156,7 +156,7 @@ fn webhook_creator<'a>(
 pub fn webhook_identity(webhook: &ReportedWebhook<'_>) -> Markup {
     html! {
         span class="inline-flex min-w-0 items-center gap-2" data-report-webhook=(webhook.id) {
-            img src=(webhook.avatar_url) alt=(format!("{}'s avatar", webhook.name))
+            img src=(webhook.avatar_url) alt=(crate::trf!("{}'s avatar", webhook.name))
                 class="h-8 w-8 flex-shrink-0 rounded-full object-cover";
             span class="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5" {
                 span class="font-medium text-neutral-900 text-sm break-words" { (webhook.name) }
@@ -170,7 +170,7 @@ pub fn webhook_creator_link(creator: &WebhookCreator<'_>) -> Markup {
     html! {
         a href=(creator.href) title=(creator.id) data-report-webhook-creator=(creator.id)
             class="inline-flex min-w-0 items-center gap-2 text-neutral-900 underline decoration-neutral-300 hover:text-neutral-600 hover:decoration-neutral-500" {
-            img src=(creator.avatar_url) alt=(format!("{}'s avatar", creator.label))
+            img src=(creator.avatar_url) alt=(crate::trf!("{}'s avatar", creator.label))
                 class="h-8 w-8 flex-shrink-0 rounded-full object-cover";
             span class="break-words" { (creator.label) }
         }

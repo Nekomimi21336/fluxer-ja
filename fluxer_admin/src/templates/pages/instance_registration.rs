@@ -48,7 +48,7 @@ fn registration_policy_form(
 ) -> Markup {
     html! {
         div class="space-y-4" {
-            h3 class="text-sm font-semibold text-neutral-900" { "Registration Policy" }
+            h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Registration Policy")) }
             form method="post" action={(base) "/instance-config?action=update_registration"} {
                 (config_form.fields())
                 div class="space-y-4" {
@@ -88,7 +88,7 @@ fn create_registration_url_form(base: &str, csrf_token: &str) -> Markup {
     let action = format!("{base}/instance-config?action=create_registration_url");
     html! {
         div class="space-y-4 border-t border-neutral-200 pt-6" {
-            h3 class="text-sm font-semibold text-neutral-900" { "Create Admin-Issued Registration URL" }
+            h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Create Admin-Issued Registration URL")) }
             form method="post" action=(&action)
                 hx-post=(&action)
                 hx-target="#registration-url-list"
@@ -142,7 +142,7 @@ fn create_registration_url_form(base: &str, csrf_token: &str) -> Markup {
                         Some("An invite code or invite link. People who sign up through this URL accept the invite once their account exists."),
                         html! {
                             input type="text" id="registration_url_invite_code" name="registration_url_invite_code"
-                                placeholder="abc123" class=(FORM_INPUT_CLASS);
+                                placeholder=(crate::i18n::t("abc123")) class=(FORM_INPUT_CLASS);
                         },
                     ))
                     (form_actions(html! {
@@ -162,21 +162,21 @@ pub(crate) fn registration_url_list(
     let base = &config.base_path;
     html! {
         div id="registration-url-list" class="space-y-4 border-t border-neutral-200 pt-6" {
-            h3 class="text-sm font-semibold text-neutral-900" { "Existing Registration URLs" }
+            h3 class="text-sm font-semibold text-neutral-900" { (crate::i18n::t("Existing Registration URLs")) }
             @if urls.is_empty() {
-                p class="text-sm text-neutral-500" { "No admin-issued registration URLs." }
+                p class="text-sm text-neutral-500" { (crate::i18n::t("No admin-issued registration URLs.")) }
             } @else {
                 div class="overflow-x-auto rounded-lg border border-neutral-200" {
                     table class="min-w-[1100px] divide-y divide-neutral-200 text-sm" {
                         thead class="bg-neutral-50" {
                             tr {
-                                th scope="col" class="px-4 py-3 text-left font-semibold text-neutral-600" { "Label / URL" }
-                                th scope="col" class="px-4 py-3 text-left font-semibold text-neutral-600" { "Created" }
-                                th scope="col" class="px-4 py-3 text-left font-semibold text-neutral-600" { "Expires" }
-                                th scope="col" class="px-4 py-3 text-left font-semibold text-neutral-600" { "Uses" }
-                                th scope="col" class="px-4 py-3 text-left font-semibold text-neutral-600" { "Status" }
-                                th scope="col" class="px-4 py-3 text-left font-semibold text-neutral-600" { "Approval" }
-                                th scope="col" class="px-4 py-3 text-left font-semibold text-neutral-600" { "Action" }
+                                th scope="col" class="px-4 py-3 text-left font-semibold text-neutral-600" { (crate::i18n::t("Label / URL")) }
+                                th scope="col" class="px-4 py-3 text-left font-semibold text-neutral-600" { (crate::i18n::t("Created")) }
+                                th scope="col" class="px-4 py-3 text-left font-semibold text-neutral-600" { (crate::i18n::t("Expires")) }
+                                th scope="col" class="px-4 py-3 text-left font-semibold text-neutral-600" { (crate::i18n::t("Uses")) }
+                                th scope="col" class="px-4 py-3 text-left font-semibold text-neutral-600" { (crate::i18n::t("Status")) }
+                                th scope="col" class="px-4 py-3 text-left font-semibold text-neutral-600" { (crate::i18n::t("Approval")) }
+                                th scope="col" class="px-4 py-3 text-left font-semibold text-neutral-600" { (crate::i18n::t("Action")) }
                             }
                         }
                         tbody class="divide-y divide-neutral-200 bg-white" {
@@ -216,9 +216,9 @@ fn registration_url_row(
             td class="min-w-[28rem] px-4 py-3 align-top" {
                 p class="font-medium text-neutral-900" { (label) }
                 (copyable_registration_url(&full_url, "Copy URL"))
-                p class="mt-1 whitespace-nowrap text-xs text-neutral-500" { "ID: " (&url.id) }
+                p class="mt-1 whitespace-nowrap text-xs text-neutral-500" { (crate::i18n::t("ID: ")) (&url.id) }
                 @if let Some(invite_code) = url.invite_code.as_deref() {
-                    p class="mt-1 whitespace-nowrap text-xs text-neutral-500" { "Joins invite: " (invite_code) }
+                    p class="mt-1 whitespace-nowrap text-xs text-neutral-500" { (crate::i18n::t("Joins invite: ")) (invite_code) }
                 }
                 form method="post" action=(&rename_action)
                     hx-post=(&rename_action)
@@ -231,14 +231,14 @@ fn registration_url_row(
                     input type="hidden" name="registration_url_id" value=(&url.id);
                     input type="text" name="registration_url_label" maxlength="120"
                         value=(url.label.as_deref().unwrap_or(""))
-                        aria-label="New label" placeholder="New label"
+                        aria-label=(crate::i18n::t("New label")) placeholder=(crate::i18n::t("New label"))
                         class="h-8 min-w-0 flex-1 rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-xs text-neutral-800";
                     (compact_button("Rename", CompactButtonVariant::Neutral))
                 }
             }
             td class="px-4 py-3 align-top text-neutral-700" {
                 p class="whitespace-nowrap" { (created_at) }
-                p class="whitespace-nowrap text-xs text-neutral-500" { "By: " (&url.created_by_user_id) }
+                p class="whitespace-nowrap text-xs text-neutral-500" { (crate::i18n::t("By: ")) (&url.created_by_user_id) }
             }
             td class="px-4 py-3 align-top text-neutral-700 whitespace-nowrap" {
                 (expires_at)
@@ -294,7 +294,7 @@ fn copyable_registration_url(value: &str, label: &str) -> Markup {
     html! {
         div class="mt-2 flex items-center gap-2" {
             input type="url" readonly value=(value)
-                aria-label="Registration URL"
+                aria-label=(crate::i18n::t("Registration URL"))
                 class="h-8 min-w-0 flex-1 rounded-lg border border-neutral-300 bg-neutral-50 px-3 py-1.5 text-xs text-neutral-800";
             (compact_copy_button(value, label))
         }
@@ -306,7 +306,7 @@ pub(super) fn compact_copy_button(value: &str, label: &str) -> Markup {
         button type="button"
             class="inline-flex h-8 shrink-0 items-center justify-center rounded-lg border border-neutral-300 bg-neutral-50 px-3 text-xs font-medium text-neutral-700 transition-all hover:border-neutral-400 hover:text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
             data-copy-value=(value)
-            onclick="window.__adminCopyToClipboard && window.__adminCopyToClipboard(this.dataset.copyValue, this, 'Copied')" {
+            onclick=(crate::trf!("window.__adminCopyToClipboard && window.__adminCopyToClipboard(this.dataset.copyValue, this, '{}')", crate::i18n::t("Copied"))) {
             (label)
         }
     }

@@ -42,7 +42,7 @@ fn log_row(base_path: &str, log: &AuditLogEntry, index: usize) -> Markup {
                         onclick={
                             "document.getElementById('" (expanded_id) "').classList.toggle('hidden')"
                         } {
-                        "Show details"
+                        (crate::i18n::t("Show details"))
                     }
                 } @else {
                     span class="text-sm text-neutral-500 italic" { "-" }
@@ -83,16 +83,16 @@ pub fn audit_logs_for_target(
         div class="rounded-lg bg-white transition-all border border-neutral-200 p-6" {
             div class="flex flex-col gap-4" {
                 div class="flex flex-wrap items-center justify-between gap-3" {
-                    h2 class="text-gray-900 tracking-tight text-base" { "Audit Logs" }
+                    h2 class="text-gray-900 tracking-tight text-base" { (crate::i18n::t("Audit Logs")) }
                     div class="flex items-center gap-3" {
-                        span class="text-sm text-neutral-500" { (total) " total" }
+                        span class="text-sm text-neutral-500" { (total) (crate::i18n::t(" total")) }
                         a href=(all_logs_href)
                             class="inline-flex items-center justify-center gap-2 font-medium \
                                    rounded-lg transition-all duration-150 focus:outline-none \
                                    focus:ring-2 focus:ring-offset-2 bg-neutral-50 text-neutral-700 \
                                    hover:text-neutral-900 border border-neutral-300 \
                                    hover:border-neutral-400 px-3 py-1.5 text-sm" {
-                            "View in Audit Logs"
+                            (crate::i18n::t("View in Audit Logs"))
                         }
                     }
                 }

@@ -96,9 +96,9 @@ pub fn user_peek_fragment(config: &AdminConfig, user: &AdminUser, admin_acls: &[
 
             div class="border-t border-neutral-200 pt-4" {
                 p class="mb-2 text-xs font-semibold uppercase tracking-wide text-neutral-500" {
-                    "Jump to"
+                    (crate::i18n::t("Jump to"))
                 }
-                nav aria-label="User sections" class="grid grid-cols-2 gap-2" {
+                nav aria-label=(crate::i18n::t("User sections")) class="grid grid-cols-2 gap-2" {
                     (peek_link(&user_href, "Overview"))
                     (peek_link(&format!("{user_href}?tab=account"), "Account"))
                     (peek_link(&format!("{user_href}?tab=guilds"), "Guilds"))
@@ -114,7 +114,7 @@ pub fn user_peek_fragment(config: &AdminConfig, user: &AdminUser, admin_acls: &[
                        text-white transition-colors hover:bg-neutral-800 \
                        focus:outline-none focus-visible:ring-2 \
                        focus-visible:ring-brand-primary focus-visible:ring-offset-2" {
-                "Open full user page"
+                (crate::i18n::t("Open full user page"))
             }
         }
     }

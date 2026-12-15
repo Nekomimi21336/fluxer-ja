@@ -56,7 +56,7 @@ pub fn report_category_options(selected: &str) -> Vec<(&str, &str)> {
 pub fn report_category(category: &str) -> Markup {
     html! {
         span data-report-category=(category) title=(category) {
-            (report_category_label(category))
+            (crate::i18n::t(report_category_label(category)))
         }
     }
 }

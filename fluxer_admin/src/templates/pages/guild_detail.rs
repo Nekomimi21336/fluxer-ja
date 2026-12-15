@@ -151,7 +151,7 @@ fn render_guild_detail(
                        focus-visible:ring-2 focus-visible:ring-brand-primary \
                        focus-visible:ring-offset-2" {
                 span class="text-lg" aria-hidden="true" { (PreEscaped("&larr;")) }
-                "Back to Guilds"
+                (crate::i18n::t("Back to Guilds"))
             }
             (render_guild_header(config, guild))
             div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-6" {
@@ -195,11 +195,11 @@ fn render_guild_header(config: &AdminConfig, guild: &GuildDetailInfo) -> Markup 
                     }
                     div class="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-x-6" {
                         div class="flex flex-col gap-1 items-stretch" {
-                            p class="text-sm font-medium text-neutral-500" { "Guild ID:" }
+                            p class="text-sm font-medium text-neutral-500" { (crate::i18n::t("Guild ID:")) }
                             p class="break-all text-sm text-gray-900" { (guild.id) }
                         }
                         div class="flex flex-col gap-1 items-stretch" {
-                            p class="text-sm font-medium text-neutral-500" { "Owner:" }
+                            p class="text-sm font-medium text-neutral-500" { (crate::i18n::t("Owner:")) }
                             a href={(base) "/users/" (guild.owner_id)}
                                 class="block break-words rounded text-sm text-neutral-900 \
                                        hover:text-blue-600 hover:underline focus:outline-none \
@@ -235,11 +235,11 @@ fn guild_tab_visible(_config: &AdminConfig, tab_id: &str, admin_acls: &[String])
 fn load_failed_state(guild_id: &str) -> Markup {
     html! {
         div class="flex flex-col items-center justify-center py-16 text-center" {
-            h2 class="text-xl font-semibold text-neutral-900 mb-2" { "Guild Failed to Load" }
+            h2 class="text-xl font-semibold text-neutral-900 mb-2" { (crate::i18n::t("Guild Failed to Load")) }
             p class="text-neutral-500 text-sm mb-4" {
-                "The admin couldn't load guild " (guild_id) ". The admin logs have the error."
+                (crate::i18n::t("The admin couldn't load guild ")) (guild_id) (crate::i18n::t(". The admin logs have the error."))
             }
-            a href="javascript:history.back()" class="text-sm text-blue-600 hover:text-blue-800 hover:underline" { "Go back" }
+            a href="javascript:history.back()" class="text-sm text-blue-600 hover:text-blue-800 hover:underline" { (crate::i18n::t("Go back")) }
         }
     }
 }

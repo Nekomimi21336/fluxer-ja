@@ -98,27 +98,27 @@ fn render_overview_tab(
             @if user.temp_banned_until.is_none() && user.enforcement_decision_id.is_none() {
                 @if let Some(pending) = &user.pending_deletion_at {
                     div class="rounded-lg border border-orange-200 bg-orange-50 p-4 text-sm text-orange-900" {
-                        div class="font-medium" { "Scheduled for deletion: " (format_admin_timestamp(pending)) }
+                        div class="font-medium" { (crate::i18n::t("Scheduled for deletion: ")) (format_admin_timestamp(pending)) }
                         @if let Some(code) = user.deletion_reason_code {
-                            div class="mt-1" { "Reason code: " (code) }
+                            div class="mt-1" { (crate::i18n::t("Reason code: ")) (code) }
                         }
                         @if let Some(reason) = &user.deletion_public_reason {
-                            div class="mt-1" { "Public reason: " (reason) }
+                            div class="mt-1" { (crate::i18n::t("Public reason: ")) (reason) }
                         }
                         @if let Some(reason) = &user.deletion_audit_log_reason {
-                            div class="mt-1" { "Private reason: " (reason) }
+                            div class="mt-1" { (crate::i18n::t("Private reason: ")) (reason) }
                         }
                         div class="mt-1" {
-                            "Scheduled by "
+                            (crate::i18n::t("Scheduled by "))
                             @match user.deletion_scheduled_by.as_deref() {
-                                Some(id) if id == user.id => { "the user" }
+                                Some(id) if id == user.id => { (crate::i18n::t("the user")) }
                                 Some(id) => {
                                     a href={(config.base_path) "/users/" (id)} class="underline" { (id) }
                                 }
-                                None => { "an unrecorded source" }
+                                None => { (crate::i18n::t("an unrecorded source")) }
                             }
                             @if let Some(at) = user.deletion_scheduled_at.as_deref() {
-                                " on " (format_admin_timestamp(at))
+                                (crate::i18n::t(" on ")) (format_admin_timestamp(at))
                             }
                         }
                     }
@@ -127,7 +127,7 @@ fn render_overview_tab(
             @if let Some(pending) = &user.pending_bulk_message_deletion_at {
                 div class="rounded-lg border border-neutral-200 bg-neutral-50 p-4" {
                     div class="font-medium text-neutral-700 text-sm" {
-                        "Bulk message deletion scheduled for " (format_admin_timestamp(pending))
+                        (crate::i18n::t("Bulk message deletion scheduled for ")) (format_admin_timestamp(pending))
                     }
                     @if acl::has_permission(admin_acls, acl::USER_CANCEL_BULK_MESSAGE_DELETION) {
                         form method="post"
@@ -135,7 +135,7 @@ fn render_overview_tab(
                             (csrf_input(csrf_token))
                             button type="submit"
                                 class="mt-3 rounded bg-neutral-900 px-4 py-2 font-medium text-sm text-white transition-colors hover:bg-neutral-800" {
-                                "Cancel Bulk Message Deletion"
+                                (crate::i18n::t("Cancel Bulk Message Deletion"))
                             }
                         }
                     }
@@ -156,18 +156,18 @@ fn render_overview_tab(
                         @if let Some(ref name) = user.global_name {
                             (name)
                         } @else {
-                            span class="text-neutral-400" { "Not set" }
+                            span class="text-neutral-400" { (crate::i18n::t("Not set")) }
                         }
                     }))
                     @if acl::has_permission(admin_acls, acl::USER_VIEW_EMAIL) && !username_sign_in {
                         (detail_row("Email", html! {
                             @if let Some(ref email) = user.email {
                                 (email)
-                                @if user.email_verified { span class="ml-1 text-green-600" { "verified" } }
-                                @else { span class="ml-1 text-red-600" { "unverified" } }
-                                @if user.email_bounced { span class="ml-1 text-orange-600" { "(bounced)" } }
+                                @if user.email_verified { span class="ml-1 text-green-600" { (crate::i18n::t("verified")) } }
+                                @else { span class="ml-1 text-red-600" { (crate::i18n::t("unverified")) } }
+                                @if user.email_bounced { span class="ml-1 text-orange-600" { (crate::i18n::t("(bounced)")) } }
                             } @else {
-                                span class="text-neutral-400" { "Not set" }
+                                span class="text-neutral-400" { (crate::i18n::t("Not set")) }
                             }
                         }))
                     }
@@ -178,15 +178,15 @@ fn render_overview_tab(
                     }
                     (detail_row("Sign-in", html! {
                         @if user.claimed {
-                            "Can sign in from another device"
+                            (crate::i18n::t("Can sign in from another device"))
                         } @else {
-                            span class="text-orange-600" { "Unclaimed, no way back in after sign-out" }
+                            span class="text-orange-600" { (crate::i18n::t("Unclaimed, no way back in after sign-out")) }
                         }
-                        @if !user.has_password { span class="ml-1 text-neutral-500" { "(no password)" } }
+                        @if !user.has_password { span class="ml-1 text-neutral-500" { (crate::i18n::t("(no password)")) } }
                     }))
                     @if user.date_of_birth_required {
                         (detail_row("Date of Birth Step", html! {
-                            span class="text-orange-600" { "Waiting for a date of birth" }
+                            span class="text-orange-600" { (crate::i18n::t("Waiting for a date of birth")) }
                         }))
                     }
                     @if acl::has_permission(admin_acls, acl::USER_VIEW_DOB) {
@@ -211,7 +211,7 @@ fn render_overview_tab(
                     }
                     (detail_row("Authenticators", html! {
                         @if user.authenticator_types.is_empty() {
-                            span class="text-neutral-400" { "None" }
+                            span class="text-neutral-400" { (crate::i18n::t("None")) }
                         } @else {
                             (user.authenticator_types.iter().map(|t| match t {
                                 0 => "TOTP",
@@ -223,16 +223,16 @@ fn render_overview_tab(
                     (detail_row("Premium", html! {
                         @match user.premium_type {
                             Some(1) => {
-                                "Subscription"
+                                (crate::i18n::t("Subscription"))
                                 @if let Some(ref value) = user.premium_since {
-                                    span class="ml-1 text-neutral-500" { " since " (value) }
+                                    span class="ml-1 text-neutral-500" { (crate::i18n::t(" since ")) (value) }
                                 }
                                 @if let Some(ref value) = user.premium_until {
-                                    span class="ml-1 text-neutral-500" { " until " (value) }
+                                    span class="ml-1 text-neutral-500" { (crate::i18n::t(" until ")) (value) }
                                 }
                             }
-                            Some(2) => { "Lifetime" }
-                            _ => { span class="text-neutral-400" { "None" } }
+                            Some(2) => { (crate::i18n::t("Lifetime")) }
+                            _ => { span class="text-neutral-400" { (crate::i18n::t("None")) } }
                         }
                     }))
                     @if let Some(ref value) = user.premium_grace_ends_at {
@@ -247,13 +247,13 @@ fn render_overview_tab(
                                 span class="font-mono text-xs" { (ip) }
                                 a href={(config.base_path) "/users?ip=" (urlencoding::encode(ip))}
                                     class="ml-2 text-xs text-blue-600 hover:underline" {
-                                    "Find related"
+                                    (crate::i18n::t("Find related"))
                                 }
                                 @if let Some(reverse) = &user.last_active_ip_reverse {
                                     span class="ml-2 text-neutral-500" { "(" (reverse) ")" }
                                 }
                             } @else {
-                                span class="text-neutral-400" { "Not recorded" }
+                                span class="text-neutral-400" { (crate::i18n::t("Not recorded")) }
                             }
                         }))
                         (detail_row("Location", html! {
@@ -277,7 +277,7 @@ fn render_overview_tab(
                 (card_with_header("Contact Change Log", html! {
                     @if let Some(log) = change_log {
                         @if log.entries.is_empty() {
-                            p class="text-sm text-neutral-500" { "No contact changes recorded." }
+                            p class="text-sm text-neutral-500" { (crate::i18n::t("No contact changes recorded.")) }
                         } @else {
                             dl class="divide-y divide-neutral-100" {
                                 @for entry in &log.entries {
@@ -299,7 +299,7 @@ fn render_overview_tab(
                             }
                         }
                     } @else {
-                        p class="text-sm text-red-700" { "Failed to load change log." }
+                        p class="text-sm text-red-700" { (crate::i18n::t("Failed to load change log.")) }
                     }
                 }))
             }
@@ -315,15 +315,15 @@ fn restriction_banner(config: &AdminConfig, user: &AdminUser) -> Markup {
                 div class="rounded-lg border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-900" data-restriction-banner="" {
                     @match (until, &user.pending_deletion_at) {
                         (Some(until), _) => { (suspension_label(until)) ". " }
-                        (None, Some(pending)) => { "Scheduled for deletion on " (format_admin_timestamp(pending)) ". " }
-                        (None, None) => { "Restricted by a decision. " }
+                        (None, Some(pending)) => { (crate::i18n::t("Scheduled for deletion on ")) (format_admin_timestamp(pending)) ". " }
+                        (None, None) => { (crate::i18n::t("Restricted by a decision. ")) }
                     }
-                    a href={(base) "/decisions/" (decision_id)} class="underline" { "Decision " (decision_id) }
+                    a href={(base) "/decisions/" (decision_id)} class="underline" { (crate::i18n::t("Decision ")) (decision_id) }
                 }
             }
             (None, Some(until)) => {
                 div class="rounded-lg border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-900" data-restriction-banner="" {
-                    (suspension_label(until)) ". Recorded before decisions, so it has no decision."
+                    (suspension_label(until)) (crate::i18n::t(". Recorded before decisions, so it has no decision."))
                 }
             }
             (None, None) => {}
@@ -399,12 +399,12 @@ fn remove_premium_card(config: &AdminConfig, user: &AdminUser, csrf_token: &str)
         "Remove premium",
         html! {
             form method="post" action={(config.base_path) "/users/" (user.id) "?action=remove_premium&tab=overview"}
-                onsubmit="return confirm('Remove premium from this account now?')" class="space-y-4" {
+                onsubmit=(crate::i18n::t("return confirm('Remove premium from this account now?')")) class="space-y-4" {
                 (csrf_input(csrf_token))
                 p class="text-sm text-neutral-700" {
-                    "Ends premium now, the same way it ends when it expires. ENABLED_OVERRIDE is removed and \
+                    (crate::i18n::t("Ends premium now, the same way it ends when it expires. ENABLED_OVERRIDE is removed and \
                      community profile perks are sanitized. Accounts whose premium can't end this way are \
-                     refused with what to do instead."
+                     refused with what to do instead."))
                 }
                 (internal_note_field("remove-premium", "Staff only. Saved in the audit log."))
                 (form_actions(danger_button("Remove premium")))
@@ -432,9 +432,9 @@ fn refund_card(
                 dl class="divide-y divide-neutral-100" {
                     (detail_row("Eligible", html! {
                         @if eligibility.eligible {
-                            "Yes"
+                            (crate::i18n::t("Yes"))
                         } @else {
-                            "No, " (refund_ineligibility_text(eligibility))
+                            (crate::i18n::t("No, ")) (refund_ineligibility_text(eligibility))
                         }
                     }))
                     @if let (Some(amount), Some(currency)) = (eligibility.invoice_amount_paid_cents, eligibility.currency.as_deref()) {
@@ -450,16 +450,16 @@ fn refund_card(
                         (detail_row("Paid through", html! { (refund_provider_label(provider)) }))
                     }
                     @if eligibility.eligible && eligibility.cancels_subscription {
-                        (detail_row("Subscription", html! { "Ends when the refund is issued" }))
+                        (detail_row("Subscription", html! { (crate::i18n::t("Ends when the refund is issued")) }))
                     }
                 }
                 @if eligibility.eligible && can_refund {
                     form method="post" action={(config.base_path) "/users/" (user.id) "?action=refund_latest_purchase&tab=overview"}
-                        onsubmit="return confirm('Refund the latest purchase of this account now?')" class="mt-4 space-y-4" {
+                        onsubmit=(crate::i18n::t("return confirm('Refund the latest purchase of this account now?')")) class="mt-4 space-y-4" {
                         (csrf_input(csrf_token))
                         p class="text-sm text-neutral-700" {
-                            "Issues the refund the user can ask for in their own settings, with the same \
-                             refund window and cooldown."
+                            (crate::i18n::t("Issues the refund the user can ask for in their own settings, with the same \
+                             refund window and cooldown."))
                         }
                         (internal_note_field("premium-refund", "Staff only. Saved in the audit log."))
                         (form_actions(danger_button("Refund latest purchase")))
@@ -467,10 +467,10 @@ fn refund_card(
                 }
             } @else {
                 @if let RefundCheck::Failed = check {
-                    p class="mb-4 text-sm text-red-700" { "Failed to load refund eligibility." }
+                    p class="mb-4 text-sm text-red-700" { (crate::i18n::t("Failed to load refund eligibility.")) }
                 }
                 p class="mb-4 text-sm text-neutral-700" {
-                    "Checks the latest purchase with the payment provider."
+                    (crate::i18n::t("Checks the latest purchase with the payment provider."))
                 }
                 (form_actions(secondary_button_link("Check refund", &check_href)))
             }
@@ -524,14 +524,14 @@ fn flag_form_shell(
                 }
                 @if can_edit {
                     p class="text-xs text-neutral-500" {
-                        "Restriction flags are read-only. Use the moderation tab."
+                        (crate::i18n::t("Restriction flags are read-only. Use the moderation tab."))
                     }
                     (form_actions(html! {
                         (submit_button("Save"))
                     }))
                 } @else {
                     p class="text-xs text-neutral-500" {
-                        "Read-only. Needs the " (acl::USER_UPDATE_FLAGS) " permission."
+                        (crate::i18n::t("Read-only. Needs the ")) (acl::USER_UPDATE_FLAGS) (crate::i18n::t(" permission."))
                     }
                 }
             }
@@ -577,7 +577,7 @@ fn acls_card(
                 }
             } @else {
                 @if user.acls.is_empty() {
-                    p class="text-sm text-neutral-500" { "No ACLs assigned." }
+                    p class="text-sm text-neutral-500" { (crate::i18n::t("No ACLs assigned.")) }
                 } @else {
                     div class="flex flex-wrap gap-2" {
                         @for item in &user.acls {
@@ -586,7 +586,7 @@ fn acls_card(
                     }
                 }
                 p class="mt-4 text-xs text-neutral-500" {
-                    "Read-only \u{2014} acl:set:user permission required."
+                    (crate::i18n::t("Read-only \u{2014} acl:set:user permission required."))
                 }
             }
         },
@@ -644,17 +644,17 @@ fn traits_card(
                         (traits_form(config, user, csrf_token, &trait_definitions, &custom_traits))
                     } @else {
                         (assigned_traits(&user.traits))
-                        p class="mt-2 text-xs text-neutral-500" { "Read-only \u{2014} trait update permission required." }
+                        p class="mt-2 text-xs text-neutral-500" { (crate::i18n::t("Read-only \u{2014} trait update permission required.")) }
                     }
                 } @else {
                     (assigned_traits(&user.traits))
-                    p class="text-sm text-red-700" { "Failed to load limit configuration." }
+                    p class="text-sm text-red-700" { (crate::i18n::t("Failed to load limit configuration.")) }
                 }
                 @if trait_definitions.iter().all(|definition| *definition == PREMIUM_TRAIT) {
                     p class="text-neutral-500 text-xs" {
-                        "No trait definitions declared. "
+                        (crate::i18n::t("No trait definitions declared. "))
                         a href={(config.base_path) "/instance-config"} class="text-blue-600 underline" {
-                            "Open Instance Configuration"
+                            (crate::i18n::t("Open Instance Configuration"))
                         }
                     }
                 }
@@ -666,7 +666,7 @@ fn traits_card(
 fn assigned_traits(traits: &[String]) -> Markup {
     html! {
         @if traits.is_empty() {
-            p class="text-neutral-500 text-sm" { "No traits assigned." }
+            p class="text-neutral-500 text-sm" { (crate::i18n::t("No traits assigned.")) }
         } @else {
             div class="flex flex-wrap gap-2" {
                 @for trait_name in traits {
@@ -703,20 +703,20 @@ fn traits_form(
                 }
                 div class="flex flex-col gap-1" {
                     label for="custom-traits" class="text-neutral-500 text-xs" {
-                        "Custom traits (comma or newline separated)"
+                        (crate::i18n::t("Custom traits (comma or newline separated)"))
                     }
                     textarea id="custom-traits" name="traits" rows="2"
-                        placeholder="beta-tester, experimental"
+                        placeholder=(crate::i18n::t("beta-tester, experimental"))
                         class="w-full rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20" {
                         (custom_traits.join("\n"))
                     }
                     p class="text-neutral-500 text-xs" {
                         @if config.self_hosted {
-                            "The premium trait gives this account premium limits. Accounts with a \
-                             subscription or gift get them without it."
+                            (crate::i18n::t("The premium trait gives this account premium limits. Accounts with a \
+                             subscription or gift get them without it."))
                         } @else {
-                            "The premium trait follows each member's subscription or gift and cannot be \
-                             assigned here."
+                            (crate::i18n::t("The premium trait follows each member's subscription or gift and cannot be \
+                             assigned here."))
                         }
                     }
                 }

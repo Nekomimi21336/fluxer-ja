@@ -80,7 +80,7 @@ pub fn admin_user_cell(base: &str, entry: &AuditLogEntry) -> Markup {
         (resource_link(base, ResourceType::User, &entry.admin_user_id, html! {
             div class="flex flex-col" {
                 span class="text-sm font-medium" { (label) }
-                span class="text-xs text-neutral-500" { "ID: " (&entry.admin_user_id) }
+                span class="text-xs text-neutral-500" { (crate::i18n::t("ID: ")) (&entry.admin_user_id) }
             }
         }))
     }
@@ -107,7 +107,7 @@ pub fn target_cell(base: &str, entry: &AuditLogEntry) -> Markup {
             (resource_link(base, ResourceType::Guild, &entry.target_id, html! {
                 div class="flex flex-col" {
                     span class="text-sm font-medium" { (target_guild_label(entry.target_guild.as_ref())) }
-                    span class="text-xs text-neutral-500" { "ID: " (&entry.target_id) }
+                    span class="text-xs text-neutral-500" { (crate::i18n::t("ID: ")) (&entry.target_id) }
                 }
             }))
         },
@@ -118,18 +118,18 @@ pub fn target_cell(base: &str, entry: &AuditLogEntry) -> Markup {
                         @if let Some(channel) = entry.target_channel.as_ref() {
                             (channel_label(channel))
                         } @else {
-                            "Channel"
+                            (crate::i18n::t("Channel"))
                         }
                     }
-                    span class="text-xs text-neutral-500" { "ID: " (&entry.target_id) }
+                    span class="text-xs text-neutral-500" { (crate::i18n::t("ID: ")) (&entry.target_id) }
                 }
             }))
         },
         "bulk_job" => html! {
             (job_link(base, &entry.target_id, html! {
                 div class="flex flex-col" {
-                    span class="text-sm font-medium" { "Bulk job" }
-                    span class="text-xs text-neutral-500 break-all" { "ID: " (&entry.target_id) }
+                    span class="text-sm font-medium" { (crate::i18n::t("Bulk job")) }
+                    span class="text-xs text-neutral-500 break-all" { (crate::i18n::t("ID: ")) (&entry.target_id) }
                 }
             }))
         },
@@ -137,18 +137,18 @@ pub fn target_cell(base: &str, entry: &AuditLogEntry) -> Markup {
             a href={(base) "/decisions/" (entry.target_id)}
                 class="text-neutral-900 underline decoration-neutral-300 hover:text-neutral-600 hover:decoration-neutral-500 text-sm" {
                 div class="flex flex-col" {
-                    span class="text-sm font-medium" { "Decision" }
-                    span class="text-xs text-neutral-500 break-all" { "ID: " (&entry.target_id) }
+                    span class="text-sm font-medium" { (crate::i18n::t("Decision")) }
+                    span class="text-xs text-neutral-500 break-all" { (crate::i18n::t("ID: ")) (&entry.target_id) }
                 }
             }
         },
         "message" => html! {
             div class="flex flex-col" {
-                span class="text-sm font-medium" { "Message" }
-                span class="text-xs text-neutral-500 break-all" { "ID: " (&entry.target_id) }
+                span class="text-sm font-medium" { (crate::i18n::t("Message")) }
+                span class="text-xs text-neutral-500 break-all" { (crate::i18n::t("ID: ")) (&entry.target_id) }
                 @if let Some(channel) = entry.target_channel.as_ref() {
                     span class="text-xs text-neutral-500" {
-                        "Channel: "
+                        (crate::i18n::t("Channel: "))
                         (channel_link(base, &channel.id, Some(channel), html! { (channel_label(channel)) }))
                     }
                 }
@@ -253,14 +253,14 @@ pub fn details_row(base: &str, entry: &AuditLogEntry) -> Markup {
         .as_deref()
         .is_some_and(|r| !r.is_empty());
     if !has_reason && entry.metadata.is_empty() {
-        return html! { p class="text-sm text-neutral-500 italic" { "No additional details" } };
+        return html! { p class="text-sm text-neutral-500 italic" { (crate::i18n::t("No additional details")) } };
     }
     html! {
         div class="flex flex-col gap-3" {
             @if let Some(r) = entry.audit_log_reason.as_deref() {
                 @if !r.is_empty() {
                     div class="flex gap-2 items-start" {
-                        span class="text-sm font-semibold min-w-[120px]" { "Reason" }
+                        span class="text-sm font-semibold min-w-[120px]" { (crate::i18n::t("Reason")) }
                         span class="text-sm text-neutral-500" { (r) }
                     }
                 }
@@ -297,7 +297,7 @@ pub fn log_row(base: &str, entry: &AuditLogEntry, index: usize) -> Markup {
                             "document.getElementById('" (expanded_id)
                             "').classList.toggle('hidden')"
                         } {
-                        "Show details"
+                        (crate::i18n::t("Show details"))
                     }
                 } @else {
                     span class="text-sm text-neutral-500 italic" { "-" }

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+#[cfg(unix)]
 use libc::{CLOCK_MONOTONIC, clock_gettime, timespec};
 use std::fmt::{self, Write as _};
 use std::net::SocketAddr;
@@ -76,17 +77,28 @@ impl Default for Histogram {
 }
 
 pub fn now_ms() -> i64 {
-    let mut ts = timespec {
-        tv_sec: 0,
-        tv_nsec: 0,
-    };
-    let rc = unsafe { clock_gettime(CLOCK_MONOTONIC, &mut ts) };
-    if rc != 0 {
-        return 0;
+    #[cfg(unix)]
+    {
+        let mut ts = timespec {
+            tv_sec: 0,
+            tv_nsec: 0,
+        };
+        let rc = unsafe { clock_gettime(CLOCK_MONOTONIC, &mut ts) };
+        if rc != 0 {
+            return 0;
+        }
+        return ts
+            .tv_sec
+            .saturating_mul(1_000)
+            .saturating_add(ts.tv_nsec / 1_000_000);
     }
-    ts.tv_sec
-        .saturating_mul(1_000)
-        .saturating_add(ts.tv_nsec / 1_000_000)
+    #[cfg(not(unix))]
+    {
+        use std::sync::OnceLock;
+        use std::time::Instant;
+        static START: OnceLock<Instant> = OnceLock::new();
+        START.get_or_init(Instant::now).elapsed().as_millis() as i64
+    }
 }
 
 pub fn render_counter(out: &mut String, name: &str, counter: &AtomicU64) -> fmt::Result {

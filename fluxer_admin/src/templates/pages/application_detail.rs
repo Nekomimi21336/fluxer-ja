@@ -84,12 +84,12 @@ fn render_detail(
             @if app.bot_user_id.is_some() {
                 span class="rounded bg-blue-100 px-2 py-0.5 font-medium text-blue-700 \
                             text-xs uppercase" {
-                    "Bot"
+                    (crate::i18n::t("Bot"))
                 }
             } @else {
                 span class="rounded bg-neutral-200 px-2 py-0.5 font-medium text-neutral-700 \
                             text-xs uppercase" {
-                    "OAuth2 App"
+                    (crate::i18n::t("OAuth2 App"))
                 }
             }
             p class="text-sm text-neutral-500 break-all" {
@@ -134,7 +134,7 @@ fn overview_card(config: &AdminConfig, app: &Application, can_list_by_owner: boo
                         @if can_list_by_owner {
                             a href={(base) "/applications?owner_id=" (app.owner_user_id)}
                                 class="rounded text-blue-600 text-xs hover:underline" {
-                                "List all applications owned by this user \u{2192}"
+                                (crate::i18n::t("List all applications owned by this user \u{2192}"))
                             }
                         }
                     }
@@ -173,7 +173,7 @@ fn bot_display_markup(config: &AdminConfig, app: &Application) -> Markup {
             }
         }
         None => html! {
-            p class="text-sm text-neutral-500" { "No bot user (OAuth2 only)" }
+            p class="text-sm text-neutral-500" { (crate::i18n::t("No bot user (OAuth2 only)")) }
         },
     }
 }
@@ -216,7 +216,7 @@ fn redirect_uris_card(app: &Application) -> Markup {
         html! {
             @if app.oauth2_redirect_uris.is_empty() {
                 p class="text-sm text-neutral-500" {
-                    "No redirect URIs registered."
+                    (crate::i18n::t("No redirect URIs registered."))
                 }
             } @else {
                 ul class="space-y-1 text-neutral-800 text-sm" {
@@ -244,7 +244,7 @@ fn transfer_ownership_card(config: &AdminConfig, app: &Application, csrf_token: 
                         "New owner user ID", "new_owner_id", true, None, None,
                         html! {
                             input type="text" id="new_owner_id" name="new_owner_id"
-                                placeholder="New owner user ID" required
+                                placeholder=(crate::i18n::t("New owner user ID")) required
                                 class=(FORM_INPUT_CLASS);
                         },
                     ))

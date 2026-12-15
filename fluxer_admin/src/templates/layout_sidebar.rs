@@ -19,19 +19,19 @@ pub fn render_sidebar(
     let base = &config.base_path;
     let new_release = has_new_release(config, admin_acls);
     html! {
-        aside id="admin-sidebar" data-sidebar="" class="fixed inset-y-0 left-0 z-40 flex h-[100dvh] w-72 max-w-[85vw] -translate-x-full transform flex-col bg-neutral-900 text-white shadow-2xl transition-transform duration-200 ease-in-out lg:static lg:inset-auto lg:w-64 lg:max-w-none lg:translate-x-0 lg:shadow-none" role="navigation" aria-label="Admin navigation" tabindex="-1" {
+        aside id="admin-sidebar" data-sidebar="" class="fixed inset-y-0 left-0 z-40 flex h-[100dvh] w-72 max-w-[85vw] -translate-x-full transform flex-col bg-neutral-900 text-white shadow-2xl transition-transform duration-200 ease-in-out lg:static lg:inset-auto lg:w-64 lg:max-w-none lg:translate-x-0 lg:shadow-none" role="navigation" aria-label=(crate::i18n::t("Admin navigation")) tabindex="-1" {
             div class="flex items-center justify-between gap-3 border-neutral-800 border-b px-5 py-4 lg:px-6 lg:py-6" {
                 a href={(base) "/users"} class="rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900" {
                     h1 class="font-semibold text-base" { (heading) }
                 }
-                button type="button" data-sidebar-close="" class="inline-flex h-11 w-11 items-center justify-center rounded-md text-neutral-200 transition-colors hover:bg-neutral-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 lg:hidden" aria-label="Close sidebar" {
+                button type="button" data-sidebar-close="" class="inline-flex h-11 w-11 items-center justify-center rounded-md text-neutral-200 transition-colors hover:bg-neutral-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 lg:hidden" aria-label=(crate::i18n::t("Close sidebar")) {
                     svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" {
                         line x1="18" y1="6" x2="6" y2="18" {}
                         line x1="6" y1="6" x2="18" y2="18" {}
                     }
                 }
             }
-            nav data-sidebar-nav="" class="sidebar-scrollbar flex-1 space-y-4 overflow-y-auto p-4" aria-label="Admin sections" {
+            nav data-sidebar-nav="" class="sidebar-scrollbar flex-1 space-y-4 overflow-y-auto p-4" aria-label=(crate::i18n::t("Admin sections")) {
                 @for section in NAV_SECTIONS {
                     @let visible_items: Vec<_> = section.items.iter()
                         .filter(|item| !(item.self_hosted_only && !config.self_hosted))
@@ -43,7 +43,7 @@ pub fn render_sidebar(
                         .collect();
                     @if !visible_items.is_empty() {
                         div {
-                            div class="mb-2 text-neutral-400 text-xs uppercase" { (section.title) }
+                            div class="mb-2 text-neutral-400 text-xs uppercase" { (crate::i18n::t(section.title)) }
                             div class="space-y-1" {
                                 @for item in &visible_items {
                                     @let active = active_page == item.active_key;
@@ -64,12 +64,12 @@ pub fn render_sidebar(
                                         format!("{base_classes} text-neutral-300 hover:bg-neutral-800 hover:text-white")
                                     };
                                     a href={(base) (item_path)} class=(classes) aria-current=[active.then_some("page")] data-active=[active.then_some("")] {
-                                        (item.title)
+                                        (crate::i18n::t(item.title))
                                         @if item.active_key == PENDING_REGISTRATIONS_KEY {
                                             (pending_registration_count_markup(pending_registration_count, false))
                                         }
                                         @if item.active_key == UPDATES_KEY && new_release {
-                                            span class="rounded-full bg-blue-500 px-2 py-0.5 font-medium text-white text-xs" { "New" }
+                                            span class="rounded-full bg-blue-500 px-2 py-0.5 font-medium text-white text-xs" { (crate::i18n::t("New")) }
                                         }
                                     }
                                 }

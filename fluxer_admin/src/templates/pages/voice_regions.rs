@@ -44,7 +44,7 @@ pub fn voice_regions_page(
                                focus:ring-2 focus:ring-offset-2 bg-neutral-900 text-white \
                                hover:bg-neutral-800 w-fit px-4 py-2 text-base \
                                focus:ring-offset-white" {
-                        span { "Create Region" }
+                        span { (crate::i18n::t("Create Region")) }
                     }
                 }
             }))
@@ -109,7 +109,7 @@ fn region_card(config: &AdminConfig, region: &VoiceRegion, csrf_token: &str) -> 
                         }
                         (voice_status_badges(vip_only, has_features, has_guild_ids))
                     }
-                    p class="text-sm text-neutral-500" { "Region ID: " (region.id) }
+                    p class="text-sm text-neutral-500" { (crate::i18n::t("Region ID: ")) (region.id) }
                 }
             }
             div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" {
@@ -122,7 +122,7 @@ fn region_card(config: &AdminConfig, region: &VoiceRegion, csrf_token: &str) -> 
             (voice_guild_ids_list(&region.allowed_guild_ids))
             @if !servers.is_empty() {
                 div class="border-neutral-200 border-t pt-4" {
-                    h4 class="mb-2 font-semibold text-sm text-neutral-900" { "Servers" }
+                    h4 class="mb-2 font-semibold text-sm text-neutral-900" { (crate::i18n::t("Servers")) }
                     div class="flex flex-col gap-2" {
                         @for server in servers {
                             (server_row(server))
@@ -139,7 +139,7 @@ fn region_card(config: &AdminConfig, region: &VoiceRegion, csrf_token: &str) -> 
                                rounded-lg transition-all duration-150 focus:outline-none \
                                focus:ring-2 focus:ring-offset-2 bg-red-600 text-white \
                                hover:bg-red-700 px-3 py-1.5 text-sm focus:ring-offset-white" {
-                        "Delete Region"
+                        (crate::i18n::t("Delete Region"))
                     }
                 }
                 a href={(base) "/voice-servers?region_id=" (region.id)} {
@@ -149,13 +149,13 @@ fn region_card(config: &AdminConfig, region: &VoiceRegion, csrf_token: &str) -> 
                                focus:ring-2 focus:ring-offset-2 bg-neutral-50 text-neutral-700 \
                                hover:text-neutral-900 border border-neutral-300 \
                                hover:border-neutral-400 px-3 py-1.5 text-sm" {
-                        "Manage Servers"
+                        (crate::i18n::t("Manage Servers"))
                     }
                 }
             }
             details {
                 summary class="cursor-pointer rounded bg-blue-50 px-4 py-2 font-medium text-blue-700 text-sm transition-colors hover:bg-blue-100" {
-                    "Edit Region"
+                    (crate::i18n::t("Edit Region"))
                 }
                 div class="border-neutral-200 border-t pt-3 mt-3" {
                     (edit_region_form(config, region, csrf_token))
@@ -229,7 +229,7 @@ fn edit_region_form(config: &AdminConfig, region: &VoiceRegion, csrf_token: &str
                                focus:ring-2 focus:ring-offset-2 bg-green-600 text-white \
                                hover:bg-green-700 w-fit px-4 py-2 text-base \
                                focus:ring-offset-white" {
-                        span { "Update Region" }
+                        span { (crate::i18n::t("Update Region")) }
                     }
                 }
             }
@@ -252,7 +252,7 @@ fn create_region_form(config: &AdminConfig, csrf_token: &str) -> Markup {
     let base = &config.base_path;
     card(html! {
         div class="flex flex-col gap-4" {
-            h2 class="font-semibold text-base text-neutral-900" { "Create Voice Region" }
+            h2 class="font-semibold text-base text-neutral-900" { (crate::i18n::t("Create Voice Region")) }
             form method="post" action={(base) "/voice-regions?action=create"} {
                 (csrf_input(csrf_token))
                 div class="flex flex-col gap-4" {
@@ -278,7 +278,7 @@ fn create_region_form(config: &AdminConfig, csrf_token: &str) -> Markup {
                                focus:ring-2 focus:ring-offset-2 bg-neutral-900 text-white \
                                hover:bg-neutral-800 w-fit px-4 py-2 text-base \
                                focus:ring-offset-white" {
-                        span { "Create Region" }
+                        span { (crate::i18n::t("Create Region")) }
                     }
                 }
             }

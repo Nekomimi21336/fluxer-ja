@@ -30,20 +30,20 @@ fn filter_bar(base: &str, p: &JobsListParams) -> Markup {
                         ("deadletter", "Dead-letter"),
                     ], p.status_filter))
                     div class="flex flex-col gap-2" {
-                        label for="task_type" class=(FORM_LABEL_CLASS) { "Task type" }
+                        label for="task_type" class=(FORM_LABEL_CLASS) { (crate::i18n::t("Task type")) }
                         input type="text" id="task_type" name="task_type"
-                            value=(p.task_type_filter) placeholder="syncFileShaBlocklists"
+                            value=(p.task_type_filter) placeholder=(crate::i18n::t("syncFileShaBlocklists"))
                             class=(FORM_INPUT_CLASS);
                     }
                     div class="flex flex-col gap-2" {
                         label for="requested_by_user_id" class=(FORM_LABEL_CLASS) {
-                            "Scheduled by (admin user ID)"
+                            (crate::i18n::t("Scheduled by (admin user ID)"))
                         }
                         input type="text" id="requested_by_user_id" name="requested_by_user_id"
-                            value=(p.requester_filter) placeholder="Snowflake" class=(FORM_INPUT_CLASS);
+                            value=(p.requester_filter) placeholder=(crate::i18n::t("Snowflake")) class=(FORM_INPUT_CLASS);
                     }
                     div class="flex flex-col gap-2" {
-                        label for="max_lookback_days" class=(FORM_LABEL_CLASS) { "Lookback (days)" }
+                        label for="max_lookback_days" class=(FORM_LABEL_CLASS) { (crate::i18n::t("Lookback (days)")) }
                         input type="number" id="max_lookback_days" name="max_lookback_days"
                             value=(p.max_lookback_days) class=(FORM_INPUT_CLASS);
                     }

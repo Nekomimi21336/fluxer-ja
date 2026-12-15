@@ -156,8 +156,8 @@ fn cancel_section(base: &str, job: &serde_json::Value, job_id: &str, csrf_token:
             "Cancel job",
             html! {
                 p class="text-sm text-neutral-500" {
-                    "Cancellation requested. Waiting for the handler to acknowledge \
-                     at its next checkpoint."
+                    (crate::i18n::t("Cancellation requested. Waiting for the handler to acknowledge \
+                     at its next checkpoint."))
                 }
             },
         );
@@ -166,12 +166,12 @@ fn cancel_section(base: &str, job: &serde_json::Value, job_id: &str, csrf_token:
         "Cancel job",
         html! {
             p class="text-sm text-neutral-500 mb-4" {
-                "Cooperative \u{2014} the handler will see "
+                (crate::i18n::t("Cooperative \u{2014} the handler will see "))
                 code class="rounded bg-neutral-100 px-1 text-xs" {
-                    "shouldCancel()"
+                    (crate::i18n::t("shouldCancel()"))
                 }
-                " become true at its next checkpoint. Tasks without checkpoints \
-                 will continue to completion."
+                (crate::i18n::t(" become true at its next checkpoint. Tasks without checkpoints \
+                 will continue to completion."))
             }
             form method="post"
                 action={(base) "/jobs/" (job_id) "?action=cancel&_csrf=" (csrf_token)} {
@@ -255,7 +255,7 @@ pub fn job_detail_page(
                 div class="space-y-6" {
                     (section_card_simple("Overview", html! {
                         p class="text-sm text-neutral-500" {
-                            "Job not found or could not be loaded. Job ID: "
+                            (crate::i18n::t("Job not found or could not be loaded. Job ID: "))
                             span class="" { (job_id) }
                         }
                     }))

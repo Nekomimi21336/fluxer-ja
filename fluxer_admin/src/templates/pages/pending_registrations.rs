@@ -65,11 +65,11 @@ pub fn pending_registration_list(
                     table class="min-w-[940px] divide-y divide-neutral-200 text-sm" {
                         thead class="bg-neutral-50" {
                             tr {
-                                th scope="col" class="px-4 py-3 text-left font-semibold text-neutral-600" { "Applicant" }
-                                th scope="col" class="px-4 py-3 text-left font-semibold text-neutral-600" { "Requested" }
-                                th scope="col" class="px-4 py-3 text-left font-semibold text-neutral-600" { "Registration URL" }
-                                th scope="col" class="px-4 py-3 text-left font-semibold text-neutral-600" { "IP" }
-                                th scope="col" class="px-4 py-3 text-left font-semibold text-neutral-600" { "Action" }
+                                th scope="col" class="px-4 py-3 text-left font-semibold text-neutral-600" { (crate::i18n::t("Applicant")) }
+                                th scope="col" class="px-4 py-3 text-left font-semibold text-neutral-600" { (crate::i18n::t("Requested")) }
+                                th scope="col" class="px-4 py-3 text-left font-semibold text-neutral-600" { (crate::i18n::t("Registration URL")) }
+                                th scope="col" class="px-4 py-3 text-left font-semibold text-neutral-600" { (crate::i18n::t("IP")) }
+                                th scope="col" class="px-4 py-3 text-left font-semibold text-neutral-600" { (crate::i18n::t("Action")) }
                             }
                         }
                         tbody class="divide-y divide-neutral-200 bg-white" {
@@ -106,7 +106,7 @@ fn pending_registration_row(
                 @if let Some(email) = pending.email.as_deref() {
                     p class="truncate text-xs text-neutral-500" title=(email) { (email) }
                 }
-                p class="whitespace-nowrap text-xs text-neutral-500" { "ID: " (&pending.user_id) }
+                p class="whitespace-nowrap text-xs text-neutral-500" { (crate::i18n::t("ID: ")) (&pending.user_id) }
             }
             td class="px-4 py-3 align-top text-neutral-700 whitespace-nowrap" {
                 (requested_at)
@@ -120,7 +120,7 @@ fn pending_registration_row(
                         (compact_copy_button(&admin_issued_registration_url(config, registration_url_id), "Copy URL"))
                     }
                 } @else {
-                    span class="text-neutral-500" { "None" }
+                    span class="text-neutral-500" { (crate::i18n::t("None")) }
                 }
             }
             td class="px-4 py-3 align-top text-neutral-700 whitespace-nowrap" {

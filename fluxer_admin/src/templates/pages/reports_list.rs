@@ -116,8 +116,8 @@ fn report_count_summary(result: Option<&SearchReportsResponse>) -> Markup {
     html! {
         @if let Some(result) = result {
             p class="text-neutral-500 text-sm" {
-                "Found " (count_noun(result.total, "result", "results"))
-                " (showing " (result.reports.len()) ")"
+                (crate::i18n::t("Found ")) (count_noun(result.total, "result", "results"))
+                (crate::i18n::t(" (showing ")) (result.reports.len()) ")"
             }
         }
     }
@@ -135,7 +135,7 @@ pub(crate) fn view_switch(config: &AdminConfig, filters: &ReportFilters<'_>) -> 
         }
     };
     html! {
-        nav class="flex flex-wrap items-center gap-4" aria-label="Report views" data-reports-view=(filters.view.as_str()) {
+        nav class="flex flex-wrap items-center gap-4" aria-label=(crate::i18n::t("Report views")) data-reports-view=(filters.view.as_str()) {
             (link(ReportsView::Grouped, "Grouped by reported user or community"))
             (link(ReportsView::Flat, "One row per report"))
         }
@@ -323,7 +323,7 @@ fn reported_cell(config: &AdminConfig, report: &ReportEntry) -> Markup {
         0 => reported_message_cell(config, report),
         1 => reported_user_cell(config, report),
         2 => reported_guild_cell(config, report),
-        _ => html! { span class="text-neutral-400 text-sm italic" { "Unknown" } },
+        _ => html! { span class="text-neutral-400 text-sm italic" { (crate::i18n::t("Unknown")) } },
     }
 }
 
@@ -370,7 +370,7 @@ pub(crate) fn reported_guild_cell(config: &AdminConfig, report: &ReportEntry) ->
                         (name.unwrap_or(id))
                     }
                     @if let Some(invite) = &report.reported_guild_invite_code {
-                        div class="text-neutral-500 text-xs" { "Invite: " (invite) }
+                        div class="text-neutral-500 text-xs" { (crate::i18n::t("Invite: ")) (invite) }
                     }
                 }
             }
@@ -406,7 +406,7 @@ fn reported_message_cell(config: &AdminConfig, report: &ReportEntry) -> Markup {
                     (channel_prefix) (channel_label)
                 }
             } @else {
-                span class="text-neutral-500 text-xs" { "Channel: " (channel_label) }
+                span class="text-neutral-500 text-xs" { (crate::i18n::t("Channel: ")) (channel_label) }
             }
             @if report.reported_channel_nsfw == Some(true) {
                 span class="self-start" { (badge("NSFW", BadgeVariant::Danger)) }
@@ -419,14 +419,14 @@ pub(crate) fn reported_webhook_author(webhook: &ReportedWebhook<'_>) -> Markup {
     html! {
         div class="flex flex-col items-start gap-0.5" {
             (webhook_identity(webhook))
-            a href=(webhook.reports_href) title="Reports about this webhook"
+            a href=(webhook.reports_href) title=(crate::i18n::t("Reports about this webhook"))
                 class="font-mono text-blue-600 text-xs [overflow-wrap:normal] hover:underline" {
-                "Webhook ID: " (webhook.id)
+                (crate::i18n::t("Webhook ID: ")) (webhook.id)
             }
             @if let Some(ref creator) = webhook.creator {
                 a href=(creator.href) title=(creator.id) data-report-webhook-creator=(creator.id)
                     class="text-blue-600 text-xs hover:underline" {
-                    "Webhook creator: " (creator.label)
+                    (crate::i18n::t("Webhook creator: ")) (creator.label)
                 }
                 @if creator.bot || creator.account_deleted {
                     span class="inline-flex flex-wrap items-center gap-1" { (webhook_creator_badges(creator)) }
@@ -535,11 +535,11 @@ fn render_reports_table(config: &AdminConfig, reports: &[ReportEntry]) -> Markup
                                    text-neutral-700 text-sm transition-colors hover:border-neutral-400 \
                                    hover:bg-neutral-50 focus:outline-none focus-visible:ring-2 \
                                    focus-visible:ring-brand-primary focus-visible:ring-offset-2" {
-                            "Peek"
+                            (crate::i18n::t("Peek"))
                         }
                         a href={(base) "/reports/" (report.report_id)}
                             class="px-1 font-medium text-blue-600 text-xs hover:underline" {
-                            "Details " (PreEscaped("&rarr;"))
+                            (crate::i18n::t("Details ")) (PreEscaped("&rarr;"))
                         }
                     }
                 }
@@ -558,7 +558,7 @@ fn render_reports_table(config: &AdminConfig, reports: &[ReportEntry]) -> Markup
                                 _ => " whitespace-nowrap",
                             })} {
                                 @if index == 5 {
-                                    span class="xl:hidden" { "Status / " }
+                                    span class="xl:hidden" { (crate::i18n::t("Status / ")) }
                                 }
                                 (header)
                             }

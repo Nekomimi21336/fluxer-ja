@@ -703,15 +703,37 @@ fn build_tailwind(manifest_dir: &Path, out_dir: &Path) {
     let output = output_dir.join("app.css");
     let mut candidates = vec![
         manifest_dir.join("node_modules/.bin/tailwindcss"),
+        manifest_dir.join("node_modules/.bin/tailwindcss.cmd"),
         manifest_dir.join("../node_modules/.bin/tailwindcss"),
+        manifest_dir.join("../node_modules/.bin/tailwindcss.cmd"),
     ];
     if let Some(path) = env::var_os("PATH") {
         for dir in env::split_paths(&path) {
             candidates.push(dir.join("tailwindcss"));
+            candidates.push(dir.join("tailwindcss.cmd"));
             candidates.push(dir.join("tailwindcss.exe"));
         }
     }
-    let Some(cli) = candidates.iter().find(|c| c.is_file()) else {
+    let is_executable = |path: &PathBuf| {
+        if !path.is_file() {
+            return false;
+        }
+        #[cfg(windows)]
+        {
+            path.extension()
+                .and_then(|extension| extension.to_str())
+                .is_some_and(|extension| {
+                    extension.eq_ignore_ascii_case("exe")
+                        || extension.eq_ignore_ascii_case("cmd")
+                        || extension.eq_ignore_ascii_case("bat")
+                })
+        }
+        #[cfg(not(windows))]
+        {
+            true
+        }
+    };
+    let Some(cli) = candidates.iter().find(|c| is_executable(c)) else {
         panic!(
             "tailwindcss CLI not found. Run `pnpm install` in fluxer_admin/ or put tailwindcss on PATH.\n\
              Searched: {:?}",

@@ -122,7 +122,7 @@ pub(crate) fn job_row(base: &str, job: &serde_json::Value) -> Markup {
                 hx-swap="innerHTML"
                 hx-push-url="true"
                 class="text-blue-600 text-sm hover:underline" {
-                "Details"
+                (crate::i18n::t("Details"))
             }
         }))
     })
@@ -191,7 +191,7 @@ pub(crate) fn next_page_link(
                        text-neutral-700 hover:text-neutral-900 border \
                        border-neutral-300 hover:border-neutral-400 px-4 py-2 \
                        text-sm" {
-                "Next page"
+                (crate::i18n::t("Next page"))
             }
         }
     }

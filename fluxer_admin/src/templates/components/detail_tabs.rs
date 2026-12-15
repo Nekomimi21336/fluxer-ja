@@ -50,7 +50,7 @@ pub fn detail_tabs(tabs: &[DetailTab], aria_label: &str, target_id: &str) -> Mar
     let hx_target = format!("#{target_id}");
     html! {
         div class="-mx-3 sm:mx-0 lg:hidden" {
-            nav aria-label=(aria_label) data-detail-tabs-mobile=""
+            nav aria-label=(crate::i18n::t(aria_label)) data-detail-tabs-mobile=""
                 class="table-scroll flex gap-1 overflow-x-auto px-3 pb-1" {
                 @for tab in tabs {
                     @let mobile_class = if tab.active {
@@ -70,12 +70,12 @@ pub fn detail_tabs(tabs: &[DetailTab], aria_label: &str, target_id: &str) -> Mar
                       data-tab-id=(tab.id)
                       data-active[tab.active]
                       class=(mobile_class) {
-                        (tab.label)
+                        (crate::i18n::t(&tab.label))
                     }
                 }
             }
         }
-        nav aria-label=(aria_label)
+        nav aria-label=(crate::i18n::t(aria_label))
             class="hidden w-48 shrink-0 flex-col gap-1 border-neutral-200 \
                    border-r pr-4 lg:flex" {
             @for tab in tabs {
@@ -95,7 +95,7 @@ pub fn detail_tabs(tabs: &[DetailTab], aria_label: &str, target_id: &str) -> Mar
                   aria-current=[tab.active.then_some("page")]
                   data-tab-id=(tab.id)
                   class=(desktop_class) {
-                    (tab.label)
+                    (crate::i18n::t(&tab.label))
                 }
             }
         }

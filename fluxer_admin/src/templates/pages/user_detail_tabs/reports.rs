@@ -78,7 +78,7 @@ fn report_section(
                 title,
                 html! {
                     p class="text-sm text-neutral-500" {
-                        "Failed to load reports."
+                        (crate::i18n::t("Failed to load reports."))
                     }
                 },
             );
@@ -101,7 +101,7 @@ fn report_section(
         (card_with_header(title, html! {
             div class="space-y-4" {
                 p class="text-sm text-neutral-500" {
-                    (total) " total"
+                    (total) (crate::i18n::t(" total"))
                 }
 
                 @if reports.is_empty() {
@@ -176,7 +176,7 @@ pub(crate) fn report_tab_table(headers: &[&str], rows: Markup) -> Markup {
                         @let folded = index == 1 || (has_actions && *header == "Status");
                         th class={"px-2 py-3 text-left text-neutral-600 text-xs uppercase tracking-wider xl:px-4" (if folded { " hidden whitespace-nowrap xl:table-cell" } else { " whitespace-nowrap" })} {
                             @if has_actions && index + 1 == headers.len() {
-                                span class="xl:hidden" { "Status / " }
+                                span class="xl:hidden" { (crate::i18n::t("Status / ")) }
                             }
                             (header)
                         }

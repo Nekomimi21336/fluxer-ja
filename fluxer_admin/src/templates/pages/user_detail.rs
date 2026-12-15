@@ -98,7 +98,7 @@ fn render_user_detail(
         div class="mb-4" {
             a href={(base) "/users"}
                 class="text-sm text-blue-600 hover:text-blue-800 hover:underline" {
-                "Back to Users"
+                (crate::i18n::t("Back to Users"))
             }
         }
         @if let Some(banner) = banner_url {
@@ -111,7 +111,7 @@ fn render_user_detail(
                 }
                 @if let Some(hash) = &user.banner {
                     p class="break-all text-xs text-neutral-500" {
-                        "Banner hash: " (hash)
+                        (crate::i18n::t("Banner hash: ")) (hash)
                     }
                 }
             }

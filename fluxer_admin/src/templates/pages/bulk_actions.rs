@@ -103,13 +103,13 @@ fn bulk_update_user_flags_section(base: &str, csrf_token: &str) -> Markup {
                     (textarea_input("user_ids", "User IDs (one per line)", "123456789\n987654321", "", 5, true))
                     div {
                         p class="font-semibold text-neutral-500 text-xs uppercase tracking-wide mb-2" {
-                            "Flags to Add"
+                            (crate::i18n::t("Flags to Add"))
                         }
                         (user_flag_checkbox_grid("add_flags[]"))
                     }
                     div {
                         p class="font-semibold text-neutral-500 text-xs uppercase tracking-wide mb-2" {
-                            "Flags to Remove"
+                            (crate::i18n::t("Flags to Remove"))
                         }
                         (user_flag_checkbox_grid("remove_flags[]"))
                     }
@@ -133,13 +133,13 @@ fn bulk_update_guild_features_section(base: &str, csrf_token: &str) -> Markup {
                     (textarea_input("guild_ids", "Guild IDs (one per line)", "123456789\n987654321", "", 5, true))
                     div {
                         p class="font-semibold text-neutral-500 text-xs uppercase tracking-wide mb-2" {
-                            "Features to Add"
+                            (crate::i18n::t("Features to Add"))
                         }
                         (guild_feature_checkbox_grid("add_features[]", false))
                     }
                     div {
                         p class="font-semibold text-neutral-500 text-xs uppercase tracking-wide mb-2" {
-                            "Features to Remove"
+                            (crate::i18n::t("Features to Remove"))
                         }
                         (guild_feature_checkbox_grid("remove_features[]", true))
                     }
@@ -147,7 +147,7 @@ fn bulk_update_guild_features_section(base: &str, csrf_token: &str) -> Markup {
                         Some("Comma-separated list of custom features not in the standard set."),
                         html! {
                             input type="text" id="custom_add_features" name="custom_add_features"
-                                placeholder="CUSTOM_FEATURE_1, CUSTOM_FEATURE_2"
+                                placeholder=(crate::i18n::t("CUSTOM_FEATURE_1, CUSTOM_FEATURE_2"))
                                 class="w-full rounded-lg border border-neutral-300 bg-white \
                                        text-neutral-900 text-sm h-8 px-3 py-1.5 \
                                        focus:border-brand-primary focus:outline-none \
@@ -158,7 +158,7 @@ fn bulk_update_guild_features_section(base: &str, csrf_token: &str) -> Markup {
                         Some("Comma-separated list of custom features to remove."),
                         html! {
                             input type="text" id="custom_remove_features" name="custom_remove_features"
-                                placeholder="CUSTOM_FEATURE_1, CUSTOM_FEATURE_2"
+                                placeholder=(crate::i18n::t("CUSTOM_FEATURE_1, CUSTOM_FEATURE_2"))
                                 class="w-full rounded-lg border border-neutral-300 bg-white \
                                        text-neutral-900 text-sm h-8 px-3 py-1.5 \
                                        focus:border-brand-primary focus:outline-none \
@@ -238,7 +238,7 @@ fn bulk_close_accounts_section(base: &str, self_hosted: bool, csrf_token: &str) 
                     ))
                     (internal_note_field("bulk-close", "Staff only. Saved as the first note on each decision and in the audit log."))
                     p class=(FIELD_HELP_CLASS) {
-                        "Accounts that already have a pending deletion are skipped and listed as failed. Each account closed for a broken rule gets its own decision and notice."
+                        (crate::i18n::t("Accounts that already have a pending deletion are skipped and listed as failed. Each account closed for a broken rule gets its own decision and notice."))
                     }
                     (form_actions(danger_button("Close accounts")))
                 }
@@ -255,7 +255,7 @@ fn bulk_delete_user_messages_section(base: &str, csrf_token: &str) -> Markup {
                 (csrf_input(csrf_token))
                 div class="space-y-4" {
                     p class="text-neutral-500 text-sm" {
-                        "Deletes every message each account wrote, in every channel. This cannot be undone."
+                        (crate::i18n::t("Deletes every message each account wrote, in every channel. This cannot be undone."))
                     }
                     (textarea_input("user_ids", "User IDs (one per line)", "123456789\n987654321", "", 5, true))
                     (radio_group("Basis", "basis", "bulk-delete-messages", &[
@@ -270,7 +270,7 @@ fn bulk_delete_user_messages_section(base: &str, csrf_token: &str) -> Markup {
                     ))
                     (internal_note_field("bulk-delete-messages", "Staff only. Saved as the first note on each decision and in the audit log."))
                     p class=(FIELD_HELP_CLASS) {
-                        "Each account whose messages are removed for a broken rule gets its own decision and notice."
+                        (crate::i18n::t("Each account whose messages are removed for a broken rule gets its own decision and notice."))
                     }
                     (form_actions(danger_button("Delete all messages")))
                 }

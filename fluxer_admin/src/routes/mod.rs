@@ -14,6 +14,7 @@ mod guild_tabs;
 pub mod guilds;
 pub mod jobs;
 mod limit_config_actions;
+pub mod locale;
 mod message_actions;
 pub mod messages;
 pub mod registrations;
@@ -100,8 +101,13 @@ pub fn build_router(config: AdminConfig) -> anyhow::Result<Router> {
         .route("/static/fonts/{file_name}", get(font_asset))
         .route("/static/htmx.min.js", get(htmx_js))
         .merge(auth::router())
+        .merge(locale::router())
         .merge(protected)
         .fallback(not_found)
+        .layer(from_fn_with_state(
+            state.clone(),
+            middleware::locale::resolve_locale,
+        ))
         .layer(from_fn_with_state(
             state.clone(),
             security_headers_middleware,
@@ -241,11 +247,11 @@ async fn not_found(State(state): State<AppState>) -> impl IntoResponse {
     let base = &config.base_path;
     let body = maud::html! {
         (maud::DOCTYPE)
-        html lang="en" {
+        html lang=(crate::i18n::current_locale().html_lang()) {
             head {
                 meta charset="utf-8";
                 meta name="viewport" content="width=device-width, initial-scale=1";
-                title { "404 - Not Found" }
+                title { (crate::i18n::t("404 - Not Found")) }
                 script { (maud::PreEscaped(crate::templates::layout_scripts::THEME_INIT_SCRIPT)) }
                 link rel="stylesheet" href={(base) "/static/fonts/" (crate::fonts::STYLESHEET_FILE_NAME)};
                 link rel="stylesheet" href={(base) "/static/app.css"};
@@ -254,15 +260,15 @@ async fn not_found(State(state): State<AppState>) -> impl IntoResponse {
                 div class="text-center" {
                     h1 class="text-6xl font-bold text-neutral-300 mb-4" { "404" }
                     h2 class="text-xl font-semibold text-neutral-900 mb-2" {
-                        "Page Not Found"
+                        (crate::i18n::t("Page Not Found"))
                     }
                     p class="text-neutral-500 mb-6" {
-                        "The page you are looking for does not exist."
+                        (crate::i18n::t("The page you are looking for does not exist."))
                     }
                     a href={(base) "/"}
                         class="inline-flex items-center rounded-md bg-brand-primary px-4 \
                                py-2 text-sm font-medium text-white hover:bg-brand-primary-dark" {
-                        "Go to Dashboard"
+                        (crate::i18n::t("Go to Dashboard"))
                     }
                 }
             }

@@ -51,7 +51,7 @@ fn scope_select() -> Markup {
     html! {
         div class="space-y-1" {
             label for="scope" class="block text-sm font-medium text-neutral-700" {
-                "Scope"
+                (crate::i18n::t("Scope"))
             }
             select id="scope" name="scope" required
                 class="block w-full rounded-md border border-neutral-300 px-3 py-2 \

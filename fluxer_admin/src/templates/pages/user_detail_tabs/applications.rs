@@ -64,12 +64,12 @@ fn application_card(base: &str, app: &Application) -> Markup {
                         @if app.bot_user_id.is_some() {
                             span class="rounded bg-blue-100 px-2 py-0.5 text-xs \
                                         font-medium uppercase text-blue-700" {
-                                "Bot"
+                                (crate::i18n::t("Bot"))
                             }
                         } @else {
                             span class="rounded bg-neutral-200 px-2 py-0.5 text-xs \
                                         font-medium uppercase text-neutral-700" {
-                                "OAuth2 App"
+                                (crate::i18n::t("OAuth2 App"))
                             }
                         }
                     }
@@ -78,7 +78,7 @@ fn application_card(base: &str, app: &Application) -> Markup {
                     }
                     @if let Some((ref bid, ref display)) = bot_display {
                         p class="text-sm text-neutral-500" {
-                            "Bot user: "
+                            (crate::i18n::t("Bot user: "))
                             a href={(base) "/users/" (bid)}
                                 class="transition-colors hover:text-blue-600 \
                                        hover:underline" {
@@ -87,23 +87,23 @@ fn application_card(base: &str, app: &Application) -> Markup {
                         }
                     } @else {
                         p class="text-sm text-neutral-500" {
-                            "No bot user (OAuth2 only)"
+                            (crate::i18n::t("No bot user (OAuth2 only)"))
                         }
                     }
                     p class="text-sm text-neutral-500" {
-                        (app.oauth2_redirect_uris.len()) " redirect URI"
-                        @if app.oauth2_redirect_uris.len() != 1 { "s" }
-                        " \u{00b7} Client secret "
-                        @if app.has_client_secret { "set" } @else { "not set" }
-                        " \u{00b7} Bot token "
-                        @if app.has_bot_token { "set" } @else { "not set" }
+                        (app.oauth2_redirect_uris.len()) (crate::i18n::t(" redirect URI"))
+                        @if app.oauth2_redirect_uris.len() != 1 { (crate::i18n::t("s")) }
+                        (crate::i18n::t(" \u{00b7} Client secret "))
+                        @if app.has_client_secret { (crate::i18n::t("set")) } @else { (crate::i18n::t("not set")) }
+                        (crate::i18n::t(" \u{00b7} Bot token "))
+                        @if app.has_bot_token { (crate::i18n::t("set")) } @else { (crate::i18n::t("not set")) }
                     }
                 }
                 a href={(base) "/applications/" (app.id)}
                     class="inline-flex items-center rounded-md bg-brand-primary px-4 \
                            py-2 text-sm font-medium text-white shadow-sm \
                            hover:bg-brand-primary-dark" {
-                    "View Details"
+                    (crate::i18n::t("View Details"))
                 }
             }
         }
